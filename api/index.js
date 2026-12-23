@@ -142,8 +142,8 @@ app.get('/api/content', (req, res) => {
   res.json({ success: true, data: publicContent, updatedAt: data.updatedAt || Date.now() });
 });
 
-// ALL /api/forbidden (block direct access to sensitive paths via Vercel rewrite)
-app.all('/api/forbidden', (req, res) => {
+// ALL /api/forbidden & /data/* (block direct access to sensitive paths via Vercel rewrite)
+app.all(['/data', '/data/*', '/api/forbidden'], (req, res) => {
   res.status(403).json({ success: false, error: 'Forbidden' });
 });
 
@@ -427,8 +427,8 @@ function renderPostHtml(req, res) {
   }
 }
 
-app.get('/api/ssr/product', renderProductHtml);
-app.get('/api/ssr/post', renderPostHtml);
+app.get(['/product', '/product.html', '/api/ssr/product'], renderProductHtml);
+app.get(['/post', '/post.html', '/api/ssr/post'], renderPostHtml);
 app.renderProductHtml = renderProductHtml;
 app.renderPostHtml = renderPostHtml;
 
