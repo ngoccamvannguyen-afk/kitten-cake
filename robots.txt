@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /data/
+Disallow: /cart
+Disallow: /cart.html
+Disallow: /order-tracking
+Disallow: /order-tracking.html
+
+Sitemap: https://www.kittencake.click/sitemap.xml

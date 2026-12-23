@@ -339,7 +339,10 @@ function renderProductDetails(rawProduct) {
         ? product.gallery
         : [product.image || 'tai-nguyen/donut-choco.jpg'];
 
-    if (mainImg) mainImg.src = gallery[0];
+    if (mainImg) {
+        mainImg.src = gallery[0];
+        mainImg.alt = product.name;
+    }
 
     if (thumbsContainer) {
         thumbsContainer.innerHTML = '';

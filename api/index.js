@@ -138,9 +138,299 @@ app.get('/api/content', (req, res) => {
   if (!data) {
     return res.status(500).json({ error: 'Không thể đọc dữ liệu nội dung.' });
   }
-  const { adminAuth, ...publicContent } = data;
+  const { adminAuth, orders, ...publicContent } = data;
   res.json({ success: true, data: publicContent, updatedAt: data.updatedAt || Date.now() });
 });
+
+// ALL /api/forbidden (block direct access to sensitive paths via Vercel rewrite)
+app.all('/api/forbidden', (req, res) => {
+  res.status(403).json({ success: false, error: 'Forbidden' });
+});
+
+// GET /sitemap.xml & /api/sitemap.xml (Dynamic SEO Sitemap)
+app.get(['/sitemap.xml', '/api/sitemap.xml'], (req, res) => {
+  const baseUrl = 'https://www.kittencake.click';
+  const escapeXml = (str) => String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+
+  const data = readContent() || {};
+  const urls = [
+    { loc: `${baseUrl}/`, changefreq: 'daily', priority: '1.0' },
+    { loc: `${baseUrl}/products.html`, changefreq: 'daily', priority: '0.9' },
+    { loc: `${baseUrl}/blog.html`, changefreq: 'weekly', priority: '0.8' }
+  ];
+
+  const items = Array.isArray(data?.menu?.items) ? data.menu.items : [];
+  items.forEach((item) => {
+    if (item && item.id && item.status !== 'inactive') {
+      urls.push({
+        loc: `${baseUrl}/product.html?id=${encodeURIComponent(item.id)}`,
+        changefreq: 'weekly',
+        priority: '0.8'
+      });
+    }
+  });
+
+  const articles = Array.isArray(data?.articles) ? data.articles : [];
+  articles.forEach((article) => {
+    if (article && article.id) {
+      const entry = {
+        loc: `${baseUrl}/post.html?id=${encodeURIComponent(article.id)}`,
+        changefreq: 'monthly',
+        priority: '0.7'
+      };
+      if (typeof article.publishDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(article.publishDate.trim())) {
+        entry.lastmod = article.publishDate.trim();
+      }
+      urls.push(entry);
+    }
+  });
+
+  const xmlBody = urls.map((u) => {
+    const lastmodTag = u.lastmod ? `\n    <lastmod>${escapeXml(u.lastmod)}</lastmod>` : '';
+    return `  <url>\n    <loc>${escapeXml(u.loc)}</loc>${lastmodTag}\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`;
+  }).join('\n');
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${xmlBody}\n</urlset>`;
+  res.setHeader('Content-Type', 'application/xml; charset=UTF-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.status(200).send(xml);
+});
+
+// ---------------- SSR SEO HELPERS ----------------
+const SITE_BASE_URL = 'https://www.kittencake.click';
+
+function escapeHtmlAttr(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeHtmlText(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function stripHtmlTags(str) {
+  return String(str || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function toAbsoluteUrl(imgPath) {
+  const val = String(imgPath || '').trim();
+  if (!val) return `${SITE_BASE_URL}/tai-nguyen/cover-banner.png`;
+  if (/^https?:\/\//i.test(val)) return val;
+  return `${SITE_BASE_URL}/${val.replace(/^\/+/, '')}`;
+}
+
+function safeJsonLd(obj) {
+  return JSON.stringify(obj).replace(/</g, '\\u003c');
+}
+
+function renderProductHtml(req, res) {
+  try {
+    const templatePath = path.join(__dirname, '..', 'product.html');
+    let html = fs.readFileSync(templatePath, 'utf8');
+    const data = readContent() || {};
+    const items = Array.isArray(data?.menu?.items) ? data.menu.items : [];
+    const requestedId = typeof req.query?.id === 'string' ? req.query.id.trim() : '';
+    const product =
+      items.find(i => i && i.id === requestedId) ||
+      items.find(i => i && i.id === 'menu_1') ||
+      items[0] ||
+      null;
+
+    if (product) {
+      const canonicalId = product.id || 'menu_1';
+      const canonicalUrl = `${SITE_BASE_URL}/product.html?id=${encodeURIComponent(canonicalId)}`;
+      const title = `${product.name} - Kitten Cake Quận 7`;
+      const rawDesc = stripHtmlTags(product.description) || `${product.name} nướng tươi mỗi ngày tại Kitten Cake Quận 7, TP.HCM.`;
+      const desc = rawDesc.length > 160 ? rawDesc.slice(0, 157).trim() + '...' : rawDesc;
+      const primaryImgRel = (Array.isArray(product.gallery) && product.gallery[0]) || product.image || 'tai-nguyen/donut-choco.jpg';
+      const primaryImgAbs = toAbsoluteUrl(primaryImgRel);
+      const isOutOfStock = product.inStock === false || product.stockStatus === 'out_of_stock';
+      const isPreOrder = product.stockStatus === 'pre_order' || product.inStock === 'pre_order' || product.isPreOrder === true;
+      const availability = isOutOfStock
+        ? 'https://schema.org/OutOfStock'
+        : isPreOrder
+          ? 'https://schema.org/PreOrder'
+          : 'https://schema.org/InStock';
+
+      const jsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Product',
+            name: product.name,
+            description: rawDesc,
+            image: [primaryImgAbs],
+            sku: canonicalId,
+            brand: {
+              '@type': 'Brand',
+              name: 'Kitten Cake'
+            },
+            offers: {
+              '@type': 'Offer',
+              url: canonicalUrl,
+              priceCurrency: 'VND',
+              price: Number(product.price) || 0,
+              availability,
+              seller: {
+                '@type': 'Organization',
+                name: 'Kitten Cake'
+              }
+            }
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${SITE_BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Thực đơn', item: `${SITE_BASE_URL}/products.html` },
+              { '@type': 'ListItem', position: 3, name: product.name, item: canonicalUrl }
+            ]
+          }
+        ]
+      };
+
+      html = html
+        .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeHtmlText(title)}</title>`)
+        .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="description" content="${escapeHtmlAttr(desc)}">`)
+        .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, () => `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}">`)
+        .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:title" content="${escapeHtmlAttr(title)}">`)
+        .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:description" content="${escapeHtmlAttr(desc)}">`)
+        .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}">`)
+        .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:image" content="${escapeHtmlAttr(primaryImgAbs)}">`)
+        .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:title" content="${escapeHtmlAttr(title)}">`)
+        .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:description" content="${escapeHtmlAttr(desc)}">`)
+        .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:image" content="${escapeHtmlAttr(primaryImgAbs)}">`)
+        .replace('<!-- SEO_SCHEMA_JSONLD -->', () => `<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>`)
+        .replace(/<li id="breadcrumbCurrentItem" class="active">[\s\S]*?<\/li>/i, () => `<li id="breadcrumbCurrentItem" class="active">${escapeHtmlText(product.name)}</li>`)
+        .replace(/<h1 class="pdp-title" id="pdpTitle">[\s\S]*?<\/h1>/i, () => `<h1 class="pdp-title" id="pdpTitle">${escapeHtmlText(product.name)}</h1>`)
+        .replace(/<img id="pdpMainImg"[^>]*>/i, () => `<img id="pdpMainImg" src="${escapeHtmlAttr(primaryImgRel)}" alt="${escapeHtmlAttr(product.name)}">`);
+    }
+
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+    return res.status(200).send(html);
+  } catch (err) {
+    console.error('SSR Product Error:', err);
+    return res.status(500).send('Internal Server Error');
+  }
+}
+
+function renderPostHtml(req, res) {
+  try {
+    const templatePath = path.join(__dirname, '..', 'post.html');
+    let html = fs.readFileSync(templatePath, 'utf8');
+    const data = readContent() || {};
+    const articles = Array.isArray(data?.articles) ? data.articles : [];
+    const requestedKey = typeof req.query?.id === 'string' && req.query.id.trim()
+      ? req.query.id.trim()
+      : (typeof req.query?.slug === 'string' ? req.query.slug.trim() : '');
+    const article =
+      articles.find(a => a && (a.id === requestedKey || a.slug === requestedKey)) ||
+      articles[0] ||
+      null;
+
+    if (article) {
+      const canonicalId = article.id || 'art_1';
+      const canonicalUrl = `${SITE_BASE_URL}/post.html?id=${encodeURIComponent(canonicalId)}`;
+      const title = `${article.title} - Kitten Cake Bakery`;
+      const rawDesc = stripHtmlTags(article.excerpt || article.content) || `${article.title} - Góc bếp & mẹo bánh ngọt từ Kitten Cake Quận 7.`;
+      const desc = rawDesc.length > 160 ? rawDesc.slice(0, 157).trim() + '...' : rawDesc;
+      const coverRel = article.coverImage || 'tai-nguyen/donut-collection.jpg';
+      const coverAbs = toAbsoluteUrl(coverRel);
+      const authorName = article.author || 'Kitten Cake';
+      const publishDate = (typeof article.publishDate === 'string' && article.publishDate.trim()) ? article.publishDate.trim() : '';
+
+      const blogPosting = {
+        '@type': 'BlogPosting',
+        headline: article.title,
+        description: desc,
+        image: [coverAbs],
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl
+        },
+        author: {
+          '@type': 'Organization',
+          name: authorName
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Kitten Cake',
+          logo: {
+            '@type': 'ImageObject',
+            url: `${SITE_BASE_URL}/tai-nguyen/logo.jpg`
+          }
+        }
+      };
+      if (/^\d{4}-\d{2}-\d{2}$/.test(publishDate)) {
+        blogPosting.datePublished = publishDate;
+        blogPosting.dateModified = publishDate;
+      }
+
+      const jsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          blogPosting,
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${SITE_BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Bài viết', item: `${SITE_BASE_URL}/blog.html` },
+              { '@type': 'ListItem', position: 3, name: article.title, item: canonicalUrl }
+            ]
+          }
+        ]
+      };
+
+      html = html
+        .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeHtmlText(title)}</title>`)
+        .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="description" content="${escapeHtmlAttr(desc)}">`)
+        .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, () => `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}">`)
+        .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:title" content="${escapeHtmlAttr(title)}">`)
+        .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:description" content="${escapeHtmlAttr(desc)}">`)
+        .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}">`)
+        .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:image" content="${escapeHtmlAttr(coverAbs)}">`)
+        .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:title" content="${escapeHtmlAttr(title)}">`)
+        .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:description" content="${escapeHtmlAttr(desc)}">`)
+        .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:image" content="${escapeHtmlAttr(coverAbs)}">`)
+        .replace('<!-- SEO_SCHEMA_JSONLD -->', () => `<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>`)
+        .replace(/<li id="postBreadcrumbTitle" class="active">[\s\S]*?<\/li>/i, () => `<li id="postBreadcrumbTitle" class="active">${escapeHtmlText(article.title)}</li>`)
+        .replace(/<span class="post-header-badge" id="postCategoryBadge">[\s\S]*?<\/span>/i, () => `<span class="post-header-badge" id="postCategoryBadge">${escapeHtmlText(article.categoryName || 'Mẹo Bánh')}</span>`)
+        .replace(/<h1 class="post-main-title" id="postTitle">[\s\S]*?<\/h1>/i, () => `<h1 class="post-main-title" id="postTitle">${escapeHtmlText(article.title)}</h1>`)
+        .replace(/<span id="postPublishDate">[\s\S]*?<\/span>/i, () => `<span id="postPublishDate">${escapeHtmlText(publishDate)}</span>`)
+        .replace(/<span id="postAuthor">[\s\S]*?<\/span>/i, () => `<span id="postAuthor">${escapeHtmlText(authorName)}</span>`)
+        .replace(/<span id="postReadTime">[\s\S]*?<\/span>/i, () => `<span id="postReadTime">${escapeHtmlText(article.readTime || '3 phút đọc')}</span>`)
+        .replace(/<span id="postViews">[\s\S]*?<\/span>/i, () => `<span id="postViews">${escapeHtmlText(article.views || 250)}</span>`)
+        .replace(/<img id="postCoverImg"[^>]*>/i, () => `<img id="postCoverImg" src="${escapeHtmlAttr(coverRel)}" alt="${escapeHtmlAttr(article.title)}">`)
+        .replace(/<div class="post-body-text" id="postContentBody">[\s\S]*?<\/div>/i, () => `<div class="post-body-text" id="postContentBody">\n${article.content || ''}\n                </div>`);
+    }
+
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+    return res.status(200).send(html);
+  } catch (err) {
+    console.error('SSR Post Error:', err);
+    return res.status(500).send('Internal Server Error');
+  }
+}
+
+app.get('/api/ssr/product', renderProductHtml);
+app.get('/api/ssr/post', renderPostHtml);
+app.renderProductHtml = renderProductHtml;
+app.renderPostHtml = renderPostHtml;
 
 // POST /api/content
 app.post('/api/content', (req, res) => {

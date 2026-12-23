@@ -4,9 +4,23 @@ const app = require('./api/index.js');
 
 const PORT = process.env.PORT || 3000;
 
+// Block direct access to sensitive files and directories
+app.use((req, res, next) => {
+  const reqPath = (req.path || '').toLowerCase();
+  const blockedExact = ['/server.js', '/vercel.json', '/package.json', '/package-lock.json', '/data'];
+  const isBlocked =
+    blockedExact.includes(reqPath) ||
+    reqPath.startsWith('/data/') ||
+    reqPath === '/.git' ||
+    reqPath.startsWith('/.git/');
+  if (isBlocked) {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
+  next();
+});
+
 // Static serving for local development
 app.use('/tai-nguyen', express.static(path.join(__dirname, 'tai-nguyen')));
-app.use('/data', express.static(path.join(__dirname, 'data')));
 app.use('/admin', express.static(path.join(__dirname, 'admin')));
 
 // Admin routes & assets fallback
@@ -77,6 +91,30 @@ app.get('/chat-widget.js', (req, res) => {
   res.sendFile(path.join(__dirname, 'chat-widget.js'));
 });
 
+app.get('/blog.js', (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
+  res.sendFile(path.join(__dirname, 'blog.js'));
+});
+
+app.get('/post.js', (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
+  res.sendFile(path.join(__dirname, 'post.js'));
+});
+
+app.get('/order-tracking.js', (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
+  res.sendFile(path.join(__dirname, 'order-tracking.js'));
+});
+
+app.get('/robots.txt', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.setHeader('Content-Type', 'text/plain; charset=UTF-8');
+  res.sendFile(path.join(__dirname, 'robots.txt'));
+});
+
 app.get(['/products', '/products.html'], (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.setHeader('Content-Type', 'text/html; charset=UTF-8');
@@ -84,9 +122,7 @@ app.get(['/products', '/products.html'], (req, res) => {
 });
 
 app.get(['/product', '/product.html'], (req, res) => {
-  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-  res.setHeader('Content-Type', 'text/html; charset=UTF-8');
-  res.sendFile(path.join(__dirname, 'product.html'));
+  return app.renderProductHtml(req, res);
 });
 
 app.get(['/cart', '/cart.html'], (req, res) => {
@@ -102,9 +138,7 @@ app.get(['/blog', '/blog.html'], (req, res) => {
 });
 
 app.get(['/post', '/post.html'], (req, res) => {
-  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-  res.setHeader('Content-Type', 'text/html; charset=UTF-8');
-  res.sendFile(path.join(__dirname, 'post.html'));
+  return app.renderPostHtml(req, res);
 });
 
 app.get(['/order-tracking', '/order-tracking.html', '/tracking', '/tracking.html'], (req, res) => {
@@ -114,9 +148,7 @@ app.get(['/order-tracking', '/order-tracking.html', '/tracking', '/tracking.html
 });
 
 app.get('/index.html', (req, res) => {
-  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-  res.setHeader('Content-Type', 'text/html; charset=UTF-8');
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.redirect(301, '/');
 });
 
 app.use(express.static(__dirname));
@@ -125,6 +157,14 @@ app.use(express.static(__dirname));
 app.get('/', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+// Catch-all 404 handler
+app.use((req, res) => {
+  if (req.path.startsWith('/api/')) {
+    return res.status(404).json({ success: false, error: 'Not Found' });
+  }
+  res.status(404).sendFile(path.join(__dirname, '404.html'));
 });
 
 // Start server locally

@@ -59,6 +59,7 @@ h1, h2, h3 {
     margin-bottom: 50px;
 }
 
+.section-title h1,
 .section-title h2 {
     font-size: 2.5rem;
     margin-bottom: 10px;
@@ -704,10 +705,12 @@ h1, h2, h3 {
     background: var(--primary-color);
 }
 
-.footer-links h3 {
+.footer-links h3,
+.footer-links .footer-heading {
     color: var(--white);
     margin-bottom: 20px;
     font-size: 1.2rem;
+    font-weight: 700;
 }
 
 .footer-links ul {
@@ -2760,11 +2763,45 @@ body.cart-page {
         grid-template-columns: 1fr;
         gap: 36px;
     }
+    .pdp-gallery-wrap {
+        position: static;
+        top: auto;
+    }
     .checkout-layout {
         grid-template-columns: 1fr;
     }
 }
 @media (max-width: 576px) {
+    .header .container,
+    .header-container {
+        padding: 0 12px;
+        gap: 6px;
+    }
+    .logo {
+        font-size: 1.15rem;
+        gap: 6px;
+    }
+    .logo img {
+        width: 32px;
+        height: 32px;
+    }
+    .header-btn,
+    .header-right-actions {
+        gap: 6px;
+    }
+    .btn-lang-toggle {
+        padding: 4px 6px;
+        font-size: 0.72rem;
+    }
+    .cart-trigger-btn {
+        width: 36px;
+        height: 36px;
+    }
+    .mobile-menu-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 1.1rem;
+    }
     .pdp-title {
         font-size: 1.7rem;
     }

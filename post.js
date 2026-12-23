@@ -178,7 +178,10 @@ function renderArticle(rawArt, related) {
     if (viewsEl) viewsEl.textContent = (art.views || 250);
 
     const coverImg = document.getElementById('postCoverImg');
-    if (coverImg && art.coverImage) coverImg.src = art.coverImage;
+    if (coverImg && art.coverImage) {
+        coverImg.src = art.coverImage;
+        coverImg.alt = art.title;
+    }
 
     const contentBody = document.getElementById('postContentBody');
     if (contentBody) contentBody.innerHTML = art.content || '';

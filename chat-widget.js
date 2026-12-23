@@ -13,12 +13,13 @@
         logo: 'tai-nguyen/logo.jpg'
     };
 
-    // Tự động nạp thông tin hotline & mạng xã hội từ content.json nếu có
-    fetch('/data/content.json')
+    // Tự động nạp thông tin hotline & mạng xã hội từ /api/content nếu có
+    fetch('/api/content')
         .then(res => res.json())
-        .then(data => {
-            if (data && data.general) {
-                const g = data.general;
+        .then(payload => {
+            const content = payload && payload.data ? payload.data : payload;
+            if (content && content.general) {
+                const g = content.general;
                 if (g.hotline) {
                     siteContact.hotline = g.hotline.replace(/\s+/g, '');
                     siteContact.hotlineFormatted = g.hotline;

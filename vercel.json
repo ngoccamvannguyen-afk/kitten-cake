@@ -2,10 +2,25 @@
   "version": 2,
   "functions": {
     "api/index.js": {
-      "includeFiles": "data/**"
+      "includeFiles": "{data/**,product.html,post.html}"
     }
   },
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/data/(.*)",
+      "destination": "/api/forbidden"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap.xml"
+    },
     {
       "source": "/admin",
       "destination": "/admin/index.html"
@@ -32,7 +47,11 @@
     },
     {
       "source": "/product",
-      "destination": "/product.html"
+      "destination": "/api/ssr/product"
+    },
+    {
+      "source": "/product.html",
+      "destination": "/api/ssr/product"
     },
     {
       "source": "/cart",
@@ -48,7 +67,11 @@
     },
     {
       "source": "/post",
-      "destination": "/post.html"
+      "destination": "/api/ssr/post"
+    },
+    {
+      "source": "/post.html",
+      "destination": "/api/ssr/post"
     },
     {
       "source": "/order-tracking",

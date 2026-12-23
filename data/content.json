@@ -94,8 +94,8 @@
     "image": "tai-nguyen/donut-collection-1791974653397.jpg",
     "btnPrimaryText": "Khám Phá Menu Bánh",
     "btnPrimaryLink": "products.html",
-    "btnOutlineText": "Xem Giỏ Hàng",
-    "btnOutlineLink": "cart.html"
+    "btnOutlineText": "Chỉ đường tới tiệm",
+    "btnOutlineLink": "#contact"
   },
   "brandStrip": {
     "enabled": true,

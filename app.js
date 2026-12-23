@@ -325,7 +325,16 @@ function applyContentToDOM(data) {
                 if (btn) {
                     const btnText = isEn ? 'Order Combo Box' : (p.btnText || 'Đặt Hộp Combo Ngay');
                     btn.innerHTML = `<i class="fa-brands fa-facebook"></i> <span>${btnText}</span>`;
-                    if (p.btnLink) btn.href = p.btnLink;
+                    if (p.btnLink) {
+                        btn.href = p.btnLink;
+                        if (/^https?:\/\//i.test(p.btnLink)) {
+                            btn.setAttribute('target', '_blank');
+                            btn.setAttribute('rel', 'noopener noreferrer');
+                        } else {
+                            btn.removeAttribute('target');
+                            btn.removeAttribute('rel');
+                        }
+                    }
                 }
             }
         }
@@ -425,12 +434,23 @@ function applyContentToDOM(data) {
                 const card = blogCards[idx];
                 if (!card) return;
                 const tArt = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedArticle(art) : art;
+                const postUrl = `post.html?id=${encodeURIComponent(art.id)}`;
+                card.querySelectorAll('a').forEach(a => {
+                    a.setAttribute('href', postUrl);
+                });
+                const coverImg = card.querySelector('.blog-card-img img');
+                if (coverImg) {
+                    if (art.coverImage) coverImg.src = art.coverImage;
+                    coverImg.alt = tArt.title;
+                }
                 const catBadge = card.querySelector('.blog-card-category');
                 if (catBadge) catBadge.textContent = tArt.categoryName || (isEn ? 'Baking Tips' : 'Mẹo Bánh');
                 const titleLink = card.querySelector('.blog-card-title a');
                 if (titleLink) titleLink.textContent = tArt.title;
                 const excerptP = card.querySelector('.blog-card-excerpt');
                 if (excerptP) excerptP.textContent = tArt.excerpt;
+                const dateSpan = card.querySelector('.blog-meta span:nth-child(1)');
+                if (dateSpan && art.publishDate) dateSpan.innerHTML = `<i class="fas fa-calendar-alt"></i> ${art.publishDate}`;
                 const readTimeSpan = card.querySelector('.blog-meta span:nth-child(2)');
                 if (readTimeSpan) readTimeSpan.innerHTML = `<i class="fas fa-clock"></i> ${tArt.readTime || (isEn ? '3 min read' : '3 phút đọc')}`;
             });
