@@ -251,7 +251,7 @@ function applyContentToDOM(data) {
                 card.innerHTML = `
                     ${item.badge ? `<span class="hot-badge"><i class="fas fa-fire"></i> ${item.badge}</span>` : ''}
                     <div class="menu-img">
-                        <a href="product.html?id=${item.id}">
+                        <a href="/san-pham/${item.slug || item.id}">
                             <img src="${item.image}" alt="${item.name}">
                         </a>
                     </div>
@@ -264,7 +264,7 @@ function applyContentToDOM(data) {
                                 <span class="stock-pill out-of-stock"><i class="fas fa-times-circle"></i> <span>${isEn ? 'Sold Out' : 'Tạm hết'}</span></span>
                             ` : '')}
                         </div>
-                        <h3><a href="product.html?id=${item.id}" style="color:inherit; text-decoration:none;">${item.name}</a></h3>
+                        <h3><a href="/san-pham/${item.slug || item.id}" style="color:inherit; text-decoration:none;">${item.name}</a></h3>
                         <p>${item.description || ''}</p>
                         <div class="menu-card-bottom">
                             <div class="menu-price-row">
@@ -272,7 +272,7 @@ function applyContentToDOM(data) {
                                 <span class="menu-price-subtext">${subtext}</span>
                             </div>
                             <div class="menu-card-actions">
-                                <a href="product.html?id=${item.id}" class="menu-order-btn btn-view-detail" title="${isEn ? 'View Cake Details' : 'Xem chi tiết'}">
+                                <a href="/san-pham/${item.slug || item.id}" class="menu-order-btn btn-view-detail" title="${isEn ? 'View Cake Details' : 'Xem chi tiết'}">
                                     <i class="fas fa-eye"></i> <span>${isEn ? 'Details' : 'Chi tiết'}</span>
                                 </a>
                                 ${isOutOfStock ? `
@@ -434,7 +434,7 @@ function applyContentToDOM(data) {
                 const card = blogCards[idx];
                 if (!card) return;
                 const tArt = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedArticle(art) : art;
-                const postUrl = `post.html?id=${encodeURIComponent(art.id)}`;
+                const postUrl = `/blog/${encodeURIComponent(art.slug || art.id)}`;
                 card.querySelectorAll('a').forEach(a => {
                     a.setAttribute('href', postUrl);
                 });

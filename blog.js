@@ -196,12 +196,12 @@ function renderFeaturedBanner(articles) {
     banner.innerHTML = `
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items:center;">
             <div style="height:320px; overflow:hidden;">
-                <img src="${featured.coverImage}" alt="${featured.title}" style="width:100%; height:100%; object-fit:cover;">
+                <img src="${/^(\/|https?:\/\/|data:)/i.test(featured.coverImage || '') ? featured.coverImage : '/' + String(featured.coverImage || '').replace(/^\/+/, '')}" alt="${featured.title}" style="width:100%; height:100%; object-fit:cover;">
             </div>
             <div style="padding: 35px 30px;">
                 <span class="post-header-badge"><i class="fas fa-crown"></i> ${isEn ? 'Featured Article' : 'Bài Viết Nổi Bật'}</span>
                 <h2 style="font-size:1.6rem; margin-bottom:12px; line-height:1.4;">
-                    <a href="post.html?id=${rawFeatured.id}" style="color:#222; text-decoration:none;">${featured.title}</a>
+                    <a href="/blog/${rawFeatured.slug || rawFeatured.id}" style="color:#222; text-decoration:none;">${featured.title}</a>
                 </h2>
                 <div class="blog-meta" style="margin-bottom:14px;">
                     <span><i class="fas fa-calendar-alt"></i> ${featured.publishDate}</span>
@@ -211,7 +211,7 @@ function renderFeaturedBanner(articles) {
                 <p style="font-size:0.95rem; color:#666; line-height:1.6; margin-bottom:20px;">
                     ${featured.excerpt}
                 </p>
-                <a href="post.html?id=${rawFeatured.id}" class="btn btn-primary" style="display:inline-flex;">
+                <a href="/blog/${rawFeatured.slug || rawFeatured.id}" class="btn btn-primary" style="display:inline-flex;">
                     ${isEn ? 'Read Article' : 'Đọc tiếp bài viết'} <i class="fas fa-arrow-right" style="margin-left:6px;"></i>
                 </a>
             </div>
@@ -244,8 +244,8 @@ function renderBlogGrid(articles) {
         card.className = 'blog-card';
         card.innerHTML = `
             <div class="blog-card-img">
-                <a href="post.html?id=${rawArt.id}">
-                    <img src="${art.coverImage}" alt="${art.title}" loading="lazy">
+                <a href="/blog/${rawArt.slug || rawArt.id}">
+                    <img src="${/^(\/|https?:\/\/|data:)/i.test(art.coverImage || '') ? art.coverImage : '/' + String(art.coverImage || '').replace(/^\/+/, '')}" alt="${art.title}" loading="lazy">
                 </a>
                 <span class="blog-card-category">${art.categoryName || (isEn ? 'Baking Tips' : 'Mẹo Bánh')}</span>
             </div>

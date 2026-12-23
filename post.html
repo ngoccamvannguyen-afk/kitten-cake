@@ -20,30 +20,30 @@
     <meta name="twitter:description" content="Đọc bài viết, mẹo bảo quản bánh ngọt và ưu đãi mới nhất từ tiệm bánh Kitten Cake Quận 7.">
     <meta name="twitter:image" content="https://www.kittencake.click/tai-nguyen/cover-banner.png">
     <!-- SEO_SCHEMA_JSONLD -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="i18n.js"></script>
+    <script src="/i18n.js"></script>
 </head>
 <body class="post-detail-page">
 
     <!-- Header -->
     <header class="header">
         <div class="container header-container">
-            <a href="index.html" class="logo" style="text-decoration:none;">
-                <img src="tai-nguyen/logo.jpg" alt="Kitten Cake Logo">
+            <a href="/" class="logo" style="text-decoration:none;">
+                <img src="/tai-nguyen/logo.jpg" alt="Kitten Cake Logo">
                 <span>Kitten Cake</span>
             </a>
             <nav class="nav">
                 <ul class="nav-list">
-                    <li><a href="index.html"><span data-i18n="nav_home">Trang chủ</span></a></li>
-                    <li><a href="products.html"><span data-i18n="nav_menu">Thực đơn</span></a></li>
-                    <li><a href="blog.html" class="active"><span data-i18n="nav_blog">Bài viết</span></a></li>
-                    <li><a href="order-tracking.html"><span data-i18n="nav_tracking">Tra cứu</span></a></li>
-                    <li><a href="index.html#about"><span data-i18n="nav_about">Về tiệm</span></a></li>
-                    <li><a href="index.html#contact"><span data-i18n="nav_contact">Liên hệ</span></a></li>
+                    <li><a href="/"><span data-i18n="nav_home">Trang chủ</span></a></li>
+                    <li><a href="/products.html"><span data-i18n="nav_menu">Thực đơn</span></a></li>
+                    <li><a href="/blog.html" class="active"><span data-i18n="nav_blog">Bài viết</span></a></li>
+                    <li><a href="/order-tracking.html"><span data-i18n="nav_tracking">Tra cứu</span></a></li>
+                    <li><a href="/#about"><span data-i18n="nav_about">Về tiệm</span></a></li>
+                    <li><a href="/#contact"><span data-i18n="nav_contact">Liên hệ</span></a></li>
                 </ul>
             </nav>
             <div class="header-btn">
@@ -52,7 +52,7 @@
                     <i class="fas fa-shopping-bag"></i>
                     <span class="cart-count-badge" id="cartCountBadge" style="display:none;">0</span>
                 </button>
-                <a href="cart.html" class="btn btn-primary"><i class="fas fa-shopping-cart"></i> <span data-i18n="nav_cart">Giỏ hàng</span></a>
+                <a href="/cart.html" class="btn btn-primary"><i class="fas fa-shopping-cart"></i> <span data-i18n="nav_cart">Giỏ hàng</span></a>
             </div>
             <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
         </div>
@@ -62,9 +62,9 @@
     <div class="breadcrumb-bar">
         <div class="container">
             <ul class="breadcrumb-list">
-                <li><a href="index.html"><i class="fas fa-home"></i> <span data-i18n="bc_home">Trang chủ</span></a></li>
+                <li><a href="/"><i class="fas fa-home"></i> <span data-i18n="bc_home">Trang chủ</span></a></li>
                 <li><i class="fas fa-chevron-right"></i></li>
-                <li><a href="blog.html" data-i18n="bc_blog">Bài viết & Mẹo bánh</a></li>
+                <li><a href="/blog.html" data-i18n="bc_blog">Bài viết & Mẹo bánh</a></li>
                 <li><i class="fas fa-chevron-right"></i></li>
                 <li id="postBreadcrumbTitle" class="active">Đang tải...</li>
             </ul>
@@ -88,20 +88,20 @@
                 </div>
 
                 <div class="post-cover-wrap">
-                    <img id="postCoverImg" src="tai-nguyen/donut-collection.jpg" alt="Ảnh bài viết">
+                    <img id="postCoverImg" src="/tai-nguyen/donut-collection.jpg" alt="Ảnh bài viết">
                 </div>
 
                 <!-- Shoppable Product Widget (CRO Feature) -->
                 <div class="post-shoppable-box" id="postShoppableBox" style="display:none;">
                     <div class="post-shoppable-img">
-                        <img id="shoppableImg" src="tai-nguyen/donut-signature.jpg" alt="Bánh">
+                        <img id="shoppableImg" src="/tai-nguyen/donut-signature.jpg" alt="Bánh">
                     </div>
                     <div class="post-shoppable-info">
                         <span style="font-size:0.75rem; font-weight:800; color:#f6416c; text-transform:uppercase;" data-i18n="post_shoppable_tag">✨ Món Bánh Trong Bài Viết</span>
                         <h4 id="shoppableName">Donut Xốp Mềm Signature</h4>
                         <div class="post-shoppable-price" id="shoppablePrice">10.000đ</div>
                         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                            <a id="shoppableDetailLink" href="product.html?id=menu_1" class="btn btn-outline" style="padding:6px 14px; font-size:0.85rem;" data-i18n="post_shoppable_view">
+                            <a id="shoppableDetailLink" href="/san-pham/donut-xop-mem-signature" class="btn btn-outline" style="padding:6px 14px; font-size:0.85rem;" data-i18n="post_shoppable_view">
                                 Xem chi tiết bánh
                             </a>
                             <button type="button" id="shoppableAddCartBtn" class="btn btn-primary" style="padding:6px 14px; font-size:0.85rem;">
@@ -167,7 +167,7 @@
         <div class="container footer-content">
             <div class="footer-brand">
                 <div class="logo">
-                    <img src="tai-nguyen/logo.jpg" alt="Kitten Cake Logo">
+                    <img src="/tai-nguyen/logo.jpg" alt="Kitten Cake Logo">
                     <span>Kitten Cake</span>
                 </div>
                 <p data-i18n="footer_tagline">Tiệm bánh ngọt nhỏ xinh tại Quận 7 - Nơi gửi gắm yêu thương qua từng vị ngọt thơm lừng nướng mới mỗi ngày.</p>
@@ -190,7 +190,7 @@
                 <ul>
                     <li data-i18n="footer_weekdays">Thứ 2 - Thứ 6: 08:00 - 22:00</li>
                     <li data-i18n="footer_weekends">Thứ 7 - CN: 07:30 - 22:30</li>
-                    <li><a href="order-tracking.html" style="color:#f6416c; font-weight:700;"><i class="fas fa-search-location"></i> <span data-i18n="nav_tracking">Tra cứu đơn hàng của bạn</span></a></li>
+                    <li><a href="/order-tracking.html" style="color:#f6416c; font-weight:700;"><i class="fas fa-search-location"></i> <span data-i18n="nav_tracking">Tra cứu đơn hàng của bạn</span></a></li>
                 </ul>
             </div>
         </div>
@@ -201,7 +201,7 @@
         </div>
     </footer>
 
-    <script src="post.js"></script>
-    <script src="chat-widget.js"></script>
+    <script src="/post.js"></script>
+    <script src="/chat-widget.js"></script>
 </body>
 </html>

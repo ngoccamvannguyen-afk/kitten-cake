@@ -500,7 +500,7 @@ function renderProductsGrid(items) {
         card.innerHTML = `
             ${item.badge ? `<span class="hot-badge"><i class="fas fa-fire"></i> ${item.badge}</span>` : ''}
             <div class="menu-img">
-                <a href="product.html?id=${rawItem.id}">
+                <a href="/san-pham/${rawItem.slug || rawItem.id}">
                     <img src="${item.image}" alt="${item.name}" loading="lazy">
                 </a>
             </div>
@@ -511,7 +511,7 @@ function renderProductsGrid(items) {
                         <i class="fas ${stockPillIcon}"></i> <span>${stockPillText}</span>
                     </span>
                 </div>
-                <h3><a href="product.html?id=${rawItem.id}" style="color:inherit; text-decoration:none;">${item.name}</a></h3>
+                <h3><a href="/san-pham/${rawItem.slug || rawItem.id}" style="color:inherit; text-decoration:none;">${item.name}</a></h3>
                 
                 <div class="card-rating">
                     <i class="fas fa-star"></i>
@@ -532,7 +532,7 @@ function renderProductsGrid(items) {
                         ` : ''}
                     </div>
                     <div class="menu-card-actions">
-                        <a href="product.html?id=${rawItem.id}" class="menu-order-btn btn-view-detail" title="${isEn ? 'View Cake Details' : 'Xem chi tiết'}">
+                        <a href="/san-pham/${rawItem.slug || rawItem.id}" class="menu-order-btn btn-view-detail" title="${isEn ? 'View Cake Details' : 'Xem chi tiết'}">
                             <i class="fas fa-eye"></i> <span data-i18n="menu_btn_details">${isEn ? 'Details' : 'Chi tiết'}</span>
                         </a>
                         ${isOutOfStock ? `

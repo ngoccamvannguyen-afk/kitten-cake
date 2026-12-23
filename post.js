@@ -47,9 +47,15 @@ function updateCartBadge() {
     }
 }
 
+function normImg(url) {
+    if (!url) return '';
+    return /^(https?:\/\/|data:|\/)/i.test(url) ? url : '/' + url.replace(/^\/+/, '');
+}
+
 async function initPostDetail() {
     const params = new URLSearchParams(window.location.search);
-    const postParam = params.get('id') || params.get('slug') || 'art_1';
+    const pathMatch = window.location.pathname.match(/^\/blog\/([^/?#]+)/);
+    const postParam = pathMatch ? decodeURIComponent(pathMatch[1]) : (params.get('id') || params.get('slug') || 'art_1');
 
     let localData = null;
     let localTime = 0;
@@ -179,7 +185,7 @@ function renderArticle(rawArt, related) {
 
     const coverImg = document.getElementById('postCoverImg');
     if (coverImg && art.coverImage) {
-        coverImg.src = art.coverImage;
+        coverImg.src = normImg(art.coverImage);
         coverImg.alt = art.title;
     }
 
@@ -197,11 +203,11 @@ function renderArticle(rawArt, related) {
         const detailLink = document.getElementById('shoppableDetailLink');
         const addBtn = document.getElementById('shoppableAddCartBtn');
 
-        if (img) img.src = currentFeaturedProduct.image;
+        if (img) img.src = normImg(currentFeaturedProduct.image);
         if (name) name.textContent = tProd.name;
         if (price) price.textContent = window.KittenI18n ? window.KittenI18n.formatMoney(currentFeaturedProduct.price) : formatCurrency(currentFeaturedProduct.price);
         if (detailLink) {
-            detailLink.href = `product.html?id=${currentFeaturedProduct.id}`;
+            detailLink.href = `/san-pham/${currentFeaturedProduct.slug || currentFeaturedProduct.id}`;
             detailLink.textContent = isEn ? 'View Cake Details' : 'Xem chi tiết bánh';
         }
 
@@ -236,10 +242,10 @@ function renderArticle(rawArt, related) {
             const item = document.createElement('div');
             item.style.cssText = 'display:flex; gap:12px; align-items:center;';
             item.innerHTML = `
-                <img src="${r.coverImage}" alt="${r.title}" style="width:70px; height:70px; object-fit:cover; border-radius:10px; flex-shrink:0;">
+                <img src="${normImg(r.coverImage)}" alt="${r.title}" style="width:70px; height:70px; object-fit:cover; border-radius:10px; flex-shrink:0;">
                 <div>
                     <h4 style="font-size:0.92rem; margin:0 0 4px 0; line-height:1.4;">
-                        <a href="post.html?id=${rawR.id}" style="color:#222; text-decoration:none; transition:color 0.2s;">${r.title}</a>
+                        <a href="/blog/${rawR.slug || rawR.id}" style="color:#222; text-decoration:none; transition:color 0.2s;">${r.title}</a>
                     </h4>
                     <span style="font-size:0.75rem; color:#888;"><i class="fas fa-calendar-alt"></i> ${r.publishDate}</span>
                 </div>

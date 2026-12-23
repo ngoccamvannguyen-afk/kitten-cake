@@ -46,6 +46,14 @@
       "destination": "/admin/admin.js"
     },
     {
+      "source": "/san-pham/:slug",
+      "destination": "/api/ssr/product"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/ssr/post"
+    },
+    {
       "source": "/product",
       "destination": "/api/ssr/product"
     },

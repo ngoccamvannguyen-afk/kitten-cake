@@ -20,29 +20,29 @@
     <meta name="twitter:description" content="Đặt bánh ngọt tươi ngon nướng mới mỗi ngày tại Kitten Cake Quận 7.">
     <meta name="twitter:image" content="https://www.kittencake.click/tai-nguyen/cover-banner.png">
     <!-- SEO_SCHEMA_JSONLD -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="i18n.js"></script>
+    <script src="/i18n.js"></script>
 </head>
 <body class="pdp-page">
 
     <!-- Header -->
     <header class="header">
         <div class="container header-container">
-            <a href="index.html" class="logo" style="text-decoration:none;">
-                <img src="tai-nguyen/logo.jpg" alt="Kitten Cake Logo">
+            <a href="/" class="logo" style="text-decoration:none;">
+                <img src="/tai-nguyen/logo.jpg" alt="Kitten Cake Logo">
                 <span>Kitten Cake</span>
             </a>
             <nav class="nav">
                 <ul class="nav-list">
-                    <li><a href="index.html"><span data-i18n="nav_home">Trang chủ</span></a></li>
-                    <li><a href="products.html" class="active"><span data-i18n="nav_menu">Thực đơn</span></a></li>
-                    <li><a href="blog.html"><span data-i18n="nav_blog">Bài viết</span></a></li>
-                    <li><a href="order-tracking.html"><span data-i18n="nav_tracking">Tra cứu</span></a></li>
-                    <li><a href="cart.html"><span data-i18n="nav_cart">Giỏ hàng</span></a></li>
+                    <li><a href="/"><span data-i18n="nav_home">Trang chủ</span></a></li>
+                    <li><a href="/products.html" class="active"><span data-i18n="nav_menu">Thực đơn</span></a></li>
+                    <li><a href="/blog.html"><span data-i18n="nav_blog">Bài viết</span></a></li>
+                    <li><a href="/order-tracking.html"><span data-i18n="nav_tracking">Tra cứu</span></a></li>
+                    <li><a href="/cart.html"><span data-i18n="nav_cart">Giỏ hàng</span></a></li>
                 </ul>
             </nav>
             <div class="header-right-actions">
@@ -51,7 +51,7 @@
                     <i class="fas fa-shopping-bag"></i>
                     <span class="cart-count-badge" id="cartCountBadge" style="display:none;">0</span>
                 </button>
-                <a href="cart.html" class="btn btn-primary header-cart-link">
+                <a href="/cart.html" class="btn btn-primary header-cart-link">
                     <i class="fas fa-credit-card"></i> <span data-i18n="nav_checkout">Thanh toán</span>
                 </a>
             </div>
@@ -63,9 +63,9 @@
     <div class="breadcrumb-bar">
         <div class="container">
             <ul class="breadcrumb-list">
-                <li><a href="index.html"><i class="fas fa-home"></i> <span data-i18n="bc_home">Trang chủ</span></a></li>
+                <li><a href="/"><i class="fas fa-home"></i> <span data-i18n="bc_home">Trang chủ</span></a></li>
                 <li><i class="fas fa-chevron-right"></i></li>
-                <li><a href="products.html" data-i18n="bc_menu">Thực đơn bánh</a></li>
+                <li><a href="/products.html" data-i18n="bc_menu">Thực đơn bánh</a></li>
                 <li><i class="fas fa-chevron-right"></i></li>
                 <li id="breadcrumbCurrentItem" class="active">Chi tiết món bánh</li>
             </ul>
@@ -81,7 +81,7 @@
                 <div class="pdp-gallery-wrap">
                     <div class="pdp-main-image-box">
                         <span class="pdp-badge" id="pdpBadge">Best Seller</span>
-                        <img id="pdpMainImg" src="tai-nguyen/donut-signature.jpg" alt="Bánh ngọt Kitten Cake">
+                        <img id="pdpMainImg" src="/tai-nguyen/donut-signature.jpg" alt="Bánh ngọt Kitten Cake">
                     </div>
                     <div class="pdp-thumbnails" id="pdpThumbnails">
                         <!-- Dynamic Thumbnails -->
@@ -294,7 +294,7 @@
         <div class="container footer-container">
             <div class="footer-brand">
                 <div class="logo">
-                    <img src="tai-nguyen/logo.jpg" alt="Kitten Cake Logo">
+                    <img src="/tai-nguyen/logo.jpg" alt="Kitten Cake Logo">
                     <span class="text-white">Kitten Cake</span>
                 </div>
                 <p data-i18n="footer_tagline">Tiệm bánh ngọt nhỏ xinh tại Quận 7 - Nơi gửi gắm yêu thương qua từng vị ngọt.</p>
@@ -342,7 +342,7 @@
                 <div class="empty-icon"><i class="fas fa-cookie"></i></div>
                 <h4 data-i18n="mini_cart_empty_title">Giỏ hàng đang trống!</h4>
                 <p data-i18n="mini_cart_empty_desc">Hãy chọn những chiếc bánh Donut 10K thơm ngon để thêm vào giỏ nhé.</p>
-                <a href="index.html#menu" class="btn btn-primary btn-sm btn-continue-shopping" data-i18n="mini_cart_btn_continue">Khám phá thực đơn</a>
+                <a href="/#menu" class="btn btn-primary btn-sm btn-continue-shopping" data-i18n="mini_cart_btn_continue">Khám phá thực đơn</a>
             </div>
 
             <!-- Content wrap -->
@@ -360,7 +360,7 @@
                 <strong id="miniCartSubtotal">0đ</strong>
             </div>
             <div class="mini-cart-actions">
-                <a href="cart.html" class="btn btn-primary btn-block" data-i18n="mini_cart_btn_checkout">
+                <a href="/cart.html" class="btn btn-primary btn-block" data-i18n="mini_cart_btn_checkout">
                     <i class="fas fa-arrow-right"></i> Xem giỏ hàng & Thanh toán
                 </a>
             </div>
@@ -368,8 +368,8 @@
     </aside>
 
     <!-- Scripts -->
-    <script src="cart.js"></script>
-    <script src="product.js"></script>
-    <script src="chat-widget.js"></script>
+    <script src="/cart.js"></script>
+    <script src="/product.js"></script>
+    <script src="/chat-widget.js"></script>
 </body>
 </html>

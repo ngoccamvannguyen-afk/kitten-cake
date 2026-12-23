@@ -1033,7 +1033,10 @@ let currentViewingOrderId = null;
 
 async function loadOrders() {
     try {
-        const res = await fetch('/api/orders?_t=' + Date.now());
+        const token = localStorage.getItem('kitten_admin_token') || '';
+        const res = await fetch('/api/orders?_t=' + Date.now(), {
+            headers: { 'x-admin-token': token }
+        });
         const json = await res.json();
         const orders = json.orders || [];
         currentOrdersList = orders;
@@ -1407,7 +1410,8 @@ document.getElementById('btnSaveAll').addEventListener('click', saveAllChanges);
 
 // ---------------- BACKUP & RESTORE ----------------
 document.getElementById('btnDownloadBackup').addEventListener('click', () => {
-    window.location.href = '/api/backup';
+    const tk = localStorage.getItem('kitten_admin_token') || '';
+    window.location.href = '/api/backup?token=' + encodeURIComponent(tk);
     showToast('Bản sao lưu đang được tải về máy tính!');
 });
 
@@ -1426,7 +1430,10 @@ document.getElementById('restoreFileInput').addEventListener('change', (e) => {
             if (confirm('Bạn có chắc muốn khôi phục nội dung từ tệp sao lưu này? Mọi nội dung hiện tại sẽ được thay thế.')) {
                 const res = await fetch('/api/restore', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-admin-token': localStorage.getItem('kitten_admin_token') || ''
+                    },
                     body: JSON.stringify(parsed)
                 });
                 const data = await res.json();

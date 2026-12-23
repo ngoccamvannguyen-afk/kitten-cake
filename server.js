@@ -121,6 +121,10 @@ app.get(['/products', '/products.html'], (req, res) => {
   res.sendFile(path.join(__dirname, 'products.html'));
 });
 
+app.get('/san-pham/:slug', (req, res) => {
+  return app.renderProductHtml(req, res);
+});
+
 app.get(['/product', '/product.html'], (req, res) => {
   return app.renderProductHtml(req, res);
 });
@@ -135,6 +139,10 @@ app.get(['/blog', '/blog.html'], (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.setHeader('Content-Type', 'text/html; charset=UTF-8');
   res.sendFile(path.join(__dirname, 'blog.html'));
+});
+
+app.get('/blog/:slug', (req, res) => {
+  return app.renderPostHtml(req, res);
 });
 
 app.get(['/post', '/post.html'], (req, res) => {

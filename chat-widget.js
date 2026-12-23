@@ -10,7 +10,7 @@
         facebook: 'https://www.facebook.com/profile.php?id=61594490844705',
         messenger: 'https://m.me/61594490844705',
         zalo: 'https://zalo.me/0898575717',
-        logo: 'tai-nguyen/logo.jpg'
+        logo: '/tai-nguyen/logo.jpg'
     };
 
     // Tự động nạp thông tin hotline & mạng xã hội từ /api/content nếu có
@@ -33,7 +33,7 @@
                     }
                 }
                 if (g.logo) {
-                    siteContact.logo = g.logo;
+                    siteContact.logo = /^(\/|https?:\/\/|data:)/i.test(g.logo) ? g.logo : '/' + String(g.logo).replace(/^\/+/, '');
                 }
                 updateWidgetLinks();
             }

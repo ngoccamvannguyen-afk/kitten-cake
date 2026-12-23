@@ -1,6 +1,12 @@
+function normImg(url) {
+    if (!url) return '';
+    return /^(https?:\/\/|data:|\/)/i.test(url) ? url : '/' + url.replace(/^\/+/, '');
+}
+
 const FALLBACK_ITEMS = [
     {
         id: "menu_1",
+        slug: "donut-xop-mem-signature",
         name: "Donut Xốp Mềm Signature",
         tag: "🍩 Món Signature",
         categoryId: "cat_donut",
@@ -27,6 +33,7 @@ const FALLBACK_ITEMS = [
     },
     {
         id: "menu_2",
+        slug: "tart-trung-beo-ngay-gion-rum",
         name: "Tart Trứng Béo Ngậy Giòn Rụm",
         tag: "🥧 Bánh Nướng Nóng",
         categoryId: "cat_baked",
@@ -50,6 +57,7 @@ const FALLBACK_ITEMS = [
     },
     {
         id: "menu_3",
+        slug: "oreo-cheesecake",
         name: "Oreo Cheesecake",
         tag: "🍰 Bánh Lạnh Hũ",
         categoryId: "cat_cold",
@@ -73,6 +81,7 @@ const FALLBACK_ITEMS = [
     },
     {
         id: "menu_4",
+        slug: "panna-cotta-trai-cay-thanh-mat",
         name: "Panna Cotta Trái Cây Thanh Mát",
         tag: "🍮 Tráng Miệng Ý",
         categoryId: "cat_cold",
@@ -98,6 +107,7 @@ const FALLBACK_ITEMS = [
     },
     {
         id: "menu_5",
+        slug: "combo-hop-6-donut-qua-tang",
         name: "Combo Hộp 6 Donut Quà Tặng",
         tag: "🎁 Combo Tiết Kiệm",
         categoryId: "cat_combo",
@@ -121,6 +131,7 @@ const FALLBACK_ITEMS = [
     },
     {
         id: "menu_6",
+        slug: "hop-4-tart-trung-nong-gion",
         name: "Hộp 4 Tart Trứng Nóng Giòn",
         tag: "🥧 Bánh Nướng Nóng",
         categoryId: "cat_baked",
@@ -157,7 +168,8 @@ let currentQuantity = 1;
 
 async function initProductPage() {
     const urlParams = new URLSearchParams(window.location.search);
-    const productId = urlParams.get('id') || 'menu_1';
+    const pathMatch = window.location.pathname.match(/^\/san-pham\/([^/?#]+)/);
+    const productId = pathMatch ? decodeURIComponent(pathMatch[1]) : (urlParams.get('id') || urlParams.get('slug') || 'menu_1');
 
     let productData = null;
     let relatedProducts = [];
@@ -170,16 +182,16 @@ async function initProductPage() {
             localData = JSON.parse(raw);
             localTime = Number(localStorage.getItem('kitten_site_data_time')) || Number(localData?.updatedAt) || 0;
             const items = localData?.menu?.items || [];
-            const found = items.find(i => i.id === productId);
+            const found = items.find(i => i.id === productId || i.slug === productId);
             if (found) {
                 productData = found;
-                relatedProducts = items.filter(i => i.id !== productId).slice(0, 3);
+                relatedProducts = items.filter(i => i.id !== found.id).slice(0, 3);
             }
         }
     } catch (e) {}
 
     try {
-        const res = await fetch(`/api/products/${productId}?_t=${Date.now()}`);
+        const res = await fetch(`/api/products/${encodeURIComponent(productId)}?_t=${Date.now()}`);
         if (res.ok) {
             const json = await res.json();
             if (json.success && json.data) {
@@ -196,11 +208,11 @@ async function initProductPage() {
 
     if (!productData) {
         try {
-            const resContent = await fetch(`data/content.json?_t=${Date.now()}`);
+            const resContent = await fetch(`/data/content.json?_t=${Date.now()}`);
             if (resContent.ok) {
                 const data = await resContent.json();
                 const items = data?.menu?.items || [];
-                productData = items.find(i => i.id === productId) || items[0];
+                productData = items.find(i => i.id === productId || i.slug === productId) || items[0];
                 relatedProducts = items.filter(i => i.id !== productData?.id).slice(0, 3);
             }
         } catch (e) {
@@ -209,7 +221,7 @@ async function initProductPage() {
     }
 
     if (!productData && typeof FALLBACK_ITEMS !== 'undefined' && FALLBACK_ITEMS.length > 0) {
-        productData = FALLBACK_ITEMS.find(i => i.id === productId) || FALLBACK_ITEMS[0];
+        productData = FALLBACK_ITEMS.find(i => i.id === productId || i.slug === productId) || FALLBACK_ITEMS[0];
         relatedProducts = FALLBACK_ITEMS.filter(i => i.id !== productData?.id).slice(0, 3);
     }
 
@@ -335,9 +347,9 @@ function renderProductDetails(rawProduct) {
     const mainImg = document.getElementById('pdpMainImg');
     const thumbsContainer = document.getElementById('pdpThumbnails');
 
-    const gallery = (product.gallery && product.gallery.length > 0)
+    const gallery = ((product.gallery && product.gallery.length > 0)
         ? product.gallery
-        : [product.image || 'tai-nguyen/donut-choco.jpg'];
+        : [product.image || 'tai-nguyen/donut-choco.jpg']).map(normImg);
 
     if (mainImg) {
         mainImg.src = gallery[0];
@@ -350,7 +362,7 @@ function renderProductDetails(rawProduct) {
             const thumb = document.createElement('div');
             thumb.className = `pdp-thumb-item ${index === 0 ? 'active' : ''}`;
             thumb.setAttribute('data-img', imgUrl);
-            thumb.innerHTML = `<img src="${imgUrl}" alt="${product.name} ${index + 1}">`;
+            thumb.innerHTML = `<img src="${normImg(imgUrl)}" alt="${product.name} ${index + 1}">`;
             thumb.addEventListener('click', () => {
                 selectMainImage(imgUrl);
             });
@@ -359,7 +371,7 @@ function renderProductDetails(rawProduct) {
     }
 
     function selectMainImage(imgUrl) {
-        if (mainImg) mainImg.src = imgUrl;
+        if (mainImg) mainImg.src = normImg(imgUrl);
         document.querySelectorAll('.pdp-thumb-item').forEach(t => {
             t.classList.toggle('active', t.getAttribute('data-img') === imgUrl);
         });
@@ -714,13 +726,13 @@ function renderRelatedProducts(products) {
         card.innerHTML = `
             ${item.badge ? `<span class="hot-badge"><i class="fas fa-fire"></i> ${item.badge}</span>` : ''}
             <div class="menu-img">
-                <a href="product.html?id=${rawItem.id}">
-                    <img src="${item.image}" alt="${item.name}">
+                <a href="/san-pham/${rawItem.slug || rawItem.id}">
+                    <img src="${normImg(item.image)}" alt="${item.name}">
                 </a>
             </div>
             <div class="menu-info">
                 <span class="item-tag">${item.tag || (isEn ? '🍩 Cake' : '🍩 Món Bánh')}</span>
-                <h3><a href="product.html?id=${rawItem.id}" style="color:inherit; text-decoration:none;">${item.name}</a></h3>
+                <h3><a href="/san-pham/${rawItem.slug || rawItem.id}" style="color:inherit; text-decoration:none;">${item.name}</a></h3>
                 <p>${item.description || ''}</p>
                 <div class="menu-card-bottom">
                     <div class="menu-price-row">
@@ -728,7 +740,7 @@ function renderRelatedProducts(products) {
                         <span class="menu-price-subtext">${subtext}</span>
                     </div>
                     <div class="menu-card-actions">
-                        <a href="product.html?id=${rawItem.id}" class="menu-order-btn btn-view-detail" title="${isEn ? 'View Cake Details' : 'Xem chi tiết bánh'}">
+                        <a href="/san-pham/${rawItem.slug || rawItem.id}" class="menu-order-btn btn-view-detail" title="${isEn ? 'View Cake Details' : 'Xem chi tiết bánh'}">
                             <i class="fas fa-eye"></i> ${isEn ? 'Details' : 'Chi tiết'}
                         </a>
                         ${(rawItem.stockStatus === 'pre_order' || rawItem.isPreOrder) ? `

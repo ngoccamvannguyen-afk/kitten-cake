@@ -109,6 +109,7 @@
     "items": [
       {
         "id": "menu_1",
+        "slug": "donut-xop-mem-signature",
         "name": "Donut Xốp Mềm Signature",
         "tag": "🍩 Món Signature",
         "categoryId": "cat_donut",
@@ -148,6 +149,7 @@
       },
       {
         "id": "menu_2",
+        "slug": "tart-trung-beo-ngay-gion-rum",
         "name": "Tart Trứng Béo Ngậy Giòn Rụm",
         "tag": "🥧 Bánh Nướng Nóng",
         "categoryId": "cat_baked",
@@ -175,6 +177,7 @@
       },
       {
         "id": "menu_3",
+        "slug": "oreo-cheesecake",
         "name": "Oreo Cheesecake",
         "tag": "🍰 Bánh Lạnh Hũ",
         "categoryId": "cat_cold",
@@ -202,6 +205,7 @@
       },
       {
         "id": "menu_4",
+        "slug": "panna-cotta-trai-cay-thanh-mat",
         "name": "Panna Cotta Trái Cây Thanh Mát",
         "tag": "🍮 Tráng Miệng Ý",
         "categoryId": "cat_cold",
@@ -237,6 +241,7 @@
       },
       {
         "id": "menu_5",
+        "slug": "combo-hop-6-donut-qua-tang",
         "name": "Combo Hộp 6 Donut Quà Tặng",
         "tag": "🎁 Combo Tiết Kiệm",
         "categoryId": "cat_combo",
@@ -264,6 +269,7 @@
       },
       {
         "id": "menu_6",
+        "slug": "hop-4-tart-trung-nong-gion",
         "name": "Hộp 4 Tart Trứng Nóng Giòn",
         "tag": "🥧 Bánh Nướng Nóng",
         "categoryId": "cat_baked",
