@@ -112,29 +112,65 @@ app.get('/order-tracking.js', (req, res) => {
   res.sendFile(path.join(__dirname, 'order-tracking.js'));
 });
 
-// Serve minified storefront CSS/JS explicitly (required on Vercel Express runtime)
+// Serve minified storefront CSS/JS with static literal paths so Vercel NFT bundles them
 app.get('/style.min.css', (req, res) => {
   res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
   res.setHeader('Content-Type', 'text/css; charset=UTF-8');
   res.sendFile(path.join(__dirname, 'style.min.css'));
 });
 
-[
-  'app.min.js',
-  'product.min.js',
-  'cart.min.js',
-  'products.min.js',
-  'i18n.min.js',
-  'chat-widget.min.js',
-  'blog.min.js',
-  'post.min.js',
-  'order-tracking.min.js'
-].forEach((minFile) => {
-  app.get('/' + minFile, (req, res) => {
-    res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
-    res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
-    res.sendFile(path.join(__dirname, minFile));
-  });
+app.get('/app.min.js', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+  res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
+  res.sendFile(path.join(__dirname, 'app.min.js'));
+});
+
+app.get('/product.min.js', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+  res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
+  res.sendFile(path.join(__dirname, 'product.min.js'));
+});
+
+app.get('/cart.min.js', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+  res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
+  res.sendFile(path.join(__dirname, 'cart.min.js'));
+});
+
+app.get('/products.min.js', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+  res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
+  res.sendFile(path.join(__dirname, 'products.min.js'));
+});
+
+app.get('/i18n.min.js', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+  res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
+  res.sendFile(path.join(__dirname, 'i18n.min.js'));
+});
+
+app.get('/chat-widget.min.js', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+  res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
+  res.sendFile(path.join(__dirname, 'chat-widget.min.js'));
+});
+
+app.get('/blog.min.js', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+  res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
+  res.sendFile(path.join(__dirname, 'blog.min.js'));
+});
+
+app.get('/post.min.js', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+  res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
+  res.sendFile(path.join(__dirname, 'post.min.js'));
+});
+
+app.get('/order-tracking.min.js', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+  res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
+  res.sendFile(path.join(__dirname, 'order-tracking.min.js'));
 });
 
 app.get('/robots.txt', (req, res) => {
