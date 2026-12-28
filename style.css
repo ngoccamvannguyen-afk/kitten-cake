@@ -5026,3 +5026,83 @@ h1, h2, h3, h4 {
     color: #2f7d4e;
     border-color: #b7e2c7;
 }
+
+/* Metallic Gold & Silver Color Swatch Pills */
+.color-swatch-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 0 0 1px rgba(200, 160, 85, 0.48), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+.color-swatch-dot.swatch-gold {
+    background: linear-gradient(135deg, #faebb4 0%, #d8ad4f 52%, #ab7c24 100%);
+}
+.color-swatch-dot.swatch-silver {
+    background: linear-gradient(135deg, #ffffff 0%, #d6dde6 52%, #9aa5b3 100%);
+}
+.flavor-pill.color-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+}
+
+/* Storefront Quick-Add Modal Overlay (Parisian Coquette) */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2200;
+    background: rgba(82, 55, 65, 0.42);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.modal-overlay .modal-dialog {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fffdfb;
+    border: 1.5px solid #d4af6a;
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(82, 55, 65, 0.28), inset 0 0 0 5px #fffdfb, inset 0 0 0 6px rgba(200, 160, 85, 0.22);
+}
+.modal-overlay .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    background: linear-gradient(90deg, #fff6f9 0%, #fceaf2 100%);
+    border-bottom: 1px solid rgba(200, 160, 85, 0.34);
+    border-radius: 24px 24px 0 0;
+}
+.modal-overlay .modal-header h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: #8c631c;
+    margin: 0;
+}
+.modal-overlay .modal-close-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(200, 160, 85, 0.5);
+    background: #fffdfb;
+    color: #8c631c;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-overlay .modal-body {
+    padding: 20px 22px 24px;
+}

@@ -36,7 +36,7 @@
 
         addItem(item, openDrawerAfterAdd = true) {
             const items = this.getItems();
-            const flavor = item.flavor || 'Dây mảnh • Vàng 18K';
+            const flavor = item.flavor || 'Gold';
             const letter = String(item.letter || 'A').toUpperCase().slice(0, 1);
             const letterStatus = (item.letterStatus === 'in_stock' || item.letterStatus === 'pre_order')
                 ? item.letterStatus

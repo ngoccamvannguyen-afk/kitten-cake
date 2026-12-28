@@ -542,7 +542,7 @@ function renderModalFlavorRows(flavorsList) {
 
     const list = (Array.isArray(flavorsList) && flavorsList.length > 0)
         ? flavorsList
-        : [{ name: 'Dây mảnh • Vàng 18K', image: 'tai-nguyen/products/coquette-1.webp' }];
+        : [{ name: 'Gold', image: 'tai-nguyen/products/coquette-1.webp' }];
 
     list.forEach(flavor => {
         const name = typeof flavor === 'string' ? flavor : (flavor.name || '');
@@ -718,15 +718,13 @@ function addFlavorRow(name = '', image = 'tai-nguyen/products/coquette-1.webp', 
     container.appendChild(row);
 }
 
-// Preset 4 jewelry finishes
+// Preset Gold / Silver colors
 window.presetDonutFlavors = function() {
     renderModalFlavorRows([
-        { name: 'Vàng Hồng 18K', image: 'tai-nguyen/products/coquette-1.webp' },
-        { name: 'Vàng Champagne', image: 'tai-nguyen/products/coquette-1.webp' },
-        { name: 'Bạc S925', image: 'tai-nguyen/products/nova-1.webp' },
-        { name: 'Rose Gold', image: 'tai-nguyen/products/seashell-1.webp' }
+        { name: 'Gold', image: 'tai-nguyen/products/coquette-1.webp' },
+        { name: 'Silver', image: 'tai-nguyen/products/coquette-1.webp' }
     ]);
-    showToast('Đã nạp mẫu 4 phiên bản màu mạ kèm ảnh!', 'success');
+    showToast('Đã nạp mẫu 2 màu Gold & Silver kèm bảng chữ cái A–Z!', 'success');
 };
 
 // Quick select main dish image
@@ -900,7 +898,7 @@ document.getElementById('btnSaveMenuItem').addEventListener('click', async () =>
 
     if (flavors.length === 0) {
         flavors.push({
-            name: 'Dây mảnh • Vàng 18K',
+            name: 'Gold',
             image: imageSrc || 'tai-nguyen/products/coquette-1.webp',
             letterInventory: normalizeAdminLetterInv(null)
         });

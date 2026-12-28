@@ -105,7 +105,7 @@
   "menu": {
     "sectionTitlePart1": "Bộ Sưu Tập",
     "sectionTitleHighlight": "Kitten Charm",
-    "sectionDescription": "Tất cả 5 thiết kế dây chuyền charm chữ cái A–Z hiện đang mở đặt trước (Pre-order). Chọn phân loại & chữ cái A–Z yêu thích trực tiếp trên từng sản phẩm!",
+    "sectionDescription": "Tất cả 5 thiết kế hiện đang mở Pre-order. Chọn màu Gold hoặc Silver và chữ cái A–Z yêu thích trên từng sản phẩm!",
     "items": [
       {
         "id": "kc_1",
@@ -134,7 +134,7 @@
         "inStock": "pre_order",
         "flavors": [
           {
-            "name": "Dây mảnh • Vàng 18K",
+            "name": "Gold",
             "image": "/tai-nguyen/products/coquette-1.webp",
             "letterInventory": {
               "A": "pre_order",
@@ -166,8 +166,8 @@
             }
           },
           {
-            "name": "Mix Choker Ngọc Trai",
-            "image": "/tai-nguyen/products/coquette-2.webp",
+            "name": "Silver",
+            "image": "/tai-nguyen/products/coquette-1.webp",
             "letterInventory": {
               "A": "pre_order",
               "B": "pre_order",
@@ -196,60 +196,6 @@
               "Y": "pre_order",
               "Z": "pre_order"
             }
-          },
-          {
-            "name": "Full Box Quà Nhung Hồng",
-            "image": "/tai-nguyen/products/coquette-3.webp",
-            "letterInventory": {
-              "A": "pre_order",
-              "B": "pre_order",
-              "C": "pre_order",
-              "D": "pre_order",
-              "E": "pre_order",
-              "F": "pre_order",
-              "G": "pre_order",
-              "H": "pre_order",
-              "I": "pre_order",
-              "J": "pre_order",
-              "K": "pre_order",
-              "L": "pre_order",
-              "M": "pre_order",
-              "N": "pre_order",
-              "O": "pre_order",
-              "P": "pre_order",
-              "Q": "pre_order",
-              "R": "pre_order",
-              "S": "pre_order",
-              "T": "pre_order",
-              "U": "pre_order",
-              "V": "pre_order",
-              "W": "pre_order",
-              "X": "pre_order",
-              "Y": "pre_order",
-              "Z": "pre_order"
-            }
-          }
-        ],
-        "addons": [
-          {
-            "id": "addon_starbox",
-            "name": "Hộp quà sao vàng Kitten Charm",
-            "price": 35000
-          },
-          {
-            "id": "addon_letter",
-            "name": "Thêm 1 charm chữ cái A-Z",
-            "price": 45000
-          },
-          {
-            "id": "addon_card",
-            "name": "Thiệp chúc mừng ép kim",
-            "price": 20000
-          },
-          {
-            "id": "addon_cloth",
-            "name": "Khăn lau trang sức chuyên dụng",
-            "price": 25000
           }
         ],
         "details": {
@@ -287,7 +233,7 @@
         "inStock": "pre_order",
         "flavors": [
           {
-            "name": "Mặt Oval Xà Cừ • Vàng 18K",
+            "name": "Gold",
             "image": "/tai-nguyen/products/nova-1.webp",
             "letterInventory": {
               "A": "pre_order",
@@ -319,8 +265,8 @@
             }
           },
           {
-            "name": "Mặt Tim Xà Cừ • Vàng 18K",
-            "image": "/tai-nguyen/products/nova-2.webp",
+            "name": "Silver",
+            "image": "/tai-nguyen/products/nova-1.webp",
             "letterInventory": {
               "A": "pre_order",
               "B": "pre_order",
@@ -349,60 +295,6 @@
               "Y": "pre_order",
               "Z": "pre_order"
             }
-          },
-          {
-            "name": "Full Box Quà Nhung Hồng",
-            "image": "/tai-nguyen/products/nova-3.webp",
-            "letterInventory": {
-              "A": "pre_order",
-              "B": "pre_order",
-              "C": "pre_order",
-              "D": "pre_order",
-              "E": "pre_order",
-              "F": "pre_order",
-              "G": "pre_order",
-              "H": "pre_order",
-              "I": "pre_order",
-              "J": "pre_order",
-              "K": "pre_order",
-              "L": "pre_order",
-              "M": "pre_order",
-              "N": "pre_order",
-              "O": "pre_order",
-              "P": "pre_order",
-              "Q": "pre_order",
-              "R": "pre_order",
-              "S": "pre_order",
-              "T": "pre_order",
-              "U": "pre_order",
-              "V": "pre_order",
-              "W": "pre_order",
-              "X": "pre_order",
-              "Y": "pre_order",
-              "Z": "pre_order"
-            }
-          }
-        ],
-        "addons": [
-          {
-            "id": "addon_starbox",
-            "name": "Hộp quà sao vàng Kitten Charm",
-            "price": 35000
-          },
-          {
-            "id": "addon_letter",
-            "name": "Thêm 1 charm chữ cái A-Z",
-            "price": 45000
-          },
-          {
-            "id": "addon_card",
-            "name": "Thiệp chúc mừng ép kim",
-            "price": 20000
-          },
-          {
-            "id": "addon_cloth",
-            "name": "Khăn lau trang sức chuyên dụng",
-            "price": 25000
           }
         ],
         "details": {
@@ -438,7 +330,7 @@
         "inStock": "pre_order",
         "flavors": [
           {
-            "name": "Dây mì vàng 40+5cm",
+            "name": "Gold",
             "image": "/tai-nguyen/products/seashell-1.webp",
             "letterInventory": {
               "A": "pre_order",
@@ -470,8 +362,8 @@
             }
           },
           {
-            "name": "Dây xích mảnh 40+5cm",
-            "image": "/tai-nguyen/products/seashell-2.webp",
+            "name": "Silver",
+            "image": "/tai-nguyen/products/seashell-1.webp",
             "letterInventory": {
               "A": "pre_order",
               "B": "pre_order",
@@ -500,60 +392,6 @@
               "Y": "pre_order",
               "Z": "pre_order"
             }
-          },
-          {
-            "name": "Full Box Quà Nhung Hồng",
-            "image": "/tai-nguyen/products/seashell-3.webp",
-            "letterInventory": {
-              "A": "pre_order",
-              "B": "pre_order",
-              "C": "pre_order",
-              "D": "pre_order",
-              "E": "pre_order",
-              "F": "pre_order",
-              "G": "pre_order",
-              "H": "pre_order",
-              "I": "pre_order",
-              "J": "pre_order",
-              "K": "pre_order",
-              "L": "pre_order",
-              "M": "pre_order",
-              "N": "pre_order",
-              "O": "pre_order",
-              "P": "pre_order",
-              "Q": "pre_order",
-              "R": "pre_order",
-              "S": "pre_order",
-              "T": "pre_order",
-              "U": "pre_order",
-              "V": "pre_order",
-              "W": "pre_order",
-              "X": "pre_order",
-              "Y": "pre_order",
-              "Z": "pre_order"
-            }
-          }
-        ],
-        "addons": [
-          {
-            "id": "addon_starbox",
-            "name": "Hộp quà sao vàng Kitten Charm",
-            "price": 35000
-          },
-          {
-            "id": "addon_letter",
-            "name": "Thêm 1 charm chữ cái A-Z",
-            "price": 45000
-          },
-          {
-            "id": "addon_card",
-            "name": "Thiệp chúc mừng ép kim",
-            "price": 20000
-          },
-          {
-            "id": "addon_cloth",
-            "name": "Khăn lau trang sức chuyên dụng",
-            "price": 25000
           }
         ],
         "details": {
@@ -589,7 +427,7 @@
         "inStock": "pre_order",
         "flavors": [
           {
-            "name": "Dây mảnh Charm Đôi",
+            "name": "Gold",
             "image": "/tai-nguyen/products/twin-1.webp",
             "letterInventory": {
               "A": "pre_order",
@@ -621,8 +459,8 @@
             }
           },
           {
-            "name": "Set 2 Tầng Layer",
-            "image": "/tai-nguyen/products/twin-2.webp",
+            "name": "Silver",
+            "image": "/tai-nguyen/products/twin-1.webp",
             "letterInventory": {
               "A": "pre_order",
               "B": "pre_order",
@@ -651,60 +489,6 @@
               "Y": "pre_order",
               "Z": "pre_order"
             }
-          },
-          {
-            "name": "Full Box Quà Nhung Hồng",
-            "image": "/tai-nguyen/products/twin-3.webp",
-            "letterInventory": {
-              "A": "pre_order",
-              "B": "pre_order",
-              "C": "pre_order",
-              "D": "pre_order",
-              "E": "pre_order",
-              "F": "pre_order",
-              "G": "pre_order",
-              "H": "pre_order",
-              "I": "pre_order",
-              "J": "pre_order",
-              "K": "pre_order",
-              "L": "pre_order",
-              "M": "pre_order",
-              "N": "pre_order",
-              "O": "pre_order",
-              "P": "pre_order",
-              "Q": "pre_order",
-              "R": "pre_order",
-              "S": "pre_order",
-              "T": "pre_order",
-              "U": "pre_order",
-              "V": "pre_order",
-              "W": "pre_order",
-              "X": "pre_order",
-              "Y": "pre_order",
-              "Z": "pre_order"
-            }
-          }
-        ],
-        "addons": [
-          {
-            "id": "addon_starbox",
-            "name": "Hộp quà sao vàng Kitten Charm",
-            "price": 35000
-          },
-          {
-            "id": "addon_letter",
-            "name": "Thêm 1 charm chữ cái A-Z",
-            "price": 45000
-          },
-          {
-            "id": "addon_card",
-            "name": "Thiệp chúc mừng ép kim",
-            "price": 20000
-          },
-          {
-            "id": "addon_cloth",
-            "name": "Khăn lau trang sức chuyên dụng",
-            "price": 25000
           }
         ],
         "details": {
@@ -740,7 +524,7 @@
         "inStock": "pre_order",
         "flavors": [
           {
-            "name": "Dây mì vàng • Tim Pha Lê Hồng",
+            "name": "Gold",
             "image": "/tai-nguyen/products/velvet-1.webp",
             "letterInventory": {
               "A": "pre_order",
@@ -772,8 +556,8 @@
             }
           },
           {
-            "name": "Kèm Hộp Quà Sao Vàng",
-            "image": "/tai-nguyen/products/velvet-2.webp",
+            "name": "Silver",
+            "image": "/tai-nguyen/products/velvet-1.webp",
             "letterInventory": {
               "A": "pre_order",
               "B": "pre_order",
@@ -802,60 +586,6 @@
               "Y": "pre_order",
               "Z": "pre_order"
             }
-          },
-          {
-            "name": "Set Quà Tặng + Thiệp Viết Tay",
-            "image": "/tai-nguyen/products/velvet-3.webp",
-            "letterInventory": {
-              "A": "pre_order",
-              "B": "pre_order",
-              "C": "pre_order",
-              "D": "pre_order",
-              "E": "pre_order",
-              "F": "pre_order",
-              "G": "pre_order",
-              "H": "pre_order",
-              "I": "pre_order",
-              "J": "pre_order",
-              "K": "pre_order",
-              "L": "pre_order",
-              "M": "pre_order",
-              "N": "pre_order",
-              "O": "pre_order",
-              "P": "pre_order",
-              "Q": "pre_order",
-              "R": "pre_order",
-              "S": "pre_order",
-              "T": "pre_order",
-              "U": "pre_order",
-              "V": "pre_order",
-              "W": "pre_order",
-              "X": "pre_order",
-              "Y": "pre_order",
-              "Z": "pre_order"
-            }
-          }
-        ],
-        "addons": [
-          {
-            "id": "addon_starbox",
-            "name": "Hộp quà sao vàng Kitten Charm",
-            "price": 35000
-          },
-          {
-            "id": "addon_letter",
-            "name": "Thêm 1 charm chữ cái A-Z",
-            "price": 45000
-          },
-          {
-            "id": "addon_card",
-            "name": "Thiệp chúc mừng ép kim",
-            "price": 20000
-          },
-          {
-            "id": "addon_cloth",
-            "name": "Khăn lau trang sức chuyên dụng",
-            "price": 25000
           }
         ],
         "details": {
@@ -1053,24 +783,26 @@
         {
           "id": "kc_1",
           "name": "Coquette Letter Edit - Dây chuyền nơ mềm mại",
-          "flavor": "Dây mảnh • Chọn chữ A-Z",
+          "flavor": "Gold",
           "price": 340000,
           "quantity": 1,
           "image": "/tai-nguyen/products/coquette-1.webp",
           "letter": "H",
           "letterStatus": "pre_order",
-          "isPreOrder": true
+          "isPreOrder": true,
+          "toppings": []
         },
         {
           "id": "kc_5",
           "name": "Velvet Heart Letter - Dây chuyền tim hồng & chữ",
-          "flavor": "Kèm Hộp Quà Sao Vàng Kitten Charm",
+          "flavor": "Silver",
           "price": 380000,
           "quantity": 1,
           "image": "/tai-nguyen/products/velvet-1.webp",
           "letter": "L",
           "letterStatus": "pre_order",
-          "isPreOrder": true
+          "isPreOrder": true,
+          "toppings": []
         }
       ],
       "subtotal": 720000,
@@ -1095,13 +827,14 @@
         {
           "id": "kc_2",
           "name": "Nova Oval Initial - Charm oval xà cừ & chữ cái",
-          "flavor": "Mặt Oval Xà Cừ • Chọn chữ A-Z",
+          "flavor": "Gold",
           "price": 360000,
           "quantity": 1,
           "image": "/tai-nguyen/products/nova-1.webp",
           "letter": "Z",
           "letterStatus": "pre_order",
-          "isPreOrder": true
+          "isPreOrder": true,
+          "toppings": []
         }
       ],
       "subtotal": 360000,
@@ -1126,13 +859,14 @@
         {
           "id": "kc_3",
           "name": "Seashell Whisper - Dây chuyền xà cừ ánh ngọc",
-          "flavor": "Dây mì vàng 40+5cm • Chọn chữ A-Z",
+          "flavor": "Gold",
           "price": 320000,
           "quantity": 1,
           "image": "/tai-nguyen/products/seashell-1.webp",
           "letter": "E",
           "letterStatus": "pre_order",
-          "isPreOrder": true
+          "isPreOrder": true,
+          "toppings": []
         }
       ],
       "subtotal": 320000,
@@ -1146,5 +880,5 @@
       "createdAt": "2026-12-28T06:45:00.000Z"
     }
   ],
-  "updatedAt": 1798474403919
+  "updatedAt": 1798474686655
 }

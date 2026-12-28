@@ -498,7 +498,7 @@ function setupQuickCartListener() {
             }
         }
         if (item && window.KittenCart) {
-            let flavorName = 'Dây mảnh • Vàng 18K';
+            let flavorName = 'Gold';
             let itemImage = item.image || '/tai-nguyen/products/coquette-1.webp';
             let letterInv = null;
             if (item.flavors && item.flavors.length > 0) {

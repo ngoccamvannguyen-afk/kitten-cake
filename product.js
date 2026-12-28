@@ -19,9 +19,8 @@ const FALLBACK_ITEMS = [
             "/tai-nguyen/products/coquette-5.webp"
         ],
         flavors: [
-            { name: "Dây mảnh • Chọn chữ A-Z (ghi chú)", image: "/tai-nguyen/products/coquette-1.webp" },
-            { name: "Mix Choker Ngọc Trai • Chọn chữ A-Z", image: "/tai-nguyen/products/coquette-2.webp" },
-            { name: "Full Box Quà Nhung Hồng", image: "/tai-nguyen/products/coquette-3.webp" }
+            { name: "Gold", image: "/tai-nguyen/products/coquette-1.webp" },
+            { name: "Silver", image: "/tai-nguyen/products/coquette-1.webp" }
         ],
         details: {
             shelfLife: "Bảo hành hỗ trợ làm sáng & thay khoen tại Kitten Charm.",
@@ -58,7 +57,7 @@ function getNormalizedLetterInventory(flavorObj, productObj) {
 }
 
 let currentProduct = null;
-let selectedFlavor = 'Dây mảnh • Vàng 18K';
+let selectedFlavor = 'Gold';
 let selectedFlavorObj = null;
 let selectedFlavorImage = '/tai-nguyen/products/coquette-1.webp';
 let selectedLetter = 'A';
@@ -271,8 +270,8 @@ function renderProductDetails(rawProduct) {
     const flavorContainer = document.getElementById('flavorSelector');
     const flavorDisplay = document.getElementById('selectedFlavorName');
     const defaultFlavors = [
-        { name: 'Dây mảnh • Vàng 18K', image: gallery[0] },
-        { name: 'Full Box Quà Nhung Hồng', image: gallery[0] }
+        { name: 'Gold', image: gallery[0] },
+        { name: 'Silver', image: gallery[0] }
     ];
     const flavors = ((rawProduct.flavors && rawProduct.flavors.length > 0) ? rawProduct.flavors : defaultFlavors).map(f =>
         typeof f === 'string' ? { name: f, image: gallery[0] } : { ...f, image: normImg(f.image || gallery[0]) }
@@ -344,9 +343,12 @@ function renderProductDetails(rawProduct) {
         flavors.forEach((flavorObj, index) => {
             const pill = document.createElement('button');
             pill.type = 'button';
-            pill.className = `flavor-pill visual-pill ${index === 0 ? 'active' : ''}`;
+            const lowerName = String(flavorObj.name || '').toLowerCase();
+            const isSilver = lowerName.includes('silver') || lowerName.includes('bạc');
+            const swatchCls = isSilver ? 'swatch-silver' : 'swatch-gold';
+            pill.className = `flavor-pill color-pill ${index === 0 ? 'active' : ''}`;
             pill.innerHTML = `
-                <img src="${getThumbFlavorImg(flavorObj.image)}" alt="" class="flavor-mini-thumb" width="32" height="32" decoding="async">
+                <span class="color-swatch-dot ${swatchCls}"></span>
                 <span>${flavorObj.name}</span>
                 <i class="fas fa-check checkmark"></i>
             `;
@@ -364,38 +366,7 @@ function renderProductDetails(rawProduct) {
         });
     }
 
-    const toppingContainer = document.getElementById('toppingSelector');
-    const toppingCountEl = document.getElementById('selectedToppingsCount');
-    const addonsList = (Array.isArray(rawProduct.addons) && rawProduct.addons.length > 0) ? rawProduct.addons : DEFAULT_GIFT_ADDONS;
     selectedAddons = [];
-
-    if (toppingContainer) {
-        toppingContainer.innerHTML = '';
-        addonsList.forEach(addon => {
-            const pill = document.createElement('button');
-            pill.type = 'button';
-            pill.className = 'topping-pill';
-            const dispPrice = isEn ? `+$${(addon.price / 25000).toFixed(2)}` : `+${(addon.price / 1000).toFixed(0)}k`;
-            pill.innerHTML = `
-                <span class="topping-check"><i class="fas fa-check"></i></span>
-                <span class="topping-name">${addon.name}</span>
-                <span class="topping-price">${dispPrice}</span>
-            `;
-            pill.addEventListener('click', () => {
-                const idx = selectedAddons.findIndex(a => a.name === addon.name);
-                if (idx > -1) {
-                    selectedAddons.splice(idx, 1);
-                    pill.classList.remove('active');
-                } else {
-                    selectedAddons.push({ name: addon.name, price: Number(addon.price) || 0 });
-                    pill.classList.add('active');
-                }
-                if (toppingCountEl) toppingCountEl.textContent = `${isEn ? 'Selected:' : 'Đã chọn:'} ${selectedAddons.length}`;
-                updateSubtotalPreview();
-            });
-            toppingContainer.appendChild(pill);
-        });
-    }
 
     const details = product.details || {};
     const ingEl = document.getElementById('pdpDetailIngredients');

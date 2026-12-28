@@ -21,7 +21,7 @@ const FALLBACK_CATALOG_DATA = {
                 rating: 5.0, reviewsCount: 148, isFeatured: true, badge: "Best Seller • Coquette",
                 description: "Thiết kế phối tầng tiểu thư cực ngọt với charm nơ vàng mảnh, trái tim pha lê hồng cắt facet và chữ cái đính đá lấp lánh.",
                 image: "/tai-nguyen/products/coquette-1.webp", status: "active", inStock: "pre_order", stockStatus: "pre_order", isPreOrder: true,
-                flavors: [{ name: "Dây mảnh • Vàng 18K", image: "/tai-nguyen/products/coquette-1.webp" }]
+                flavors: [{ name: "Gold", image: "/tai-nguyen/products/coquette-1.webp" }, { name: "Silver", image: "/tai-nguyen/products/coquette-1.webp" }]
             },
             {
                 id: "kc_2", slug: "nova-oval-initial",
@@ -30,7 +30,7 @@ const FALLBACK_CATALOG_DATA = {
                 rating: 5.0, reviewsCount: 132, isFeatured: true, badge: "It-Girl Pick • Luxury",
                 description: "Mặt oval xà cừ thiên nhiên khắc tia sao ánh vàng sang chảnh, kết hợp charm ngôi sao mini và chữ cái đính đá CZ bắt sáng.",
                 image: "/tai-nguyen/products/nova-1.webp", status: "active", inStock: "pre_order", stockStatus: "pre_order", isPreOrder: true,
-                flavors: [{ name: "Mặt Oval Xà Cừ • Vàng 18K", image: "/tai-nguyen/products/nova-1.webp" }]
+                flavors: [{ name: "Gold", image: "/tai-nguyen/products/nova-1.webp" }, { name: "Silver", image: "/tai-nguyen/products/nova-1.webp" }]
             },
             {
                 id: "kc_3", slug: "seashell-whisper",
@@ -39,7 +39,7 @@ const FALLBACK_CATALOG_DATA = {
                 rating: 4.9, reviewsCount: 96, isFeatured: true, badge: "Mermaid Glow",
                 description: "Mặt vỏ sò xà cừ ánh ngũ sắc, điểm xuyết viên đá vuông hồng phấn và charm chữ cái đính đá trên dây mì vàng bóng mượt.",
                 image: "/tai-nguyen/products/seashell-1.webp", status: "active", inStock: "pre_order", stockStatus: "pre_order", isPreOrder: true,
-                flavors: [{ name: "Dây mì vàng 40+5cm", image: "/tai-nguyen/products/seashell-1.webp" }]
+                flavors: [{ name: "Gold", image: "/tai-nguyen/products/seashell-1.webp" }, { name: "Silver", image: "/tai-nguyen/products/seashell-1.webp" }]
             },
             {
                 id: "kc_4", slug: "twin-charm-duo",
@@ -48,7 +48,7 @@ const FALLBACK_CATALOG_DATA = {
                 rating: 5.0, reviewsCount: 114, isFeatured: true, badge: "Sparkle Duo",
                 description: "Combo charm đôi siêu bắt sáng gồm trái tim vàng khảm đá hồng, charm ngôi sao pha lê và chữ cái đính đá CZ.",
                 image: "/tai-nguyen/products/twin-1.webp", status: "active", inStock: "pre_order", stockStatus: "pre_order", isPreOrder: true,
-                flavors: [{ name: "Dây mảnh Charm Đôi", image: "/tai-nguyen/products/twin-1.webp" }]
+                flavors: [{ name: "Gold", image: "/tai-nguyen/products/twin-1.webp" }, { name: "Silver", image: "/tai-nguyen/products/twin-1.webp" }]
             },
             {
                 id: "kc_5", slug: "velvet-heart-letter",
@@ -57,7 +57,7 @@ const FALLBACK_CATALOG_DATA = {
                 rating: 5.0, reviewsCount: 165, isFeatured: true, badge: "Signature Gift",
                 description: "Trái tim pha lê hồng ngọt ngào ôm vòng halo đính đá tựa hành tinh lấp lánh, phối cùng chữ cái thư pháp đính pha lê.",
                 image: "/tai-nguyen/products/velvet-1.webp", status: "active", inStock: "pre_order", stockStatus: "pre_order", isPreOrder: true,
-                flavors: [{ name: "Dây mì vàng • Tim Pha Lê Hồng", image: "/tai-nguyen/products/velvet-1.webp" }]
+                flavors: [{ name: "Gold", image: "/tai-nguyen/products/velvet-1.webp" }, { name: "Silver", image: "/tai-nguyen/products/velvet-1.webp" }]
             }
         ]
     }
@@ -436,7 +436,7 @@ function openQuickAdd(rawItem) {
     quickQuantity = 1;
     const rawFlavors = (Array.isArray(rawItem.flavors) && rawItem.flavors.length > 0)
         ? rawItem.flavors
-        : [{ name: 'Dây mảnh • Vàng 18K', image: rawItem.image }];
+        : [{ name: 'Gold', image: rawItem.image }, { name: 'Silver', image: rawItem.image }];
     const flavors = rawFlavors.map(f => typeof f === 'string' ? { name: f, image: rawItem.image } : f);
     selectedFlavorObj = flavors[0];
     selectedFlavor = flavors[0].name;
@@ -461,9 +461,10 @@ function openQuickAdd(rawItem) {
     flavors.forEach((f, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
+        const isSilver = String(f.name || '').toLowerCase().includes('silver');
         btn.className = `btn-flavor-chip ${idx === 0 ? 'active' : ''}`;
-        btn.style.cssText = 'padding:8px 12px; border:1.5px solid #ead29c; background:#fffdfb; border-radius:10px; font-weight:700; cursor:pointer; font-size:0.83rem; transition:all 0.2s; color:#593e47;';
-        btn.textContent = f.name;
+        btn.style.cssText = 'display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:9px 14px; border:1.5px solid #ead29c; background:#fffdfb; border-radius:999px; font-weight:700; cursor:pointer; font-size:0.88rem; transition:all 0.2s; color:#593e47;';
+        btn.innerHTML = `<span class="color-swatch-dot ${isSilver ? 'swatch-silver' : 'swatch-gold'}"></span><span>${f.name}</span>`;
         if (idx === 0) {
             btn.style.borderColor = '#c96c8d';
             btn.style.background = '#fce7f0';
@@ -501,7 +502,7 @@ function addToCart(item, flavor, quantity, letter, letterStatus) {
         window.KittenCart.addItem({
             id: item.id,
             name: item.name,
-            flavor: flavor || 'Dây mảnh • Vàng 18K',
+            flavor: flavor || 'Gold',
             letter: letter || 'A',
             letterStatus: finalStatus,
             price: Number(item.price),
