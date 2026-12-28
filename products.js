@@ -3,186 +3,61 @@ function normImg(url) {
     return /^(https?:\/\/|data:|\/)/i.test(url) ? url : '/' + String(url).replace(/^\/+/, '');
 }
 
-// Kitten Cake - Products Catalog Controller
+// Kitten Charm - Products Catalog Controller
+// Displays ALL categories & products dynamically from API / content.json (NO hardcoded whitelist filter!)
 const FALLBACK_CATALOG_DATA = {
     categories: [
-        {
-            id: "cat_donut",
-            slug: "donut-signature",
-            name: "Donut Signature 10K",
-            icon: "fa-cookie-bite",
-            badge: "Hot",
-            description: "Donut ruột mềm xốp đồng giá 10k nướng tươi mỗi ngày, ngập tràn vị ngọt ngào."
-        },
-        {
-            id: "cat_baked",
-            slug: "banh-nuong-nong",
-            name: "Bánh Nướng Nóng",
-            icon: "fa-fire-alt",
-            badge: "Thơm Giòn",
-            description: "Tart trứng vỏ ngàn lớp giòn rụm ngát hương bơ Pháp."
-        },
-        {
-            id: "cat_cold",
-            slug: "banh-lanh-hu",
-            name: "Bánh Lạnh & Mousse Hũ",
-            icon: "fa-ice-cream",
-            badge: "Bestseller",
-            description: "Oreo Cheesecake béo ngậy, Panna Cotta chua ngọt đóng hũ cực tiện lợi."
-        },
-        {
-            id: "cat_combo",
-            slug: "combo-hop-qua",
-            name: "Combo & Hộp Quà Tặng",
-            icon: "fa-gift",
-            badge: "Tiết Kiệm",
-            description: "Set bánh hộp mèo Kitten Cake siêu dễ thương cho sinh nhật, tiệc lớp, quà tặng."
-        }
+        { id: "cat_necklace", slug: "day-chuyen-charm", name: "Dây Chuyền Charm", icon: "fa-gem", badge: "Hot" },
+        { id: "cat_earrings", slug: "khuyen-tai", name: "Khuyên Tai", icon: "fa-star", badge: "Sắp ra mắt" },
+        { id: "cat_belly", slug: "khuyen-ron", name: "Khuyên Rốn", icon: "fa-sun", badge: "Sắp ra mắt" },
+        { id: "cat_bracelet", slug: "vong-kieng-tay", name: "Vòng / Kiềng Tay", icon: "fa-heart", badge: "Sắp ra mắt" }
     ],
     menu: {
         items: [
             {
-                id: "menu_1",
-                name: "Donut Xốp Mềm Signature",
-                tag: "🍩 Món Signature",
-                categoryId: "cat_donut",
-                price: 10000,
-                originalPrice: 15000,
-                rating: 5.0,
-                reviewsCount: 128,
-                isFeatured: true,
-                badge: "Best Seller • Món Chính",
-                description: "Món bánh chủ đạo nướng tươi mỗi ngày, ruột mềm xốp phủ socola Bỉ, cốm cầu vồng, dâu tây hoặc matcha ngọt dịu.",
-                image: "/tai-nguyen/donut-collection.webp",
-                status: "active",
-                inStock: true,
-                flavors: [
-                    { name: "Vị Choco", image: "/tai-nguyen/donut-choco.webp" },
-                    { name: "Vị Vani", image: "/tai-nguyen/donut-vani.webp" },
-                    { name: "Vị Matcha", image: "/tai-nguyen/donut-matcha.webp" },
-                    { name: "Vị Dâu", image: "/tai-nguyen/donut-dau.webp" }
-                ],
-                details: {
-                    shelfLife: "Dùng ngon nhất trong ngày hoặc 2 ngày ngăn mát tủ lạnh.",
-                    ingredients: "Bột mì thượng hạng, bơ lạt nguyên chất, trứng gà tươi, men Pháp, sốt chocolate và matcha nhập khẩu."
-                }
+                id: "kc_1", slug: "coquette-letter-edit",
+                name: "Coquette Letter Edit - Dây chuyền nơ mềm mại", tag: "🎀 Dây Chuyền Charm",
+                categoryId: "cat_necklace", price: 340000, originalPrice: 420000,
+                rating: 5.0, reviewsCount: 148, isFeatured: true, badge: "Best Seller • Coquette",
+                description: "Thiết kế phối tầng tiểu thư cực ngọt với charm nơ vàng mảnh, trái tim pha lê hồng cắt facet và chữ cái đính đá lấp lánh.",
+                image: "/tai-nguyen/products/coquette-1.webp", status: "active", inStock: "pre_order", stockStatus: "pre_order", isPreOrder: true,
+                flavors: [{ name: "Dây mảnh • Vàng 18K", image: "/tai-nguyen/products/coquette-1.webp" }]
             },
             {
-                id: "menu_2",
-                name: "Tart Trứng Béo Ngậy Giòn Rụm",
-                tag: "🥧 Bánh Nướng Nóng",
-                categoryId: "cat_baked",
-                price: 18000,
-                originalPrice: 22000,
-                rating: 4.9,
-                reviewsCount: 94,
-                isFeatured: true,
-                badge: "Vỏ Ngàn Lớp",
-                description: "Lớp vỏ ngàn lớp giòn tan rụm kết hợp cùng nhân kem trứng sữa nướng xém mặt thơm lừng béo ngậy chuẩn vị Hồng Kông.",
-                image: "/tai-nguyen/tart-trung.webp",
-                status: "active",
-                inStock: true,
-                flavors: [
-                    { name: "Tart Trứng Truyền Thống", image: "/tai-nguyen/tart-trung.webp" }
-                ],
-                details: {
-                    shelfLife: "Ngon nhất khi ăn nóng trong ngày; bảo quản ngăn mát 2 ngày, làm nóng lại bằng nồi chiên không dầu 3 phút.",
-                    ingredients: "Bột ngàn lớp cao cấp, lòng đỏ trứng gà tươi, whipping cream, sữa tươi tiệt trùng, bơ Anchor."
-                }
+                id: "kc_2", slug: "nova-oval-initial",
+                name: "Nova Oval Initial - Charm oval xà cừ & chữ cái", tag: "✨ Dây Chuyền Charm",
+                categoryId: "cat_necklace", price: 360000, originalPrice: 450000,
+                rating: 5.0, reviewsCount: 132, isFeatured: true, badge: "It-Girl Pick • Luxury",
+                description: "Mặt oval xà cừ thiên nhiên khắc tia sao ánh vàng sang chảnh, kết hợp charm ngôi sao mini và chữ cái đính đá CZ bắt sáng.",
+                image: "/tai-nguyen/products/nova-1.webp", status: "active", inStock: "pre_order", stockStatus: "pre_order", isPreOrder: true,
+                flavors: [{ name: "Mặt Oval Xà Cừ • Vàng 18K", image: "/tai-nguyen/products/nova-1.webp" }]
             },
             {
-                id: "menu_3",
-                name: "Oreo Cheesecake",
-                tag: "🍰 Bánh Lạnh Hũ",
-                categoryId: "cat_cold",
-                price: 35000,
-                originalPrice: 40000,
-                rating: 5.0,
-                reviewsCount: 86,
-                isFeatured: true,
-                badge: "Yêu Thích",
-                description: "Sự kết hợp hoàn hảo giữa cream cheese béo ngậy chua dịu và vụn bánh quy Oreo giòn rụm, đóng hũ sạch sẽ tiện lợi.",
-                image: "/tai-nguyen/oreo-cheesecake.webp",
-                status: "active",
-                inStock: true,
-                flavors: [
-                    { name: "Oreo Vụn Giòn", image: "/tai-nguyen/oreo-cheesecake.webp" }
-                ],
-                details: {
-                    shelfLife: "Bảo quản ngăn mát từ 3 - 5 ngày. Dùng lạnh trực tiếp.",
-                    ingredients: "Cream cheese New Zealand, bánh Oreo nguyên bản, whipping cream tươi, bơ lạt, đường ăn kiêng nhẹ."
-                }
+                id: "kc_3", slug: "seashell-whisper",
+                name: "Seashell Whisper - Dây chuyền xà cừ ánh ngọc", tag: "🐚 Dây Chuyền Charm",
+                categoryId: "cat_necklace", price: 320000, originalPrice: 390000,
+                rating: 4.9, reviewsCount: 96, isFeatured: true, badge: "Mermaid Glow",
+                description: "Mặt vỏ sò xà cừ ánh ngũ sắc, điểm xuyết viên đá vuông hồng phấn và charm chữ cái đính đá trên dây mì vàng bóng mượt.",
+                image: "/tai-nguyen/products/seashell-1.webp", status: "active", inStock: "pre_order", stockStatus: "pre_order", isPreOrder: true,
+                flavors: [{ name: "Dây mì vàng 40+5cm", image: "/tai-nguyen/products/seashell-1.webp" }]
             },
             {
-                id: "menu_4",
-                name: "Panna Cotta Trái Cây Thanh Mát",
-                tag: "🍮 Tráng Miệng Ý",
-                categoryId: "cat_cold",
-                price: 25000,
-                originalPrice: 30000,
-                rating: 4.8,
-                reviewsCount: 62,
-                isFeatured: false,
-                badge: "Thanh Mát",
-                description: "Món tráng miệng thanh mát từ nước Ý, pudding sữa mềm mịn tan ngay trên đầu lưỡi cùng sốt mứt trái cây chua ngọt.",
-                image: "/tai-nguyen/panna-cotta.webp",
-                status: "active",
-                inStock: true,
-                flavors: [
-                    { name: "Sốt Dâu Tây Tươi", image: "/tai-nguyen/panna-cotta.webp" },
-                    { name: "Sốt Chanh Dây Chua Ngọt", image: "/tai-nguyen/panna-cotta.webp" },
-                    { name: "Sốt Kiwi Xanh", image: "/tai-nguyen/panna-cotta.webp" }
-                ],
-                details: {
-                    shelfLife: "Dùng lạnh, bảo quản ngăn mát tủ lạnh trong 3 ngày.",
-                    ingredients: "Sữa tươi Đà Lạt, whipping cream, gelatin hữu cơ, mứt trái cây cô đặc tự nấu không chất bảo quản."
-                }
+                id: "kc_4", slug: "twin-charm-duo",
+                name: "Twin Charm Duo - Dây chuyền đôi charm chữ", tag: "💖 Dây Chuyền Charm",
+                categoryId: "cat_necklace", price: 350000, originalPrice: 430000,
+                rating: 5.0, reviewsCount: 114, isFeatured: true, badge: "Sparkle Duo",
+                description: "Combo charm đôi siêu bắt sáng gồm trái tim vàng khảm đá hồng, charm ngôi sao pha lê và chữ cái đính đá CZ.",
+                image: "/tai-nguyen/products/twin-1.webp", status: "active", inStock: "pre_order", stockStatus: "pre_order", isPreOrder: true,
+                flavors: [{ name: "Dây mảnh Charm Đôi", image: "/tai-nguyen/products/twin-1.webp" }]
             },
             {
-                id: "menu_5",
-                name: "Combo Hộp 6 Donut Quà Tặng",
-                tag: "🎁 Combo Tiết Kiệm",
-                categoryId: "cat_combo",
-                price: 50000,
-                originalPrice: 60000,
-                rating: 5.0,
-                reviewsCount: 115,
-                isFeatured: true,
-                badge: "Mua 5 Tặng 1",
-                description: "Hộp quà tặng mèo Kitten Cake siêu cưng gồm 6 chiếc Donut đủ vị (Choco, Vani, Dâu tây, Matcha, Hạnh nhân). Tặng kèm thiệp nhỏ!",
-                image: "/tai-nguyen/donut-box.webp",
-                status: "active",
-                inStock: true,
-                flavors: [
-                    { name: "Set Mix 6 Vị Đầy Đủ", image: "/tai-nguyen/donut-box.webp" }
-                ],
-                details: {
-                    shelfLife: "Dùng trong 24h - 48h. Thích hợp mang tặng bạn bè, người yêu, sinh nhật.",
-                    ingredients: "Đầy đủ các vị signature Donut Kitten Cake."
-                }
-            },
-            {
-                id: "menu_6",
-                name: "Hộp 4 Tart Trứng Nóng Giòn",
-                tag: "🥧 Bánh Nướng Nóng",
-                categoryId: "cat_baked",
-                price: 65000,
-                originalPrice: 72000,
-                rating: 4.9,
-                reviewsCount: 57,
-                isFeatured: false,
-                badge: "Tiết Kiệm",
-                description: "Set 4 chiếc Tart trứng nướng nóng hổi đóng hộp sang trọng, giòn tan ngàn lớp cho bữa xế văn phòng ấm áp.",
-                image: "/tai-nguyen/tart-trung.webp",
-                status: "active",
-                inStock: true,
-                flavors: [
-                    { name: "Hộp 4 Chiếc Tiêu Chuẩn", image: "/tai-nguyen/tart-trung.webp" }
-                ],
-                details: {
-                    shelfLife: "Ăn ngon nhất khi còn ấm giòn trong ngày.",
-                    ingredients: "Trứng gà tươi, whipping cream, bơ lạt hảo hạng."
-                }
+                id: "kc_5", slug: "velvet-heart-letter",
+                name: "Velvet Heart Letter - Dây chuyền tim hồng & chữ", tag: "💗 Dây Chuyền Charm",
+                categoryId: "cat_necklace", price: 380000, originalPrice: 460000,
+                rating: 5.0, reviewsCount: 165, isFeatured: true, badge: "Signature Gift",
+                description: "Trái tim pha lê hồng ngọt ngào ôm vòng halo đính đá tựa hành tinh lấp lánh, phối cùng chữ cái thư pháp đính pha lê.",
+                image: "/tai-nguyen/products/velvet-1.webp", status: "active", inStock: "pre_order", stockStatus: "pre_order", isPreOrder: true,
+                flavors: [{ name: "Dây mì vàng • Tim Pha Lê Hồng", image: "/tai-nguyen/products/velvet-1.webp" }]
             }
         ]
     }
@@ -195,10 +70,28 @@ let currentSearchTerm = '';
 let activePriceFilter = 'all';
 let activeSort = 'default';
 
-// Quick Modal State
+const ALPHABET_AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 let currentQuickItem = null;
 let selectedFlavor = null;
+let selectedFlavorObj = null;
+let selectedQuickLetter = 'A';
+let selectedQuickLetterStatus = 'pre_order';
 let quickQuantity = 1;
+
+function getNormalizedQuickLetterInventory(flavorObj, productObj) {
+    const fallbackStatus = (productObj?.inStock === false || productObj?.stockStatus === 'out_of_stock')
+        ? 'out_of_stock'
+        : ((productObj?.stockStatus === 'in_stock' || productObj?.inStock === true) ? 'in_stock' : 'pre_order');
+    const raw = (flavorObj && typeof flavorObj === 'object' && flavorObj.letterInventory && typeof flavorObj.letterInventory === 'object')
+        ? flavorObj.letterInventory
+        : {};
+    const out = {};
+    ALPHABET_AZ.forEach(l => {
+        const val = raw[l];
+        out[l] = (val === 'in_stock' || val === 'pre_order' || val === 'out_of_stock') ? val : fallbackStatus;
+    });
+    return out;
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     initCatalog();
@@ -206,13 +99,11 @@ document.addEventListener('DOMContentLoaded', () => {
     updateCartBadge();
 });
 
-// Format Currency
 function formatCurrency(amount) {
     if (isNaN(amount)) return '0đ';
     return Number(amount).toLocaleString('vi-VN') + 'đ';
 }
 
-// Toast Notification
 function showToast(message, type = 'success') {
     const container = document.getElementById('toastContainer');
     if (!container) return;
@@ -221,31 +112,22 @@ function showToast(message, type = 'success') {
     const icon = type === 'success' ? 'fa-check-circle' : 'fa-info-circle';
     toast.innerHTML = `<i class="fas ${icon}"></i> <span>${message}</span>`;
     container.appendChild(toast);
-    setTimeout(() => {
-        if (toast.parentNode) toast.parentNode.removeChild(toast);
-    }, 3500);
+    setTimeout(() => { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 3500);
 }
 
-// Sync Cart Badge
 function updateCartBadge() {
     const badge = document.getElementById('cartCountBadge');
     if (!badge) return;
     try {
-        const raw = localStorage.getItem('kitten_cart_v2');
-        const cart = raw ? JSON.parse(raw) : [];
+        const cart = JSON.parse(localStorage.getItem('kittencharm_cart_v1') || '[]');
         const totalCount = cart.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
-        if (totalCount > 0) {
-            badge.textContent = totalCount;
-            badge.style.display = 'flex';
-        } else {
-            badge.style.display = 'none';
-        }
+        badge.textContent = totalCount;
+        badge.style.display = totalCount > 0 ? 'flex' : 'none';
     } catch (e) {
         badge.style.display = 'none';
     }
 }
 
-// Read URL Params (e.g. ?category=cat_donut or ?search=donut)
 function parseUrlParams() {
     const params = new URLSearchParams(window.location.search);
     const cat = params.get('category');
@@ -265,10 +147,10 @@ async function initCatalog() {
     let localTime = 0;
 
     try {
-        const raw = localStorage.getItem('kitten_site_data');
+        const raw = localStorage.getItem('kittencharm_site_data');
         if (raw) {
             localData = JSON.parse(raw);
-            localTime = Number(localStorage.getItem('kitten_site_data_time')) || Number(localData?.updatedAt) || 0;
+            localTime = Number(localStorage.getItem('kittencharm_site_data_time')) || Number(localData?.updatedAt) || 0;
         }
     } catch (e) {}
 
@@ -287,71 +169,34 @@ async function initCatalog() {
         }
         const json = await window.__KC_CONTENT_PROMISE__;
         if (json && json.data) {
-            const apiData = json.data;
-            const apiTime = Number(apiData?.updatedAt || json.updatedAt) || 0;
-            if (localData && localTime > apiTime) {
-                data = localData;
-            } else {
-                data = apiData;
-            }
+            const apiTime = Number(json.data?.updatedAt || json.updatedAt) || 0;
+            data = (localData && localTime > apiTime) ? localData : json.data;
         }
-    } catch (e) {
-        console.warn('API /api/content error, fallback to localStorage/data.json');
-    }
+    } catch (e) {}
 
-    if (!data && localData) {
-        data = localData;
-    }
-
+    if (!data && localData) data = localData;
     if (!data) {
         try {
             const resLocal = await fetch('/data/content.json');
             if (resLocal.ok) data = await resLocal.json();
-        } catch (e) {
-            console.error('Cannot load data file');
-        }
+        } catch (e) {}
     }
 
-    if (!data || !data.menu || !data.menu.items || data.menu.items.length === 0) {
+    if (!data || !data.menu || !Array.isArray(data.menu.items) || data.menu.items.length === 0) {
         data = JSON.parse(JSON.stringify(FALLBACK_CATALOG_DATA));
-    } else {
-        // Chỉ giữ lại các món chính của tiệm: Donut, Tart trứng, Oreo Cheesecake, Panna Cotta
-        const validMenuIds = new Set(['menu_1', 'menu_2', 'menu_3', 'menu_4', 'menu_5', 'menu_6']);
-        data.menu.items = (data.menu.items || []).filter(item => validMenuIds.has(item.id));
-        
-        // Nếu thiếu món nào trong 6 món chính thì bổ sung từ fallback
-        const existingIds = new Set(data.menu.items.map(p => p.id));
-        FALLBACK_CATALOG_DATA.menu.items.forEach(item => {
-            if (!existingIds.has(item.id)) {
-                data.menu.items.push(item);
-            }
-        });
-
-        // Chỉ giữ lại các danh mục bánh chính thức
-        const validCatIds = new Set(['cat_donut', 'cat_baked', 'cat_cold', 'cat_combo']);
-        data.categories = (data.categories || []).filter(c => validCatIds.has(c.id));
-        const existingCatIds = new Set(data.categories.map(c => c.id));
-        FALLBACK_CATALOG_DATA.categories.forEach(cat => {
-            if (!existingCatIds.has(cat.id)) {
-                data.categories.push(cat);
-            }
-        });
     }
 
-    if (data) {
-        allCategories = data.categories || [];
-        allProducts = data.menu?.items || [];
-        renderCategoryChips();
-        applyFiltersAndRender();
-    }
+    allCategories = Array.isArray(data.categories) ? data.categories : [];
+    allProducts = Array.isArray(data.menu?.items) ? data.menu.items : [];
+    renderCategoryChips();
+    applyFiltersAndRender();
 
-    // Lắng nghe sự kiện đồng bộ khi tab admin cập nhật
     window.addEventListener('storage', (e) => {
-        if (e.key === 'kitten_site_data' && e.newValue) {
+        if (e.key === 'kittencharm_site_data' && e.newValue) {
             try {
                 const updated = JSON.parse(e.newValue);
-                allCategories = updated.categories || [];
-                allProducts = updated.menu?.items || [];
+                allCategories = Array.isArray(updated.categories) ? updated.categories : [];
+                allProducts = Array.isArray(updated.menu?.items) ? updated.menu.items : [];
                 renderCategoryChips();
                 applyFiltersAndRender();
             } catch (err) {}
@@ -363,13 +208,11 @@ function renderCategoryChips() {
     const container = document.getElementById('categoryChips');
     if (!container) return;
 
-    // Update 'All' count
     const countAllEl = document.getElementById('chipCountAll');
     if (countAllEl) {
         countAllEl.textContent = allProducts.filter(p => p.status !== 'inactive').length;
     }
 
-    // Render chips
     container.querySelectorAll('.category-chip:not([data-category="all"])').forEach(el => el.remove());
 
     allCategories.forEach(rawCat => {
@@ -378,17 +221,15 @@ function renderCategoryChips() {
         const chip = document.createElement('button');
         chip.className = `category-chip ${activeCategory === rawCat.id ? 'active' : ''}`;
         chip.setAttribute('data-category', rawCat.id);
-        chip.innerHTML = `
-            <i class="fas ${cat.icon || 'fa-cookie'}"></i> ${cat.name}
-            <span class="chip-count">${count}</span>
-        `;
-        chip.addEventListener('click', () => {
-            selectCategory(rawCat.id);
-        });
+        const isEnChip = window.KittenI18n?.getLang() === 'en';
+        const countBadge = count === 0
+            ? `<span class="chip-count chip-soon">${isEnChip ? 'Soon' : 'Sắp ra mắt'}</span>`
+            : `<span class="chip-count">${count}</span>`;
+        chip.innerHTML = `<i class="fas ${cat.icon || 'fa-gem'}"></i> ${cat.name} ${countBadge}`;
+        chip.addEventListener('click', () => selectCategory(rawCat.id));
         container.appendChild(chip);
     });
 
-    // Mark 'all' active if needed
     const allChip = container.querySelector('[data-category="all"]');
     if (allChip) {
         allChip.classList.toggle('active', activeCategory === 'all');
@@ -409,58 +250,46 @@ function resetCatalogFilters() {
     currentSearchTerm = '';
     activePriceFilter = 'all';
     activeSort = 'default';
-
     const searchInput = document.getElementById('catalogSearch');
     if (searchInput) searchInput.value = '';
     const priceSelect = document.getElementById('priceFilter');
     if (priceSelect) priceSelect.value = 'all';
     const sortSelect = document.getElementById('sortSelect');
     if (sortSelect) sortSelect.value = 'default';
-
     document.querySelectorAll('.category-chip').forEach(chip => {
         chip.classList.toggle('active', chip.getAttribute('data-category') === 'all');
     });
-
     applyFiltersAndRender();
 }
 
 function applyFiltersAndRender() {
     let filtered = allProducts.filter(p => p.status !== 'inactive');
 
-    // 1. Category Filter
     if (activeCategory && activeCategory !== 'all') {
         filtered = filtered.filter(p => p.categoryId === activeCategory);
     }
 
-    // 2. Search Term
     if (currentSearchTerm.trim()) {
         const q = currentSearchTerm.toLowerCase().trim();
-        filtered = filtered.filter(p => 
-            p.name.toLowerCase().includes(q) ||
+        filtered = filtered.filter(p =>
+            (p.name || '').toLowerCase().includes(q) ||
             (p.description && p.description.toLowerCase().includes(q)) ||
             (p.tag && p.tag.toLowerCase().includes(q))
         );
     }
 
-    // 3. Price Filter
-    if (activePriceFilter === 'under-20k') {
-        filtered = filtered.filter(p => p.price < 20000);
-    } else if (activePriceFilter === '20k-50k') {
-        filtered = filtered.filter(p => p.price >= 20000 && p.price <= 50000);
-    } else if (activePriceFilter === 'over-50k') {
-        filtered = filtered.filter(p => p.price > 50000);
+    if (activePriceFilter === 'under-350k') {
+        filtered = filtered.filter(p => Number(p.price) < 350000);
+    } else if (activePriceFilter === '350k-600k') {
+        filtered = filtered.filter(p => Number(p.price) >= 350000 && Number(p.price) <= 600000);
+    } else if (activePriceFilter === 'over-600k') {
+        filtered = filtered.filter(p => Number(p.price) > 600000);
     }
 
-    // 4. Sort
-    if (activeSort === 'price-asc') {
-        filtered.sort((a, b) => a.price - b.price);
-    } else if (activeSort === 'price-desc') {
-        filtered.sort((a, b) => b.price - a.price);
-    } else if (activeSort === 'rating-desc') {
-        filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
-    } else if (activeSort === 'name-asc') {
-        filtered.sort((a, b) => a.name.localeCompare(b.name, 'vi'));
-    }
+    if (activeSort === 'price-asc') filtered.sort((a, b) => Number(a.price) - Number(b.price));
+    else if (activeSort === 'price-desc') filtered.sort((a, b) => Number(b.price) - Number(a.price));
+    else if (activeSort === 'rating-desc') filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+    else if (activeSort === 'name-asc') filtered.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'vi'));
 
     renderProductsGrid(filtered);
 }
@@ -469,17 +298,32 @@ function renderProductsGrid(items) {
     const grid = document.getElementById('productsGrid');
     const emptyState = document.getElementById('noProductsFound');
     const countEl = document.getElementById('resultsCount');
-
     if (!grid) return;
 
+    const isEn = window.KittenI18n?.getLang() === 'en';
     if (countEl) {
-        const isEn = window.KittenI18n?.getLang() === 'en';
-        countEl.textContent = isEn ? `Showing ${items.length} cakes` : `Hiển thị ${items.length} món bánh`;
+        countEl.textContent = isEn ? `Showing ${items.length} pieces` : `Hiển thị ${items.length} thiết kế`;
     }
 
     if (items.length === 0) {
         grid.innerHTML = '';
-        if (emptyState) emptyState.style.display = 'block';
+        if (emptyState) {
+            const titleEl = emptyState.querySelector('h3');
+            const descEl = emptyState.querySelector('p');
+            const selectedCat = allCategories.find(c => c.id === activeCategory);
+            const catCount = selectedCat ? allProducts.filter(p => p.categoryId === selectedCat.id && p.status !== 'inactive').length : -1;
+            if (selectedCat && catCount === 0 && !currentSearchTerm.trim()) {
+                const catName = window.KittenI18n ? window.KittenI18n.getTranslatedCategory(selectedCat).name : selectedCat.name;
+                if (titleEl) titleEl.innerHTML = isEn ? `${catName} — Coming Soon ✨` : `Bộ sưu tập ${catName} sắp ra mắt ✨`;
+                if (descEl) descEl.textContent = isEn
+                    ? `Kitten Charm is preparing sparkling new ${catName.toLowerCase()} designs just for you. Explore our Charm Necklaces in the meantime!`
+                    : `Kitten Charm đang chuẩn bị những thiết kế ${catName} lấp lánh nhất dành riêng cho nàng! Ghé xem Dây Chuyền Charm trước nhé.`;
+            } else {
+                if (titleEl) titleEl.textContent = isEn ? 'No matching pieces found!' : 'Không tìm thấy thiết kế phù hợp!';
+                if (descEl) descEl.textContent = isEn ? 'Try another keyword or reset to "All Designs".' : 'Hãy thử thay đổi từ khóa tìm kiếm hoặc chọn xem lại "Tất Cả Thiết Kế" nhé.';
+            }
+            emptyState.style.display = 'block';
+        }
         return;
     }
 
@@ -487,35 +331,24 @@ function renderProductsGrid(items) {
     grid.innerHTML = '';
 
     items.forEach((rawItem, idx) => {
-        const isEn = window.KittenI18n?.getLang() === 'en';
         const item = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedProduct(rawItem) : rawItem;
         const card = document.createElement('div');
         card.className = `menu-item ${item.isFeatured ? 'featured' : ''}`;
         const imgLoadingAttr = idx < 2 ? (idx === 0 ? 'fetchpriority="high"' : '') : 'loading="lazy"';
+        const ratingVal = Number(item.rating) || 5;
+        const reviewsCount = Number(item.reviewsCount) || 50;
+        const isPreOrder = item.stockStatus === 'pre_order' || item.inStock === 'pre_order' || item.isPreOrder === true;
+        const isOutOfStock = item.inStock === false || item.stockStatus === 'out_of_stock';
 
-        // Rating Stars
-        const ratingVal = item.rating || 5;
-        const reviewsCount = item.reviewsCount || 100;
-
-        const isPreOrder = item.stockStatus === 'pre_order' || item.inStock === 'pre_order' || item.isPreOrder === true || rawItem.stockStatus === 'pre_order' || rawItem.isPreOrder === true;
-        const isOutOfStock = item.inStock === false || item.stockStatus === 'out_of_stock' || rawItem.inStock === false || rawItem.stockStatus === 'out_of_stock';
-
-        let stockPillClass = '';
-        let stockPillIcon = 'fa-check-circle';
-        let stockPillText = isEn ? 'In Stock' : 'Còn bánh';
-
+        let stockPillClass = '', stockPillIcon = 'fa-check-circle', stockPillText = isEn ? 'In Stock' : 'Sẵn hàng';
         if (isOutOfStock) {
-            stockPillClass = 'out-of-stock';
-            stockPillIcon = 'fa-times-circle';
-            stockPillText = isEn ? 'Sold Out' : 'Tạm hết';
+            stockPillClass = 'out-of-stock'; stockPillIcon = 'fa-times-circle'; stockPillText = isEn ? 'Sold Out' : 'Tạm hết';
         } else if (isPreOrder) {
-            stockPillClass = 'pre-order';
-            stockPillIcon = 'fa-calendar-alt';
-            stockPillText = isEn ? 'Pre-order' : 'Đặt trước';
+            stockPillClass = 'pre-order'; stockPillIcon = 'fa-calendar-alt'; stockPillText = isEn ? 'Pre-order' : 'Đặt trước';
         }
 
         card.innerHTML = `
-            ${item.badge ? `<span class="hot-badge"><i class="fas fa-fire"></i> ${item.badge}</span>` : ''}
+            ${item.badge ? `<span class="hot-badge"><i class="fas fa-crown"></i> ${item.badge}</span>` : ''}
             <div class="menu-img">
                 <a href="/san-pham/${rawItem.slug || rawItem.id}" aria-hidden="true" tabindex="-1">
                     <img src="${normImg(item.image)}" alt="" width="720" height="720" decoding="async" ${imgLoadingAttr}>
@@ -523,62 +356,76 @@ function renderProductsGrid(items) {
             </div>
             <div class="menu-info">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                    <span class="item-tag">${item.tag || (isEn ? '🍩 Cake' : '🍩 Món Bánh')}</span>
-                    <span class="stock-pill ${stockPillClass}">
-                        <i class="fas ${stockPillIcon}"></i> <span>${stockPillText}</span>
-                    </span>
+                    <span class="item-tag">${item.tag || (isEn ? '💎 Jewelry' : '💎 Trang Sức')}</span>
+                    <span class="stock-pill ${stockPillClass}"><i class="fas ${stockPillIcon}"></i> <span>${stockPillText}</span></span>
                 </div>
                 <h3><a href="/san-pham/${rawItem.slug || rawItem.id}" style="color:inherit; text-decoration:none;">${item.name}</a></h3>
-                
                 <div class="card-rating">
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                     <span>${ratingVal.toFixed(1)} (${reviewsCount})</span>
                 </div>
-
                 <p>${item.description || ''}</p>
-
                 <div class="menu-card-bottom">
                     <div class="menu-price-row">
                         <div class="menu-price">${window.KittenI18n ? window.KittenI18n.formatMoney(item.price) : formatCurrency(item.price)}</div>
-                        ${item.originalPrice && item.originalPrice > item.price ? `
-                            <span class="menu-price-original">${window.KittenI18n ? window.KittenI18n.formatMoney(item.originalPrice) : formatCurrency(item.originalPrice)}</span>
-                        ` : ''}
+                        ${item.originalPrice && Number(item.originalPrice) > Number(item.price) ? `<span class="menu-price-original">${window.KittenI18n ? window.KittenI18n.formatMoney(item.originalPrice) : formatCurrency(item.originalPrice)}</span>` : ''}
                     </div>
                     <div class="menu-card-actions">
-                        <a href="/san-pham/${rawItem.slug || rawItem.id}" class="menu-order-btn btn-view-detail" aria-label="${isEn ? 'View details for ' : 'Xem chi tiết '}${item.name}" title="${isEn ? 'View Cake Details' : 'Xem chi tiết'}">
-                            <i class="fas fa-eye"></i> <span data-i18n="menu_btn_details">${isEn ? 'Details' : 'Chi tiết'}</span>
-                        </a>
-                        ${isOutOfStock ? `
-                            <button type="button" class="menu-order-btn btn-quick-add-cart disabled" disabled style="opacity:0.6; cursor:not-allowed;" title="${isEn ? 'Out of Stock' : 'Tạm hết bánh'}">
-                                <i class="fas fa-ban"></i> <span>${isEn ? 'Sold Out' : 'Tạm hết'}</span>
-                            </button>
-                        ` : (isPreOrder ? `
-                            <button type="button" class="menu-order-btn btn-quick-add-cart" data-id="${rawItem.id}" title="${isEn ? 'Pre-order Cake' : 'Đặt trước bánh'}">
-                                <i class="fas fa-calendar-plus"></i> <span data-i18n="menu_btn_preorder">${isEn ? 'Pre-order' : 'Đặt trước'}</span>
-                            </button>
-                        ` : `
-                            <button type="button" class="menu-order-btn btn-quick-add-cart" data-id="${rawItem.id}" title="${isEn ? 'Add to Cart' : 'Thêm vào giỏ'}">
-                                <i class="fas fa-cart-plus"></i> <span data-i18n="menu_btn_add_cart">${isEn ? 'Add to Cart' : 'Thêm giỏ'}</span>
-                            </button>
-                        `)}
+                        <a href="/san-pham/${rawItem.slug || rawItem.id}" class="menu-order-btn btn-view-detail"><i class="fas fa-eye"></i> <span>${isEn ? 'Details' : 'Chi tiết'}</span></a>
+                        ${isOutOfStock
+                            ? `<button type="button" class="menu-order-btn btn-quick-add-cart disabled" disabled style="opacity:0.6;"><i class="fas fa-ban"></i> <span>${isEn ? 'Sold Out' : 'Tạm hết'}</span></button>`
+                            : `<button type="button" class="menu-order-btn btn-quick-add-cart" data-id="${rawItem.id}"><i class="fas ${isPreOrder ? 'fa-calendar-plus' : 'fa-shopping-bag'}"></i> <span>${isPreOrder ? (isEn ? 'Pre-order' : 'Đặt trước') : (isEn ? 'Add to Bag' : 'Thêm giỏ')}</span></button>`}
                     </div>
                 </div>
             </div>`;
 
-        // Bind quick add
         const addBtn = card.querySelector('.btn-quick-add-cart');
-        if (addBtn) {
+        if (addBtn && !isOutOfStock) {
             addBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 openQuickAdd(rawItem);
             });
         }
-
         grid.appendChild(card);
+    });
+}
+
+function renderQuickModalLetters(flavorObj, productObj) {
+    const grid = document.getElementById('quickModalLetterGrid');
+    const label = document.getElementById('quickModalSelectedLetter');
+    if (!grid) return;
+    const inv = getNormalizedQuickLetterInventory(flavorObj, productObj);
+    let activeL = (selectedQuickLetter && inv[selectedQuickLetter] && inv[selectedQuickLetter] !== 'out_of_stock')
+        ? selectedQuickLetter
+        : (ALPHABET_AZ.find(l => inv[l] !== 'out_of_stock') || 'A');
+    selectedQuickLetter = activeL;
+    selectedQuickLetterStatus = inv[activeL] || 'pre_order';
+
+    const updateLabel = (l, st) => {
+        if (!label) return;
+        const stText = st === 'in_stock' ? 'Có sẵn' : (st === 'out_of_stock' ? 'Tạm hết' : 'Pre-order');
+        label.textContent = `Chữ ${l} • ${stText}`;
+    };
+    updateLabel(selectedQuickLetter, selectedQuickLetterStatus);
+
+    grid.innerHTML = '';
+    ALPHABET_AZ.forEach(l => {
+        const st = inv[l] || 'pre_order';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `letter-tile status-${st} ${l === activeL ? 'active' : ''}`;
+        btn.textContent = l;
+        btn.disabled = st === 'out_of_stock';
+        btn.title = `Chữ ${l} — ${st === 'in_stock' ? 'Có sẵn' : (st === 'out_of_stock' ? 'Tạm hết' : 'Pre-order')}`;
+        btn.addEventListener('click', () => {
+            if (st === 'out_of_stock') return;
+            grid.querySelectorAll('.letter-tile').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedQuickLetter = l;
+            selectedQuickLetterStatus = st;
+            updateLabel(l, st);
+        });
+        grid.appendChild(btn);
     });
 }
 
@@ -587,58 +434,60 @@ function openQuickAdd(rawItem) {
     const item = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedProduct(rawItem) : rawItem;
     currentQuickItem = rawItem;
     quickQuantity = 1;
-    selectedFlavor = (item.flavors && item.flavors.length > 0) ? item.flavors[0].name : (isEn ? 'Signature Standard' : 'Vị Tiêu Chuẩn');
+    const rawFlavors = (Array.isArray(rawItem.flavors) && rawItem.flavors.length > 0)
+        ? rawItem.flavors
+        : [{ name: 'Dây mảnh • Vàng 18K', image: rawItem.image }];
+    const flavors = rawFlavors.map(f => typeof f === 'string' ? { name: f, image: rawItem.image } : f);
+    selectedFlavorObj = flavors[0];
+    selectedFlavor = flavors[0].name;
+    selectedQuickLetter = 'A';
 
-    // If item has only 1 flavor or no flavor choices, add directly!
-    if (!item.flavors || item.flavors.length <= 1) {
-        addToCart(rawItem, selectedFlavor, 1);
-        showToast(isEn ? `Added ${item.name} to cart!` : `Đã thêm ${item.name} vào giỏ hàng!`, 'success');
+    const modal = document.getElementById('quickAddModal');
+    if (!modal) {
+        const inv = getNormalizedQuickLetterInventory(selectedFlavorObj, rawItem);
+        const firstL = ALPHABET_AZ.find(l => inv[l] !== 'out_of_stock') || 'A';
+        addToCart(rawItem, selectedFlavor, 1, firstL, inv[firstL] || 'pre_order');
         updateCartBadge();
         return;
     }
 
-    // Otherwise show modal to pick flavor
-    const modal = document.getElementById('quickAddModal');
-    const title = document.getElementById('quickModalItemName');
-    const price = document.getElementById('quickModalPrice');
-    const img = document.getElementById('quickModalImg');
+    document.getElementById('quickModalItemName').textContent = item.name;
+    document.getElementById('quickModalPrice').textContent = window.KittenI18n ? window.KittenI18n.formatMoney(item.price) : formatCurrency(item.price);
+    document.getElementById('quickModalImg').src = normImg(selectedFlavorObj.image || item.image);
+    document.getElementById('quickQtyVal').textContent = quickQuantity;
+
     const flavorsContainer = document.getElementById('quickModalFlavors');
-    const qtyVal = document.getElementById('quickQtyVal');
-
-    if (title) title.textContent = item.name;
-    if (price) price.textContent = window.KittenI18n ? window.KittenI18n.formatMoney(item.price) : formatCurrency(item.price);
-    if (img) img.src = item.image;
-    if (qtyVal) qtyVal.textContent = quickQuantity;
-
-    if (flavorsContainer) {
-        flavorsContainer.innerHTML = '';
-        item.flavors.forEach((f, idx) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = `btn-flavor-chip ${idx === 0 ? 'active' : ''}`;
-            btn.style.cssText = 'padding:8px 12px; border:1.5px solid #ffd1dc; background:#fff; border-radius:10px; font-weight:700; cursor:pointer; font-size:0.88rem; transition:all 0.2s;';
-            btn.textContent = f.name;
-            if (idx === 0) {
-                btn.style.borderColor = 'var(--accent-color)';
-                btn.style.background = '#fff0f3';
-                btn.style.color = 'var(--accent-color)';
-            }
-            btn.addEventListener('click', () => {
-                selectedFlavor = f.name;
-                flavorsContainer.querySelectorAll('button').forEach(b => {
-                    b.style.borderColor = '#ffd1dc';
-                    b.style.background = '#fff';
-                    b.style.color = '#333';
-                });
-                btn.style.borderColor = 'var(--accent-color)';
-                btn.style.background = '#fff0f3';
-                btn.style.color = 'var(--accent-color)';
+    flavorsContainer.innerHTML = '';
+    flavors.forEach((f, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn-flavor-chip ${idx === 0 ? 'active' : ''}`;
+        btn.style.cssText = 'padding:8px 12px; border:1.5px solid #ead29c; background:#fffdfb; border-radius:10px; font-weight:700; cursor:pointer; font-size:0.83rem; transition:all 0.2s; color:#593e47;';
+        btn.textContent = f.name;
+        if (idx === 0) {
+            btn.style.borderColor = '#c96c8d';
+            btn.style.background = '#fce7f0';
+            btn.style.color = '#8c631c';
+        }
+        btn.addEventListener('click', () => {
+            selectedFlavorObj = f;
+            selectedFlavor = f.name;
+            if (f.image) document.getElementById('quickModalImg').src = normImg(f.image);
+            flavorsContainer.querySelectorAll('button').forEach(b => {
+                b.style.borderColor = '#ead29c';
+                b.style.background = '#fffdfb';
+                b.style.color = '#593e47';
             });
-            flavorsContainer.appendChild(btn);
+            btn.style.borderColor = '#c96c8d';
+            btn.style.background = '#fce7f0';
+            btn.style.color = '#8c631c';
+            renderQuickModalLetters(f, rawItem);
         });
-    }
+        flavorsContainer.appendChild(btn);
+    });
 
-    if (modal) modal.style.display = 'flex';
+    renderQuickModalLetters(selectedFlavorObj, rawItem);
+    modal.style.display = 'flex';
 }
 
 function closeQuickAddModal() {
@@ -646,138 +495,62 @@ function closeQuickAddModal() {
     if (modal) modal.style.display = 'none';
 }
 
-function addToCart(item, flavor, quantity) {
-    const isPreOrder = !!(item.isPreOrder || item.stockStatus === 'pre_order' || item.inStock === 'pre_order');
+function addToCart(item, flavor, quantity, letter, letterStatus) {
+    const finalStatus = letterStatus || ((item.stockStatus === 'in_stock' || item.inStock === true) ? 'in_stock' : 'pre_order');
     if (window.KittenCart && typeof window.KittenCart.addItem === 'function') {
         window.KittenCart.addItem({
             id: item.id,
             name: item.name,
-            flavor: flavor || 'Vị Tiêu Chuẩn',
+            flavor: flavor || 'Dây mảnh • Vàng 18K',
+            letter: letter || 'A',
+            letterStatus: finalStatus,
             price: Number(item.price),
             quantity: Number(quantity),
-            image: item.image,
-            isPreOrder: isPreOrder
+            image: normImg(selectedFlavorObj?.image || item.image),
+            isPreOrder: finalStatus === 'pre_order'
         }, true);
-        return;
-    }
-
-    try {
-        const raw = localStorage.getItem('kitten_cart_v2');
-        const cart = raw ? JSON.parse(raw) : [];
-
-        const existingIndex = cart.findIndex(c => c.id === item.id && c.flavor === flavor);
-        if (existingIndex >= 0) {
-            cart[existingIndex].quantity += Number(quantity);
-        } else {
-            cart.push({
-                id: item.id,
-                name: item.name,
-                flavor: flavor || 'Vị Tiêu Chuẩn',
-                price: Number(item.price),
-                basePrice: Number(item.price),
-                quantity: Number(quantity),
-                image: item.image
-            });
-        }
-
-        localStorage.setItem('kitten_cart_v2', JSON.stringify(cart));
-    } catch (e) {
-        console.error('Cannot save cart item', e);
     }
 }
 
 function setupEventListeners() {
-    // Search input with debounce
     const searchInput = document.getElementById('catalogSearch');
     if (searchInput) {
-        let debounceTimer;
+        let timer;
         searchInput.addEventListener('input', (e) => {
-            clearTimeout(debounceTimer);
-            debounceTimer = setTimeout(() => {
-                currentSearchTerm = e.target.value;
-                applyFiltersAndRender();
-            }, 250);
+            clearTimeout(timer);
+            timer = setTimeout(() => { currentSearchTerm = e.target.value; applyFiltersAndRender(); }, 250);
         });
     }
-
-    // Price filter
     const priceFilter = document.getElementById('priceFilter');
-    if (priceFilter) {
-        priceFilter.addEventListener('change', (e) => {
-            activePriceFilter = e.target.value;
-            applyFiltersAndRender();
-        });
-    }
-
-    // Sort select
+    if (priceFilter) priceFilter.addEventListener('change', (e) => { activePriceFilter = e.target.value; applyFiltersAndRender(); });
     const sortSelect = document.getElementById('sortSelect');
-    if (sortSelect) {
-        sortSelect.addEventListener('change', (e) => {
-            activeSort = e.target.value;
-            applyFiltersAndRender();
-        });
-    }
+    if (sortSelect) sortSelect.addEventListener('change', (e) => { activeSort = e.target.value; applyFiltersAndRender(); });
 
-    // Quick Modal Close
     const closeBtn = document.getElementById('closeQuickModalBtn');
     if (closeBtn) closeBtn.onclick = closeQuickAddModal;
-
     const modal = document.getElementById('quickAddModal');
-    if (modal) {
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeQuickAddModal();
-        });
-    }
+    if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeQuickAddModal(); });
 
-    // Quantity Buttons
     const minusBtn = document.getElementById('quickQtyMinus');
     const plusBtn = document.getElementById('quickQtyPlus');
     const qtyVal = document.getElementById('quickQtyVal');
+    if (minusBtn) minusBtn.onclick = () => { if (quickQuantity > 1) { quickQuantity--; if (qtyVal) qtyVal.textContent = quickQuantity; } };
+    if (plusBtn) plusBtn.onclick = () => { quickQuantity++; if (qtyVal) qtyVal.textContent = quickQuantity; };
 
-    if (minusBtn) {
-        minusBtn.onclick = () => {
-            if (quickQuantity > 1) {
-                quickQuantity--;
-                if (qtyVal) qtyVal.textContent = quickQuantity;
-            }
-        };
-    }
-    if (plusBtn) {
-        plusBtn.onclick = () => {
-            quickQuantity++;
-            if (qtyVal) qtyVal.textContent = quickQuantity;
-        };
-    }
-
-    // Confirm Quick Add
     const confirmBtn = document.getElementById('confirmQuickAddBtn');
     if (confirmBtn) {
         confirmBtn.onclick = () => {
-            if (currentQuickItem) {
-                const isEn = window.KittenI18n?.getLang() === 'en';
-                const tItem = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedProduct(currentQuickItem) : currentQuickItem;
-                addToCart(currentQuickItem, selectedFlavor, quickQuantity);
+            if (currentQuickItem && selectedQuickLetterStatus !== 'out_of_stock') {
+                addToCart(currentQuickItem, selectedFlavor, quickQuantity, selectedQuickLetter, selectedQuickLetterStatus);
                 closeQuickAddModal();
-                showToast(isEn ? `Added ${quickQuantity}x ${tItem.name} (${selectedFlavor}) to cart!` : `Đã thêm ${quickQuantity}x ${currentQuickItem.name} (${selectedFlavor}) vào giỏ!`, 'success');
                 updateCartBadge();
             }
         };
     }
 
-    // Mini Cart / Open Cart click
-    const openMiniCartBtn = document.getElementById('openMiniCartBtn');
-    if (openMiniCartBtn) {
-        openMiniCartBtn.onclick = () => {
-            window.location.href = 'cart.html';
-        };
-    }
-
-    // Re-render when language changes
     window.addEventListener('languageChanged', () => {
         renderCategoryChips();
         applyFiltersAndRender();
-        if (window.KittenI18n && window.KittenI18n.applyTranslations) {
-            window.KittenI18n.applyTranslations();
-        }
+        if (window.KittenI18n && window.KittenI18n.applyTranslations) window.KittenI18n.applyTranslations();
     });
 }

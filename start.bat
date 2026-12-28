@@ -1,10 +1,10 @@
 @echo off
 cd /d "%~dp0"
 chcp 65001 > nul
-title Kitten Cake CMS Server
+title Kitten Charm CMS Server
 
 echo =======================================================
-echo    🍰 KITTEN CAKE - HỆ THỐNG QUẢN TRỊ WEBSITE
+echo    💎 KITTEN CHARM - HỆ THỐNG QUẢN TRỊ WEBSITE
 echo =======================================================
 echo.
 echo Đang khởi động hệ thống máy chủ...

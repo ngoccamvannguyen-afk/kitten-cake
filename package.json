@@ -1,7 +1,7 @@
 {
-  "name": "kitten-cake-cms",
-  "version": "1.0.0",
-  "description": "Hệ thống CMS quản trị website tiệm bánh Kitten Cake Quận 7",
+  "name": "maison-rose-cms",
+  "version": "2.0.0",
+  "description": "Hệ thống CMS quản trị website trang sức Kitten Charm - Phong cách tiểu thư sang chảnh",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

@@ -1,4 +1,4 @@
-// Kitten Cake CMS - Client-Side Controller
+// Kitten Charm CMS - Client-Side Controller
 let siteData = null;
 let currentEditingMenuItemId = null;
 let pendingUploadedImages = {};
@@ -24,7 +24,7 @@ function showToast(message, type = 'success') {
 
 // Helper: Normalize asset URL
 function toAppUrl(url) {
-    if (!url) return '/tai-nguyen/donut-signature.jpg';
+    if (!url) return '/tai-nguyen/products/coquette-1.webp';
     if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) return url;
     let clean = url;
     if (clean.startsWith('../')) clean = clean.substring(3);
@@ -44,7 +44,7 @@ window.closeModal = function(id) {
 
 // Check Authentication
 function checkAuth() {
-    const token = localStorage.getItem('kitten_admin_token');
+    const token = localStorage.getItem('kittencharm_admin_token');
     if (!token && !window.location.href.includes('login.html')) {
         window.location.href = '/admin/login.html';
     }
@@ -53,8 +53,8 @@ function checkAuth() {
 // Logout
 document.getElementById('btnLogout').addEventListener('click', () => {
     if (confirm('Bạn có chắc chắn muốn đăng xuất khỏi trang quản trị?')) {
-        localStorage.removeItem('kitten_admin_token');
-        localStorage.removeItem('kitten_admin_user');
+        localStorage.removeItem('kittencharm_admin_token');
+        localStorage.removeItem('kittencharm_admin_user');
         window.location.href = '/admin/login.html';
     }
 });
@@ -75,15 +75,15 @@ const pageTitle = document.getElementById('pageTitle');
 const pageSubtitle = document.getElementById('pageSubtitle');
 
 const tabTitles = {
-    'tab-dashboard': { title: 'Tổng Quan Hệ Thống TMĐT', subtitle: 'Báo cáo doanh thu, đơn hàng và các hoạt động kinh doanh Kitten Cake.' },
-    'tab-categories': { title: 'Quản Lý Danh Mục Bánh', subtitle: 'Phân loại các dòng bánh ngọt: Donut, Bánh nướng, Bánh lạnh, Hộp quà tặng.' },
-    'tab-menu': { title: 'Quản Lý Thực Đơn & Món Bánh', subtitle: 'Thêm món mới, điều chỉnh giá, chọn danh mục, quản lý tồn kho và hương vị.' },
-    'tab-articles': { title: 'Quản Lý Bài Viết & Mẹo Bánh', subtitle: 'Soạn thảo tin tức, câu chuyện tiệm bánh, mẹo thưởng thức và ưu đãi.' },
-    'tab-promo': { title: 'Quản Lý Ưu Đãi Donut Box', subtitle: 'Chương trình khuyến mãi combo dành riêng cho học sinh - sinh viên.' },
+    'tab-dashboard': { title: 'Tổng Quan Hệ Thống TMĐT', subtitle: 'Báo cáo doanh thu, đơn hàng và các hoạt động kinh doanh Kitten Charm.' },
+    'tab-categories': { title: 'Quản Lý Danh Mục Trang Sức', subtitle: 'Phân loại: Dây chuyền, Nhẫn kiêu kỳ, Bông tai, Lắc tay & Set quà VIP.' },
+    'tab-menu': { title: 'Quản Lý Bộ Sưu Tập & Trang Sức', subtitle: 'Thêm mẫu mới, điều chỉnh giá, chọn danh mục, tồn kho và màu mạ/size.' },
+    'tab-articles': { title: 'Quản Lý Tạp Chí & Cẩm Nang', subtitle: 'Soạn thảo tin tức, câu chuyện boutique, mẹo thưởng thức và ưu đãi.' },
+    'tab-promo': { title: 'Quản Lý Ưu Đãi VIP', subtitle: 'Chương trình khuyến mãi combo dành riêng cho học sinh - sinh viên.' },
     'tab-hero': { title: 'Quản Lý Hero & Banner Cover', subtitle: 'Thay đổi tiêu đề lớn, slogan, huy hiệu vương miện và ảnh dải banner.' },
-    'tab-gallery': { title: 'Thư Viện Ảnh Bánh Thực Tế', subtitle: 'Cập nhật những mẻ bánh nướng mới ra lò mỗi ngày tại gian bếp Kitten Cake.' },
-    'tab-about': { title: 'Về Kitten Cake & Cam Kết', subtitle: 'Câu chuyện thương hiệu tiệm bánh và các điểm cam kết chất lượng.' },
-    'tab-orders': { title: 'Quản Lý Đơn Đặt Bánh & In Phiếu Giao', subtitle: 'Tiếp nhận đơn, cập nhật tiến trình làm bánh, giao hàng và in hóa đơn/phiếu đóng hộp.' },
+    'tab-gallery': { title: 'Thư Viện Lookbook Trang Sức', subtitle: 'Cập nhật những mẻ bánh nướng mới ra lò mỗi ngày tại gian bếp Kitten Charm.' },
+    'tab-about': { title: 'Về Kitten Charm & Cam Kết', subtitle: 'Câu chuyện thương hiệu boutique và các điểm cam kết chất lượng.' },
+    'tab-orders': { title: 'Quản Lý Đơn Hàng & Phiếu Đóng Hộp Nhung', subtitle: 'Tiếp nhận đơn, cập nhật tiến trình kiểm định & đóng hộp, giao hàng và in hóa đơn/phiếu đóng hộp.' },
     'tab-settings': { title: 'Cài Đặt Chung & Thanh Toán VietQR', subtitle: 'Hotline, địa chỉ Quận 7, số tài khoản VPBank, mã VietQR và giờ mở cửa.' },
     'tab-backup': { title: 'Sao Lưu & An Toàn Dữ Liệu', subtitle: 'Tải file backup về máy tính hoặc nạp lại dữ liệu ban đầu.' }
 };
@@ -179,10 +179,10 @@ async function loadSiteData() {
     let localData = null;
     let localTime = 0;
     try {
-        const raw = localStorage.getItem('kitten_site_data');
+        const raw = localStorage.getItem('kittencharm_site_data');
         if (raw) {
             localData = JSON.parse(raw);
-            localTime = Number(localStorage.getItem('kitten_site_data_time')) || Number(localData?.updatedAt) || 0;
+            localTime = Number(localStorage.getItem('kittencharm_site_data_time')) || Number(localData?.updatedAt) || 0;
         }
     } catch (e) {}
 
@@ -232,7 +232,7 @@ function populateAllForms() {
     // Brand info & Logo
     if (siteData.general) {
         const g = siteData.general;
-        document.getElementById('sidebarBrandName').textContent = g.brandName || 'Kitten Cake';
+        document.getElementById('sidebarBrandName').textContent = g.brandName || 'Kitten Charm';
         document.getElementById('sidebarLogo').src = toAppUrl(g.logo || 'tai-nguyen/logo.jpg');
         document.getElementById('setBrandName').value = g.brandName || '';
         document.getElementById('setSiteTitle').value = g.siteTitle || '';
@@ -367,7 +367,7 @@ function renderMenuItemsTable() {
     const items = siteData.menu.items || [];
 
     if (items.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:#a4b0be;">Chưa có món bánh nào. Hãy bấm "+ Thêm món mới"!</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:#a4b0be;">Chưa có sản phẩm nào. Hãy bấm "+ Thêm món mới"!</td></tr>`;
         return;
     }
 
@@ -377,7 +377,7 @@ function renderMenuItemsTable() {
         const imgPath = toAppUrl(item.image);
 
         const itemFlavors = (Array.isArray(item.flavors) ? item.flavors : []).map(f => {
-            if (typeof f === 'string') return { name: f, image: item.image || 'tai-nguyen/donut-signature.jpg' };
+            if (typeof f === 'string') return { name: f, image: item.image || 'tai-nguyen/products/coquette-1.webp' };
             return f;
         });
 
@@ -386,10 +386,10 @@ function renderMenuItemsTable() {
             flavorsHtml = `
                 <div class="admin-flavor-chips-wrap" style="margin-top:6px; display:flex; flex-wrap:wrap; gap:4px;">
                     ${itemFlavors.map(f => {
-                        const fImg = toAppUrl(f.image || 'tai-nguyen/donut-signature.jpg');
+                        const fImg = toAppUrl(f.image || 'tai-nguyen/products/coquette-1.webp');
                         return `
                             <span class="admin-flavor-chip" title="${f.name}">
-                                <img src="${fImg}" onerror="this.src='../tai-nguyen/donut-signature.jpg'">
+                                <img src="${fImg}" onerror="this.src='../tai-nguyen/products/coquette-1.webp'">
                                 <span>${f.name}</span>
                             </span>
                         `;
@@ -402,20 +402,20 @@ function renderMenuItemsTable() {
             <td style="font-weight:700; color:#a4b0be;">#${index + 1}</td>
             <td>
                 <div class="item-thumb-title">
-                    <img src="${imgPath}" alt="${item.name}" class="item-thumb" onerror="this.src='../tai-nguyen/donut-signature.jpg'">
+                    <img src="${imgPath}" alt="${item.name}" class="item-thumb" onerror="this.src='../tai-nguyen/products/coquette-1.webp'">
                     <div class="item-title-text">
                         <h4>${item.name}</h4>
                         <span>${item.description ? item.description.slice(0, 45) + '...' : ''}</span>
-                        ${(item.stockStatus === 'pre_order' || item.inStock === 'pre_order' || item.isPreOrder) 
-                            ? `<span style="display:inline-block; margin-top:3px; background:#fff3e0; color:#e67e22; border:1px solid #ffd8a8; font-size:11px; padding:2px 8px; border-radius:4px; font-weight:700; cursor:pointer;" onclick="quickCycleStockStatus('${item.id}')" title="Bấm để đổi nhanh tình trạng: Còn bánh ➔ Đặt trước ➔ Hết hàng"><i class="fas fa-calendar-alt"></i> Đặt trước (Pre-order)</span>` 
-                            : (item.inStock === false 
-                                ? `<span style="display:inline-block; margin-top:3px; background:#ffebee; color:#ff4757; font-size:11px; padding:2px 6px; border-radius:4px; font-weight:700; cursor:pointer;" onclick="quickCycleStockStatus('${item.id}')" title="Bấm để đổi nhanh tình trạng: Còn bánh ➔ Đặt trước ➔ Hết hàng"><i class="fas fa-ban"></i> Hết hàng hôm nay</span>` 
-                                : `<span style="display:inline-block; margin-top:3px; background:#e8f8f0; color:#2ed573; font-size:11px; padding:2px 6px; border-radius:4px; font-weight:700; cursor:pointer;" onclick="quickCycleStockStatus('${item.id}')" title="Bấm để đổi nhanh tình trạng: Còn bánh ➔ Đặt trước ➔ Hết hàng"><i class="fas fa-check-circle"></i> Sẵn bánh</span>`)}
+                        ${(item.stockStatus === 'pre_order' || item.inStock === 'pre_order' || item.isPreOrder)
+                            ? `<span style="display:inline-block; margin-top:3px; background:#fff3e0; color:#e67e22; border:1px solid #ffd8a8; font-size:11px; padding:2px 8px; border-radius:4px; font-weight:700; cursor:pointer;" onclick="quickCycleStockStatus('${item.id}')" title="Bấm để đổi nhanh tình trạng: Sẵn hàng ➔ Đặt trước ➔ Hết hàng"><i class="fas fa-calendar-alt"></i> Đặt trước (Pre-order)</span>`
+                            : (item.inStock === false
+                                ? `<span style="display:inline-block; margin-top:3px; background:#fdebf3; color:#c2186e; font-size:11px; padding:2px 6px; border-radius:4px; font-weight:700; cursor:pointer;" onclick="quickCycleStockStatus('${item.id}')" title="Bấm để đổi nhanh tình trạng: Sẵn hàng ➔ Đặt trước ➔ Hết hàng"><i class="fas fa-ban"></i> Hết hàng hôm nay</span>`
+                                : `<span style="display:inline-block; margin-top:3px; background:#e8f8f0; color:#0f9d58; font-size:11px; padding:2px 6px; border-radius:4px; font-weight:700; cursor:pointer;" onclick="quickCycleStockStatus('${item.id}')" title="Bấm để đổi nhanh tình trạng: Sẵn hàng ➔ Đặt trước ➔ Hết hàng"><i class="fas fa-check-circle"></i> Sẵn hàng</span>`)}
                         ${flavorsHtml}
                     </div>
                 </div>
             </td>
-            <td><span style="background:#f1f2f6; padding:4px 10px; border-radius:6px; font-size:12px; font-weight:600;">${item.tag || 'Bánh ngọt'}</span></td>
+            <td><span style="background:#fdebf3; color:#c2186e; padding:4px 10px; border-radius:6px; font-size:12px; font-weight:600;">${item.tag || 'Trang sức'}</span></td>
             <td><span class="price-tag">${formatCurrency(item.price)}</span></td>
             <td>
                 ${item.badge ? `<span class="status-badge badge-hot"><i class="fas fa-fire"></i> ${item.badge}</span>` : '<span style="color:#ced6e0;">—</span>'}
@@ -434,7 +434,7 @@ function renderMenuItemsTable() {
                     <button class="btn-action" title="Di chuyển xuống" onclick="moveMenuItem(${index}, 1)" ${index === items.length - 1 ? 'disabled style="opacity:0.4;"' : ''}>
                         <i class="fas fa-arrow-down"></i>
                     </button>
-                    <button class="btn-action" title="Chỉnh sửa món & vị bánh" onclick="openEditMenuModal('${item.id}')">
+                    <button class="btn-action" title="Chỉnh sửa sản phẩm & phiên bản" onclick="openEditMenuModal('${item.id}')">
                         <i class="fas fa-pencil-alt"></i>
                     </button>
                     <button class="btn-action delete" title="Xóa món" onclick="deleteMenuItem('${item.id}')">
@@ -473,7 +473,7 @@ window.quickCycleStockStatus = async function(id) {
         msg = `Đã chuyển món "${item.name}" sang: Hết bánh hôm nay (Sold Out)`;
     } else {
         next = 'in_stock';
-        msg = `Đã chuyển món "${item.name}" sang: Còn bánh (Bán bình thường)`;
+        msg = `Đã chuyển sản phẩm "${item.name}" sang: Sẵn hàng (Bán bình thường)`;
     }
 
     item.stockStatus = next;
@@ -494,14 +494,14 @@ window.moveMenuItem = async function(index, direction) {
     items[targetIndex] = temp;
 
     renderMenuItemsTable();
-    await saveAllChanges('Đã thay đổi thứ tự món bánh và đồng bộ ra trang chủ!');
+    await saveAllChanges('Đã thay đổi thứ tự sản phẩm và đồng bộ ra trang chủ!');
 };
 
 window.deleteMenuItem = async function(id) {
     const item = siteData.menu.items.find(i => i.id === id);
     if (!item) return;
 
-    if (confirm(`Bạn có chắc muốn xóa món bánh "${item.name}" khỏi thực đơn?`)) {
+    if (confirm(`Bạn có chắc muốn xóa sản phẩm "${item.name}" khỏi thực đơn?`)) {
         siteData.menu.items = siteData.menu.items.filter(i => i.id !== id);
         renderMenuItemsTable();
         updateDashboardStats();
@@ -525,6 +525,16 @@ function updateModalPricePreview() {
 document.getElementById('modalMenuPrice').addEventListener('input', updateModalPricePreview);
 
 // ---------------- FLAVORS & VARIANT IMAGE MANAGER ----------------
+const ADMIN_ALPHABET_AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+function normalizeAdminLetterInv(rawInv) {
+    const out = {};
+    ADMIN_ALPHABET_AZ.forEach(l => {
+        const v = rawInv && typeof rawInv === 'object' ? rawInv[l] : null;
+        out[l] = (v === 'in_stock' || v === 'pre_order' || v === 'out_of_stock') ? v : 'pre_order';
+    });
+    return out;
+}
+
 function renderModalFlavorRows(flavorsList) {
     const container = document.getElementById('modalFlavorsContainer');
     if (!container) return;
@@ -532,16 +542,17 @@ function renderModalFlavorRows(flavorsList) {
 
     const list = (Array.isArray(flavorsList) && flavorsList.length > 0)
         ? flavorsList
-        : [{ name: 'Vị Chuẩn Signature', image: 'tai-nguyen/donut-signature.jpg' }];
+        : [{ name: 'Dây mảnh • Vàng 18K', image: 'tai-nguyen/products/coquette-1.webp' }];
 
     list.forEach(flavor => {
         const name = typeof flavor === 'string' ? flavor : (flavor.name || '');
-        let img = typeof flavor === 'object' && flavor.image ? flavor.image : 'tai-nguyen/donut-signature.jpg';
-        addFlavorRow(name, img);
+        let img = typeof flavor === 'object' && flavor.image ? flavor.image : 'tai-nguyen/products/coquette-1.webp';
+        const letterInv = (typeof flavor === 'object' && flavor.letterInventory) ? flavor.letterInventory : null;
+        addFlavorRow(name, img, letterInv);
     });
 }
 
-function addFlavorRow(name = '', image = 'tai-nguyen/donut-signature.jpg') {
+function addFlavorRow(name = '', image = 'tai-nguyen/products/coquette-1.webp', letterInventory = null) {
     const container = document.getElementById('modalFlavorsContainer');
     if (!container) return;
 
@@ -550,28 +561,36 @@ function addFlavorRow(name = '', image = 'tai-nguyen/donut-signature.jpg') {
 
     const row = document.createElement('div');
     row.className = 'flavor-row-item';
+    const inv = normalizeAdminLetterInv(letterInventory);
+    row._letterInventory = inv;
 
     const imgSrc = toAppUrl(cleanImg);
 
+    const azButtonsHtml = ADMIN_ALPHABET_AZ.map(l => {
+        const st = inv[l];
+        const title = st === 'in_stock' ? 'Có sẵn' : (st === 'out_of_stock' ? 'Tạm hết' : 'Pre-order');
+        return `<button type="button" class="admin-az-btn st-${st}" data-letter="${l}" title="Chữ ${l}: ${title} (bấm để đổi)">${l}</button>`;
+    }).join('');
+
     row.innerHTML = `
         <div class="flavor-row-thumb-wrap">
-            <img class="flavor-row-thumb" src="${imgSrc}" alt="${name}" onerror="this.src='../tai-nguyen/donut-signature.jpg'">
-            <label class="flavor-thumb-upload-btn" title="Tải ảnh mới từ máy tính cho vị này">
+            <img class="flavor-row-thumb" src="${imgSrc}" alt="${name}" onerror="this.src='../tai-nguyen/products/coquette-1.webp'">
+            <label class="flavor-thumb-upload-btn" title="Tải ảnh mới từ máy tính cho phân loại này">
                 <i class="fas fa-camera"></i>
                 <input type="file" class="flavor-row-file-input" accept="image/*" style="display:none;">
             </label>
         </div>
 
         <div class="flavor-field-group" style="flex:1.2;">
-            <label>Tên hương vị <span style="color:#ff4757;">*</span></label>
-            <input type="text" class="form-control flavor-name-input" value="${name}" placeholder="Ví dụ: Vị Choco, Vani, Matcha..." style="padding:6px 10px; font-size:13px;">
+            <label>Tên phân loại <span style="color:#c96c8d;">*</span></label>
+            <input type="text" class="form-control flavor-name-input" value="${name}" placeholder="Ví dụ: Dây mảnh • Vàng 18K..." style="padding:6px 10px; font-size:13px;">
         </div>
 
         <div class="flavor-field-group" style="flex:1.5;">
             <label>Đường dẫn ảnh biểu trưng</label>
             <div style="display:flex; gap:6px;">
-                <input type="text" class="form-control flavor-img-input" value="${cleanImg}" placeholder="tai-nguyen/donut-choco.jpg" style="padding:6px 10px; font-size:12px;">
-                <label class="btn btn-sm btn-outline" style="padding:6px 10px; font-size:12px; cursor:pointer; white-space:nowrap; border-color:#ffd1d8; color:#ff6b81;" title="Tải ảnh từ máy">
+                <input type="text" class="form-control flavor-img-input" value="${cleanImg}" placeholder="tai-nguyen/products/coquette-1.webp" style="padding:6px 10px; font-size:12px;">
+                <label class="btn btn-sm btn-outline" style="padding:6px 10px; font-size:12px; cursor:pointer; white-space:nowrap; border-color:#d5b16c; color:#8c631c;" title="Tải ảnh từ máy">
                     <i class="fas fa-upload"></i> Tải ảnh
                     <input type="file" class="flavor-row-file-btn" accept="image/*" style="display:none;">
                 </label>
@@ -579,11 +598,79 @@ function addFlavorRow(name = '', image = 'tai-nguyen/donut-signature.jpg') {
         </div>
 
         <div class="flavor-row-actions">
-            <button type="button" class="btn-action delete btn-remove-flavor" title="Xóa vị này">
+            <button type="button" class="btn-action delete btn-remove-flavor" title="Xóa phân loại này">
                 <i class="fas fa-trash-alt"></i>
             </button>
         </div>
+
+        <div class="admin-az-wrap">
+            <div class="admin-az-header">
+                <button type="button" class="admin-az-toggle">
+                    <i class="fas fa-font" style="color:#c8a055;"></i>
+                    <span class="admin-az-summary">Chữ cái A–Z</span>
+                    <i class="fas fa-chevron-down az-chevron" style="font-size:10px;"></i>
+                </button>
+                <div class="admin-az-bulk">
+                    <button type="button" class="b-pre" data-bulk="pre_order">Tất cả Pre-order</button>
+                    <button type="button" class="b-in" data-bulk="in_stock">Tất cả Có sẵn</button>
+                    <button type="button" class="b-out" data-bulk="out_of_stock">Tất cả Hết</button>
+                </div>
+            </div>
+            <div class="admin-az-grid" style="display:none;">
+                ${azButtonsHtml}
+            </div>
+        </div>
     `;
+
+    const summaryEl = row.querySelector('.admin-az-summary');
+    const azGrid = row.querySelector('.admin-az-grid');
+    const azToggle = row.querySelector('.admin-az-toggle');
+    const azChevron = row.querySelector('.az-chevron');
+
+    function refreshAzSummary() {
+        let inCount = 0, preCount = 0, outCount = 0;
+        ADMIN_ALPHABET_AZ.forEach(l => {
+            const v = row._letterInventory[l];
+            if (v === 'in_stock') inCount++;
+            else if (v === 'out_of_stock') outCount++;
+            else preCount++;
+        });
+        summaryEl.textContent = `Bảng chữ cái A–Z (Có sẵn: ${inCount} • Pre-order: ${preCount} • Hết: ${outCount})`;
+    }
+    refreshAzSummary();
+
+    azToggle.addEventListener('click', () => {
+        const isOpen = azGrid.style.display !== 'none';
+        azGrid.style.display = isOpen ? 'none' : 'grid';
+        azChevron.className = isOpen ? 'fas fa-chevron-down az-chevron' : 'fas fa-chevron-up az-chevron';
+    });
+
+    const cycleOrder = ['pre_order', 'in_stock', 'out_of_stock'];
+    azGrid.querySelectorAll('.admin-az-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const l = btn.getAttribute('data-letter');
+            const cur = row._letterInventory[l] || 'pre_order';
+            const next = cycleOrder[(cycleOrder.indexOf(cur) + 1) % cycleOrder.length];
+            row._letterInventory[l] = next;
+            btn.className = `admin-az-btn st-${next}`;
+            const label = next === 'in_stock' ? 'Có sẵn' : (next === 'out_of_stock' ? 'Tạm hết' : 'Pre-order');
+            btn.title = `Chữ ${l}: ${label} (bấm để đổi)`;
+            refreshAzSummary();
+        });
+    });
+
+    row.querySelectorAll('.admin-az-bulk button').forEach(b => {
+        b.addEventListener('click', () => {
+            const st = b.getAttribute('data-bulk');
+            ADMIN_ALPHABET_AZ.forEach(l => { row._letterInventory[l] = st; });
+            azGrid.querySelectorAll('.admin-az-btn').forEach(btn => {
+                btn.className = `admin-az-btn st-${st}`;
+            });
+            refreshAzSummary();
+            azGrid.style.display = 'grid';
+            azChevron.className = 'fas fa-chevron-up az-chevron';
+        });
+    });
 
     const thumbImg = row.querySelector('.flavor-row-thumb');
     const imgInput = row.querySelector('.flavor-img-input');
@@ -623,7 +710,7 @@ function addFlavorRow(name = '', image = 'tai-nguyen/donut-signature.jpg') {
     removeBtn.addEventListener('click', () => {
         const totalRows = container.querySelectorAll('.flavor-row-item').length;
         if (totalRows <= 1) {
-            if (!confirm('Đây là hương vị duy nhất của món bánh. Bạn có chắc muốn xóa không?')) return;
+            if (!confirm('Đây là hương vị duy nhất của sản phẩm. Bạn có chắc muốn xóa không?')) return;
         }
         row.remove();
     });
@@ -631,15 +718,15 @@ function addFlavorRow(name = '', image = 'tai-nguyen/donut-signature.jpg') {
     container.appendChild(row);
 }
 
-// Preset 4 donut flavors
+// Preset 4 jewelry finishes
 window.presetDonutFlavors = function() {
     renderModalFlavorRows([
-        { name: 'Vị Choco', image: 'tai-nguyen/donut-choco.jpg' },
-        { name: 'Vị Vani', image: 'tai-nguyen/donut-vani.jpg' },
-        { name: 'Vị Matcha', image: 'tai-nguyen/donut-matcha.jpg' },
-        { name: 'Vị Dâu', image: 'tai-nguyen/donut-dau.jpg' }
+        { name: 'Vàng Hồng 18K', image: 'tai-nguyen/products/coquette-1.webp' },
+        { name: 'Vàng Champagne', image: 'tai-nguyen/products/coquette-1.webp' },
+        { name: 'Bạc S925', image: 'tai-nguyen/products/nova-1.webp' },
+        { name: 'Rose Gold', image: 'tai-nguyen/products/seashell-1.webp' }
     ]);
-    showToast('Đã nạp mẫu 4 vị Donut kèm ảnh biểu trưng!', 'success');
+    showToast('Đã nạp mẫu 4 phiên bản màu mạ kèm ảnh!', 'success');
 };
 
 // Quick select main dish image
@@ -654,20 +741,20 @@ window.quickSelectMainImg = function(url) {
 // Add & Edit Menu Modal Logic
 document.getElementById('btnOpenAddMenuModal').addEventListener('click', () => {
     currentEditingMenuItemId = null;
-    document.getElementById('menuModalTitle').textContent = 'Thêm Món Bánh Mới';
+    document.getElementById('menuModalTitle').textContent = 'Thêm Sản Phẩm Trang Sức Mới';
     document.getElementById('modalMenuId').value = '';
     document.getElementById('modalMenuName').value = '';
-    document.getElementById('modalMenuTag').value = '🍩 Món Signature';
-    document.getElementById('modalMenuPrice').value = '10000';
+    document.getElementById('modalMenuTag').value = '💎 Dây Chuyền';
+    document.getElementById('modalMenuPrice').value = '420000';
     updateModalPricePreview();
     document.getElementById('modalMenuBadge').value = '';
     document.getElementById('modalMenuFeatured').value = 'false';
     document.getElementById('modalMenuInStock').value = 'in_stock';
-    document.getElementById('modalMenuShelfLife').value = 'Dùng ngon nhất trong ngày, ngăn mát 2-3 ngày';
-    document.getElementById('modalMenuIngredients').value = 'Bột mì Nhật cao cấp, Bơ Anchor, Trứng tươi, Socola Bỉ';
+    document.getElementById('modalMenuShelfLife').value = 'Bảo hành làm sáng miễn phí trọn đời tại Kitten Charm.';
+    document.getElementById('modalMenuIngredients').value = 'Bạc S925 mạ vàng hồng 18K, đá CZ / ngọc trai nước ngọt tuyển chọn.';
     document.getElementById('modalMenuDesc').value = '';
     
-    const defaultImg = 'tai-nguyen/donut-signature.jpg';
+    const defaultImg = 'tai-nguyen/products/coquette-1.webp';
     document.getElementById('modalMenuImgPreview').src = toAppUrl(defaultImg);
     const urlInput = document.getElementById('modalMenuImgUrl');
     if (urlInput) urlInput.value = defaultImg;
@@ -684,14 +771,14 @@ window.openEditMenuModal = function(id) {
     if (!item) return;
 
     currentEditingMenuItemId = id;
-    document.getElementById('menuModalTitle').textContent = 'Chỉnh Sửa Món Bánh';
+    document.getElementById('menuModalTitle').textContent = 'Chỉnh Sửa Sản Phẩm';
     document.getElementById('modalMenuId').value = item.id;
     document.getElementById('modalMenuName').value = item.name;
     const catSelect = document.getElementById('modalMenuCategory');
-    if (catSelect) catSelect.value = item.categoryId || (siteData.categories?.[0]?.id || 'cat_donut');
+    if (catSelect) catSelect.value = item.categoryId || (siteData.categories?.[0]?.id || 'cat_necklace');
     const origPriceInput = document.getElementById('modalMenuOriginalPrice');
     if (origPriceInput) origPriceInput.value = item.originalPrice || '';
-    document.getElementById('modalMenuTag').value = item.tag || '🍩 Món Signature';
+    document.getElementById('modalMenuTag').value = item.tag || '💎 Trang Sức';
     document.getElementById('modalMenuPrice').value = item.price;
     updateModalPricePreview();
     document.getElementById('modalMenuBadge').value = item.badge || '';
@@ -716,16 +803,16 @@ window.openEditMenuModal = function(id) {
     // Render flavors with their respective images
     let itemFlavors = item.flavors || [];
     if (!Array.isArray(itemFlavors) || itemFlavors.length === 0) {
-        itemFlavors = [{ name: 'Vị Chuẩn Signature', image: item.image || 'tai-nguyen/donut-signature.jpg' }];
+        itemFlavors = [{ name: 'Mạ vàng 18K • Chọn chữ A-Z', image: item.image || 'tai-nguyen/products/coquette-1.webp' }];
     } else {
         itemFlavors = itemFlavors.map(f => {
             if (typeof f === 'string') {
                 const fLower = f.toLowerCase();
-                let fImg = item.image || 'tai-nguyen/donut-signature.jpg';
-                if (fLower.includes('choco')) fImg = 'tai-nguyen/donut-choco.jpg';
-                else if (fLower.includes('vani') || fLower.includes('trắng')) fImg = 'tai-nguyen/donut-vani.jpg';
-                else if (fLower.includes('matcha')) fImg = 'tai-nguyen/donut-matcha.jpg';
-                else if (fLower.includes('dâu')) fImg = 'tai-nguyen/donut-dau.jpg';
+                let fImg = item.image || 'tai-nguyen/products/coquette-1.webp';
+                if (fLower.includes('nơ') || fLower.includes('coquette')) fImg = 'tai-nguyen/products/coquette-1.webp';
+                else if (fLower.includes('xà cừ') || fLower.includes('nova')) fImg = 'tai-nguyen/products/nova-1.webp';
+                else if (fLower.includes('sò') || fLower.includes('seashell')) fImg = 'tai-nguyen/products/seashell-1.webp';
+                else if (fLower.includes('tim') || fLower.includes('velvet')) fImg = 'tai-nguyen/products/velvet-1.webp';
                 return { name: f, image: fImg };
             }
             return f;
@@ -740,7 +827,7 @@ window.openEditMenuModal = function(id) {
 const btnAddFlavor = document.getElementById('btnAddFlavorRow');
 if (btnAddFlavor) {
     btnAddFlavor.addEventListener('click', () => {
-        let currentDishImg = 'tai-nguyen/donut-signature.jpg';
+        let currentDishImg = 'tai-nguyen/products/coquette-1.webp';
         const urlInput = document.getElementById('modalMenuImgUrl');
         if (urlInput && urlInput.value.trim()) currentDishImg = urlInput.value.trim();
         addFlavorRow('', currentDishImg);
@@ -801,18 +888,26 @@ document.getElementById('btnSaveMenuItem').addEventListener('click', async () =>
         const fName = fNameInput ? fNameInput.value.trim() : '';
         let fImg = fImgInput ? fImgInput.value.trim() : '';
         if (fImg.startsWith('../')) fImg = fImg.substring(3);
-        if (!fImg) fImg = imageSrc || 'tai-nguyen/donut-signature.jpg';
+        if (!fImg) fImg = imageSrc || 'tai-nguyen/products/coquette-1.webp';
         if (fName) {
-            flavors.push({ name: fName, image: fImg });
+            flavors.push({
+                name: fName,
+                image: fImg,
+                letterInventory: normalizeAdminLetterInv(r._letterInventory)
+            });
         }
     });
 
     if (flavors.length === 0) {
-        flavors.push({ name: 'Vị Chuẩn Signature', image: imageSrc || 'tai-nguyen/donut-signature.jpg' });
+        flavors.push({
+            name: 'Dây mảnh • Vàng 18K',
+            image: imageSrc || 'tai-nguyen/products/coquette-1.webp',
+            letterInventory: normalizeAdminLetterInv(null)
+        });
     }
 
     if (!name) {
-        alert('Vui lòng nhập tên món bánh!');
+        alert('Vui lòng nhập tên sản phẩm!');
         return;
     }
     if (isNaN(price) || price < 0) {
@@ -847,7 +942,7 @@ document.getElementById('btnSaveMenuItem').addEventListener('click', async () =>
     } else {
         // Add new
         const newItem = {
-            id: 'menu_' + Date.now(),
+            id: 'prod_' + Date.now(),
             name,
             categoryId,
             originalPrice,
@@ -856,7 +951,7 @@ document.getElementById('btnSaveMenuItem').addEventListener('click', async () =>
             isFeatured,
             badge,
             description,
-            image: imageSrc || 'tai-nguyen/donut-signature.jpg',
+            image: imageSrc || 'tai-nguyen/products/coquette-1.webp',
             orderLink: orderLink || (siteData.general?.socialLinks?.facebook || '#'),
             status: 'active',
             inStock,
@@ -905,7 +1000,7 @@ function renderGalleryGrid() {
         const imgPath = toAppUrl(item.image);
 
         card.innerHTML = `
-            <img src="${imgPath}" alt="${item.overlay || 'Bánh Kitten Cake'}" onerror="this.src='../tai-nguyen/donut-varieties.jpg'">
+            <img src="${imgPath}" alt="${item.overlay || 'Trang sức Kitten Charm'}" onerror="this.src='../tai-nguyen/products/twin-1.webp'">
             <button class="gallery-delete-btn" title="Xóa ảnh" onclick="deleteGalleryItem('${item.id}')">
                 <i class="fas fa-trash-alt"></i>
             </button>
@@ -936,7 +1031,7 @@ window.deleteGalleryItem = async function(id) {
 
 document.getElementById('btnOpenAddGalleryModal').addEventListener('click', () => {
     document.getElementById('modalGalleryCaption').value = '';
-    document.getElementById('modalGalleryImgPreview').src = toAppUrl('tai-nguyen/donut-varieties.jpg');
+    document.getElementById('modalGalleryImgPreview').src = toAppUrl('tai-nguyen/products/twin-1.webp');
     openModal('galleryModal');
 });
 
@@ -947,7 +1042,7 @@ document.getElementById('btnSaveGalleryItem').addEventListener('click', async ()
 
     const newItem = {
         id: 'gal_' + Date.now(),
-        image: imageSrc || 'tai-nguyen/donut-varieties.jpg',
+        image: imageSrc || 'tai-nguyen/products/twin-1.webp',
         overlay: caption || 'Bánh mới ra lò mỗi ngày'
     };
 
@@ -1033,7 +1128,7 @@ let currentViewingOrderId = null;
 
 async function loadOrders() {
     try {
-        const token = localStorage.getItem('kitten_admin_token') || '';
+        const token = localStorage.getItem('kittencharm_admin_token') || '';
         const res = await fetch('/api/orders?_t=' + Date.now(), {
             headers: { 'x-admin-token': token }
         });
@@ -1057,7 +1152,7 @@ async function loadOrders() {
         tbody.innerHTML = '';
 
         if (orders.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:30px; color:#a4b0be;">Chưa có đơn đặt bánh nào phát sinh.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:30px; color:#a4b0be;">Chưa có đơn hàng nào phát sinh.</td></tr>`;
             return;
         }
 
@@ -1066,8 +1161,9 @@ async function loadOrders() {
             const dateStr = new Date(order.createdAt).toLocaleString('vi-VN');
             const statusMap = {
                 'pending': '<span class="status-badge badge-hot"><i class="fas fa-clock"></i> Chờ xác nhận</span>',
-                'preparing': '<span class="status-badge" style="background:#e8f4fd; color:#0984e3;"><i class="fas fa-cookie-bite"></i> Đang nướng bánh</span>',
-                'delivering': '<span class="status-badge" style="background:#f3e8fd; color:#6c5ce7;"><i class="fas fa-motorcycle"></i> Đang giao</span>',
+                'crafting': '<span class="status-badge" style="background:#fdebf3; color:#c2186e;"><i class="fas fa-gem"></i> Kiểm định & Đóng hộp</span>',
+                'preparing': '<span class="status-badge" style="background:#fdebf3; color:#c2186e;"><i class="fas fa-gem"></i> Kiểm định & Đóng hộp</span>',
+                'delivering': '<span class="status-badge" style="background:#f3e8fd; color:#6c5ce7;"><i class="fas fa-shipping-fast"></i> Đang giao</span>',
                 'completed': '<span class="status-badge badge-active"><i class="fas fa-check-circle"></i> Đã hoàn thành</span>',
                 'cancelled': '<span class="status-badge badge-inactive"><i class="fas fa-times"></i> Đã hủy</span>'
             };
@@ -1217,7 +1313,7 @@ if (btnPrintSlip) {
         printWindow.document.write(`
             <html>
                 <head>
-                    <title>In Phiếu Đóng Hộp - Kitten Cake</title>
+                    <title>In Phiếu Đóng Hộp - Kitten Charm</title>
                     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
                     <style>
                         body { font-family: 'Quicksand', sans-serif; padding: 24px; color: #333; line-height: 1.5; }
@@ -1233,7 +1329,7 @@ if (btnPrintSlip) {
                 <body>
                     ${printContents}
                     <div style="margin-top:24px; text-align:center; font-size:12px; color:#888;">
-                        Cảm ơn quý khách đã tin chọn Kitten Cake Quận 7! ❤️
+                        Cảm ơn quý khách đã tin chọn Kitten Charm Quận 7! ❤️
                     </div>
                     <script>
                         window.onload = function() { window.print(); window.close(); }
@@ -1278,6 +1374,7 @@ document.getElementById('btnRefreshOrders').addEventListener('click', () => {
 
 // ---------------- SAVE ALL CHANGES ----------------
 async function saveAllChanges(customMessage = '') {
+    const safeMessage = typeof customMessage === 'string' ? customMessage : '';
     if (!siteData) return;
     const btn = document.getElementById('btnSaveAll');
     if (btn) {
@@ -1373,9 +1470,9 @@ async function saveAllChanges(customMessage = '') {
 
     // 1. Luôn lưu vào localStorage ngay lập tức để đồng bộ tức thì sang trang chủ và các trang khác cùng trình duyệt
     try {
-        localStorage.setItem('kitten_site_data', JSON.stringify(siteData));
-        localStorage.setItem('kitten_site_data_time', siteData.updatedAt.toString());
-        localStorage.setItem('kitten_site_data_event', Date.now().toString());
+        localStorage.setItem('kittencharm_site_data', JSON.stringify(siteData));
+        localStorage.setItem('kittencharm_site_data_time', siteData.updatedAt.toString());
+        localStorage.setItem('kittencharm_site_data_event', Date.now().toString());
         window.dispatchEvent(new CustomEvent('siteContentUpdated', { detail: siteData }));
     } catch (e) {
         console.warn('Lỗi lưu LocalStorage:', e);
@@ -1390,7 +1487,7 @@ async function saveAllChanges(customMessage = '') {
         });
         const data = await res.json();
         if (res.ok && data.success) {
-            showToast(customMessage || '🎉 Đã lưu toàn bộ thay đổi thành công! Trang chủ và các trang đã được cập nhật.');
+            showToast(safeMessage || '🎉 Đã lưu toàn bộ thay đổi thành công! Trang chủ và các trang đã được cập nhật.');
         } else {
             throw new Error(data.error || 'Lỗi ghi tệp dữ liệu');
         }
@@ -1406,11 +1503,11 @@ async function saveAllChanges(customMessage = '') {
     }
 }
 
-document.getElementById('btnSaveAll').addEventListener('click', saveAllChanges);
+document.getElementById('btnSaveAll').addEventListener('click', () => saveAllChanges());
 
 // ---------------- BACKUP & RESTORE ----------------
 document.getElementById('btnDownloadBackup').addEventListener('click', () => {
-    const tk = localStorage.getItem('kitten_admin_token') || '';
+    const tk = localStorage.getItem('kittencharm_admin_token') || '';
     window.location.href = '/api/backup?token=' + encodeURIComponent(tk);
     showToast('Bản sao lưu đang được tải về máy tính!');
 });
@@ -1424,7 +1521,7 @@ document.getElementById('restoreFileInput').addEventListener('change', (e) => {
         try {
             const parsed = JSON.parse(event.target.result);
             if (!parsed.general || !parsed.menu) {
-                throw new Error('Tệp JSON không đúng cấu trúc của Kitten Cake CMS');
+                throw new Error('Tệp JSON không đúng cấu trúc của Kitten Charm CMS');
             }
 
             if (confirm('Bạn có chắc muốn khôi phục nội dung từ tệp sao lưu này? Mọi nội dung hiện tại sẽ được thay thế.')) {
@@ -1432,7 +1529,7 @@ document.getElementById('restoreFileInput').addEventListener('change', (e) => {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'x-admin-token': localStorage.getItem('kitten_admin_token') || ''
+                        'x-admin-token': localStorage.getItem('kittencharm_admin_token') || ''
                     },
                     body: JSON.stringify(parsed)
                 });
@@ -1453,14 +1550,14 @@ document.getElementById('restoreFileInput').addEventListener('change', (e) => {
 });
 
 document.getElementById('btnResetToDefaults').addEventListener('click', async () => {
-    if (confirm('CẢNH BÁO: Hành động này sẽ đặt lại toàn bộ thực đơn và thông tin về dữ liệu mặc định ban đầu của tiệm bánh. Bạn có chắc không?')) {
+    if (confirm('CẢNH BÁO: Hành động này sẽ đặt lại toàn bộ thực đơn và thông tin về dữ liệu mặc định ban đầu của boutique. Bạn có chắc không?')) {
         try {
             const res = await fetch('../data/content.json');
             const defaultData = await res.json();
             siteData = defaultData;
             await saveAllChanges();
             populateAllForms();
-            showToast('Đã khôi phục về trạng thái gốc của tiệm bánh!');
+            showToast('Đã khôi phục về trạng thái gốc của boutique!');
         } catch (err) {
             showToast('Không thể nạp dữ liệu gốc: ' + err.message, 'error');
         }
@@ -1514,7 +1611,7 @@ function renderCategoriesTable() {
     categories.forEach(cat => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td style="text-align:center; font-size:18px; color:#ff6b81;"><i class="fas ${cat.icon || 'fa-cookie'}"></i></td>
+            <td style="text-align:center; font-size:18px; color:#ff6b81;"><i class="fas ${cat.icon || 'fa-gem'}"></i></td>
             <td><strong>${cat.name}</strong></td>
             <td><code>${cat.slug || ''}</code></td>
             <td>${cat.badge ? `<span class="badge" style="background:#fff0f3; color:#f6416c; font-weight:700;">${cat.badge}</span>` : '<span style="color:#a4b0be;">--</span>'}</td>
@@ -1553,7 +1650,7 @@ function populateCategoryDropdowns() {
 
     const artProdSelect = document.getElementById('modalArtFeaturedProduct');
     if (artProdSelect && siteData && siteData.menu) {
-        artProdSelect.innerHTML = '<option value="">-- Không gắn món bánh --</option>';
+        artProdSelect.innerHTML = '<option value="">-- Không gắn sản phẩm --</option>';
         (siteData.menu.items || []).forEach(p => {
             const opt = document.createElement('option');
             opt.value = p.id;
@@ -1570,7 +1667,7 @@ if (btnOpenAddCat) {
         document.getElementById('modalCatId').value = '';
         document.getElementById('modalCatName').value = '';
         document.getElementById('modalCatSlug').value = '';
-        document.getElementById('modalCatIcon').value = 'fa-cookie-bite';
+        document.getElementById('modalCatIcon').value = 'fa-gem';
         document.getElementById('modalCatBadge').value = '';
         document.getElementById('modalCatDesc').value = '';
         openModal('categoryModal');
@@ -1585,7 +1682,7 @@ window.openEditCategoryModal = function(id) {
     document.getElementById('modalCatId').value = cat.id;
     document.getElementById('modalCatName').value = cat.name;
     document.getElementById('modalCatSlug').value = cat.slug || '';
-    document.getElementById('modalCatIcon').value = cat.icon || 'fa-cookie-bite';
+    document.getElementById('modalCatIcon').value = cat.icon || 'fa-gem';
     document.getElementById('modalCatBadge').value = cat.badge || '';
     document.getElementById('modalCatDesc').value = cat.description || '';
     openModal('categoryModal');
@@ -1656,12 +1753,12 @@ function renderArticlesTable() {
 
     articles.forEach(art => {
         const tr = document.createElement('tr');
-        const imgPath = toAppUrl(art.coverImage || 'tai-nguyen/donut-collection.jpg');
+        const imgPath = toAppUrl(art.coverImage || 'tai-nguyen/kc-hero.webp');
         tr.innerHTML = `
             <td><img src="${imgPath}" alt="${art.title}" style="width:50px; height:40px; object-fit:cover; border-radius:6px;"></td>
             <td><strong>${art.title}</strong></td>
-            <td><span class="badge" style="background:#e8f4fd; color:#0984e3; font-weight:700;">${art.categoryName || 'Mẹo Bánh'}</span></td>
-            <td>${art.author || 'Kitten Cake'}</td>
+            <td><span class="badge" style="background:#e8f4fd; color:#0984e3; font-weight:700;">${art.categoryName || 'Phong Cách'}</span></td>
+            <td>${art.author || 'Kitten Charm'}</td>
             <td>${art.publishDate || ''}</td>
             <td><i class="fas fa-eye" style="color:#a4b0be;"></i> ${art.views || 0}</td>
             <td style="text-align:right;">
@@ -1679,13 +1776,13 @@ if (btnOpenAddArt) {
         document.getElementById('articleModalTitle').textContent = 'Soạn Thảo Bài Viết Mới';
         document.getElementById('modalArtId').value = '';
         document.getElementById('modalArtTitle').value = '';
-        document.getElementById('modalArtAuthor').value = 'Bếp Trưởng Kitten Cake';
+        document.getElementById('modalArtAuthor').value = 'Stylist Kitten Charm';
         document.getElementById('modalArtReadTime').value = '3 phút đọc';
         document.getElementById('modalArtExcerpt').value = '';
         document.getElementById('modalArtContent').value = '';
-        document.getElementById('modalArtTags').value = 'Donut, Bánh Ngọt, Mẹo Hay';
-        document.getElementById('modalArtCoverPreview').src = toAppUrl('tai-nguyen/donut-collection.jpg');
-        document.getElementById('modalArtCoverUrl').value = 'tai-nguyen/donut-collection.jpg';
+        document.getElementById('modalArtTags').value = 'Layering, It-Girl, Trang Sức';
+        document.getElementById('modalArtCoverPreview').src = toAppUrl('tai-nguyen/kc-hero.webp');
+        document.getElementById('modalArtCoverUrl').value = 'tai-nguyen/kc-hero.webp';
         populateCategoryDropdowns();
         openModal('articleModal');
     });
@@ -1708,7 +1805,7 @@ window.openEditArticleModal = function(id) {
     document.getElementById('modalArtTags').value = (art.tags || []).join(', ');
     document.getElementById('modalArtFeaturedProduct').value = art.featuredProductId || '';
 
-    const imgPath = toAppUrl(art.coverImage || 'tai-nguyen/donut-collection.jpg');
+    const imgPath = toAppUrl(art.coverImage || 'tai-nguyen/kc-hero.webp');
     document.getElementById('modalArtCoverPreview').src = imgPath;
     document.getElementById('modalArtCoverUrl').value = art.coverImage || '';
 
@@ -1727,7 +1824,7 @@ if (btnSaveArt) {
         const content = document.getElementById('modalArtContent').value.trim();
         const tagsRaw = document.getElementById('modalArtTags').value.trim();
         const featuredProductId = document.getElementById('modalArtFeaturedProduct').value;
-        const coverImage = document.getElementById('modalArtCoverUrl').value.trim() || 'tai-nguyen/donut-collection.jpg';
+        const coverImage = document.getElementById('modalArtCoverUrl').value.trim() || 'tai-nguyen/kc-hero.webp';
 
         if (!title) {
             alert('Vui lòng nhập tiêu đề bài viết!');
@@ -1735,7 +1832,7 @@ if (btnSaveArt) {
         }
 
         const catObj = (siteData.blogCategories || []).find(b => b.id === categoryId);
-        const categoryName = catObj ? catObj.name : 'Mẹo Bánh & Thưởng Thức';
+        const categoryName = catObj ? catObj.name : 'Phối Đồ It-Girl';
 
         const tags = tagsRaw.split(',').map(t => t.trim()).filter(Boolean);
 
@@ -1747,7 +1844,7 @@ if (btnSaveArt) {
             title,
             categoryId,
             categoryName,
-            author: author || 'Kitten Cake',
+            author: author || 'Kitten Charm',
             publishDate: new Date().toISOString().slice(0, 10),
             readTime: readTime || '3 phút đọc',
             featuredProductId,

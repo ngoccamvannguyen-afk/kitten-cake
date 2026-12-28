@@ -126,7 +126,7 @@ function saveContent(data) {
 
 // Health check route
 app.get('/api', (req, res) => {
-  res.json({ success: true, message: 'Kitten Cake E-Commerce API is running!' });
+  res.json({ success: true, message: 'Kitten Charm E-Commerce API is running!' });
 });
 
 // GET /api/content
@@ -159,7 +159,7 @@ function requireAdminToken(req, res, next) {
   const bearerToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
   const queryToken = typeof req.query?.token === 'string' ? req.query.token.trim() : '';
   const token = String(headerToken || bearerToken || queryToken || '').trim();
-  if (!token || !token.startsWith('kitten_admin_')) {
+  if (!token || (!token.startsWith('kc_admin_') && !token.startsWith('mr_admin_') && !token.startsWith('kitten_admin_'))) {
     return res.status(401).json({ success: false, error: 'Unauthorized' });
   }
   next();
@@ -195,7 +195,7 @@ function toRootPath(p) {
 
 // GET /sitemap.xml & /api/sitemap.xml (Dynamic SEO Sitemap)
 app.get(['/sitemap.xml', '/api/sitemap.xml'], (req, res) => {
-  const baseUrl = 'https://www.kittencake.click';
+  const baseUrl = 'https://kittencharm.vercel.app';
   const escapeXml = (str) => String(str || '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -250,7 +250,7 @@ app.get(['/sitemap.xml', '/api/sitemap.xml'], (req, res) => {
 });
 
 // ---------------- SSR SEO HELPERS ----------------
-const SITE_BASE_URL = 'https://www.kittencake.click';
+const SITE_BASE_URL = 'https://kittencharm.vercel.app';
 
 function escapeHtmlAttr(str) {
   return String(str || '')
@@ -276,7 +276,7 @@ function stripHtmlTags(str) {
 
 function toAbsoluteUrl(imgPath) {
   const val = String(imgPath || '').trim();
-  if (!val) return `${SITE_BASE_URL}/tai-nguyen/cover-banner.png`;
+  if (!val) return `${SITE_BASE_URL}/tai-nguyen/cover-banner.webp`;
   if (/^https?:\/\//i.test(val)) return val;
   return `${SITE_BASE_URL}/${val.replace(/^\/+/, '')}`;
 }
@@ -294,22 +294,22 @@ function renderProductHtml(req, res) {
     const requestedKey = String(req.params?.slug || req.query?.slug || req.query?.id || '').trim();
     const product =
       items.find(i => i && (i.id === requestedKey || getProductSlug(i) === requestedKey)) ||
-      items.find(i => i && i.id === 'menu_1') ||
+      items.find(i => i && i.id === 'prod_1') ||
       items[0] ||
       null;
 
     if (product) {
-      const canonicalId = product.id || 'menu_1';
+      const canonicalId = product.id || 'prod_1';
       const canonicalSlug = getProductSlug(product);
       const reqPath = (req.path || '').toLowerCase();
       if (reqPath === '/product' || reqPath === '/product.html') {
         return res.redirect(301, `/san-pham/${encodeURIComponent(canonicalSlug)}`);
       }
       const canonicalUrl = `${SITE_BASE_URL}/san-pham/${encodeURIComponent(canonicalSlug)}`;
-      const title = `${product.name} - Kitten Cake Quận 7`;
-      const rawDesc = stripHtmlTags(product.description) || `${product.name} nướng tươi mỗi ngày tại Kitten Cake Quận 7, TP.HCM.`;
+      const title = `${product.name} - Kitten Charm Quận 7`;
+      const rawDesc = stripHtmlTags(product.description) || `${product.name} - Trang sức tiểu thư & phụ kiện sang chảnh tại Kitten Charm Quận 7.`;
       const desc = rawDesc.length > 160 ? rawDesc.slice(0, 157).trim() + '...' : rawDesc;
-      const primaryImgRel = (Array.isArray(product.gallery) && product.gallery[0]) || product.image || '/tai-nguyen/donut-collection.webp';
+      const primaryImgRel = (Array.isArray(product.gallery) && product.gallery[0]) || product.image || '/tai-nguyen/products/coquette-1.webp';
       const primaryImgRoot = toRootPath(primaryImgRel);
       const primaryImgAbs = toAbsoluteUrl(primaryImgRel);
       const relatedProducts = items.filter(i => i && i.id !== product.id && i.status !== 'inactive').slice(0, 3);
@@ -338,7 +338,7 @@ function renderProductHtml(req, res) {
             sku: canonicalId,
             brand: {
               '@type': 'Brand',
-              name: 'Kitten Cake'
+              name: 'Kitten Charm'
             },
             offers: {
               '@type': 'Offer',
@@ -348,7 +348,7 @@ function renderProductHtml(req, res) {
               availability,
               seller: {
                 '@type': 'Organization',
-                name: 'Kitten Cake'
+                name: 'Kitten Charm'
               }
             }
           },
@@ -356,7 +356,7 @@ function renderProductHtml(req, res) {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${SITE_BASE_URL}/` },
-              { '@type': 'ListItem', position: 2, name: 'Thực đơn', item: `${SITE_BASE_URL}/products.html` },
+              { '@type': 'ListItem', position: 2, name: 'Bộ sưu tập', item: `${SITE_BASE_URL}/products.html` },
               { '@type': 'ListItem', position: 3, name: product.name, item: canonicalUrl }
             ]
           }
@@ -410,13 +410,13 @@ function renderPostHtml(req, res) {
         return res.redirect(301, `/blog/${encodeURIComponent(canonicalSlug)}`);
       }
       const canonicalUrl = `${SITE_BASE_URL}/blog/${encodeURIComponent(canonicalSlug)}`;
-      const title = `${article.title} - Kitten Cake Bakery`;
-      const rawDesc = stripHtmlTags(article.excerpt || article.content) || `${article.title} - Góc bếp & mẹo bánh ngọt từ Kitten Cake Quận 7.`;
+      const title = `${article.title} - Kitten Charm`;
+      const rawDesc = stripHtmlTags(article.excerpt || article.content) || `${article.title} - Tạp chí phong cách & cẩm nang trang sức từ Kitten Charm.`;
       const desc = rawDesc.length > 160 ? rawDesc.slice(0, 157).trim() + '...' : rawDesc;
-      const coverRel = article.coverImage || '/tai-nguyen/donut-collection.webp';
+      const coverRel = article.coverImage || '/tai-nguyen/products/coquette-1.webp';
       const coverRoot = toRootPath(coverRel);
       const coverAbs = toAbsoluteUrl(coverRel);
-      const authorName = article.author || 'Kitten Cake';
+      const authorName = article.author || 'Kitten Charm';
       const publishDate = (typeof article.publishDate === 'string' && article.publishDate.trim()) ? article.publishDate.trim() : '';
       const menuItems = Array.isArray(data?.menu?.items) ? data.menu.items : [];
       const featuredProduct = article.featuredProductId ? (menuItems.find(p => p && p.id === article.featuredProductId) || null) : null;
@@ -444,7 +444,7 @@ function renderPostHtml(req, res) {
         },
         publisher: {
           '@type': 'Organization',
-          name: 'Kitten Cake',
+          name: 'Kitten Charm',
           logo: {
             '@type': 'ImageObject',
             url: `${SITE_BASE_URL}/tai-nguyen/logo.jpg`
@@ -556,7 +556,7 @@ app.post('/api/auth/login', (req, res) => {
   const auth = (data && data.adminAuth) ? data.adminAuth : { username: 'admin', password: '123' };
 
   if (username === auth.username && password === auth.password) {
-    const token = 'kitten_admin_' + Buffer.from(`${username}:${Date.now()}`).toString('base64');
+    const token = 'kc_admin_' + Buffer.from(`${username}:${Date.now()}`).toString('base64');
     return res.json({
       success: true,
       message: 'Đăng nhập thành công!',
@@ -593,7 +593,7 @@ app.get('/api/backup', requireAdminToken, (req, res) => {
   const data = readContent();
   if (!data) return res.status(500).json({ error: 'Không thể đọc dữ liệu sao lưu.' });
   
-  res.setHeader('Content-Disposition', `attachment; filename=kittencake-backup-${new Date().toISOString().slice(0, 10)}.json`);
+  res.setHeader('Content-Disposition', `attachment; filename=kittencharm-backup-${new Date().toISOString().slice(0, 10)}.json`);
   res.setHeader('Content-Type', 'application/json');
   res.send(JSON.stringify(data, null, 2));
 });
@@ -602,7 +602,7 @@ app.get('/api/backup', requireAdminToken, (req, res) => {
 app.post('/api/restore', requireAdminToken, (req, res) => {
   const restoredData = req.body;
   if (!restoredData || !restoredData.general || !restoredData.menu) {
-    return res.status(400).json({ error: 'Tệp sao lưu không đúng định dạng chuẩn của Kitten Cake CMS.' });
+    return res.status(400).json({ error: 'Tệp sao lưu không đúng định dạng chuẩn của Kitten Charm CMS.' });
   }
 
   const saved = saveContent(restoredData);
@@ -743,11 +743,11 @@ app.post('/api/products', (req, res) => {
 
   const product = req.body;
   if (!product.name || !product.price) {
-    return res.status(400).json({ error: 'Tên bánh và giá bán là bắt buộc.' });
+    return res.status(400).json({ error: 'Tên sản phẩm và giá bán là bắt buộc.' });
   }
 
   if (!product.id) {
-    product.id = 'menu_' + Date.now();
+    product.id = 'prod_' + Date.now();
   }
   if (!product.slug) {
     product.slug = slugifyVi(product.name);
@@ -772,7 +772,7 @@ app.delete('/api/products/:id', (req, res) => {
 
   data.menu.items = data.menu.items.filter(i => i.id !== id);
   saveContent(data);
-  res.json({ success: true, message: 'Đã xóa món bánh.' });
+  res.json({ success: true, message: 'Đã xóa sản phẩm trang sức.' });
 });
 
 // ---------------- ARTICLES & BLOG CRUD ----------------
@@ -948,7 +948,7 @@ app.post('/api/orders', (req, res) => {
   const calculatedDiscount = Number(discount) || 0;
   const calculatedTotal = Number(total) || (calculatedSubtotal + calculatedShipping - calculatedDiscount);
 
-  // Generate short readable order ID like KC-72819
+  // Generate short readable order ID like MR-72819
   const randomSuffix = Math.floor(10000 + Math.random() * 90000);
   const orderId = `KC-${randomSuffix}`;
 
@@ -980,7 +980,7 @@ app.post('/api/orders', (req, res) => {
 
   res.json({
     success: true,
-    message: 'Đặt bánh thành công! Kitten Cake sẽ gọi lại xác nhận ngay.',
+    message: 'Đặt hàng thành công! Kitten Charm sẽ gọi lại xác nhận ngay.',
     orderId: newOrder.id,
     order: newOrder,
     vietQrUrl

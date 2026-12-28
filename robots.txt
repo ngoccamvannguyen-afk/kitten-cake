@@ -8,4 +8,4 @@ Disallow: /cart.html
 Disallow: /order-tracking
 Disallow: /order-tracking.html
 
-Sitemap: https://www.kittencake.click/sitemap.xml
+Sitemap: https://kittencharm.vercel.app/sitemap.xml

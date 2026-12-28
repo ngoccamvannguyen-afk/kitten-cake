@@ -3,36 +3,50 @@ const path = require('path');
 const sharp = require('sharp');
 
 const ASSETS_DIR = path.join(__dirname, '..', 'tai-nguyen');
+const PRODUCTS_DIR = path.join(ASSETS_DIR, 'products');
 
 const JOBS = [
-  // Hero cover banner
-  { src: 'cover-banner.png', out: 'cover-banner.webp', width: 1200, quality: 80 },
-  { src: 'cover-banner.png', out: 'cover-banner-640.webp', width: 640, quality: 78 },
-  // Logo for header / footer / widget
-  { src: 'logo.jpg', out: 'logo-96.webp', width: 96, height: 96, fit: 'cover', quality: 85 },
-  // Hero LCP donut collection (unified single asset)
-  { src: 'donut-collection.jpg', out: 'donut-collection.webp', width: 828, quality: 80 },
-  { src: 'donut-collection.jpg', out: 'donut-collection-480.webp', width: 480, quality: 78 },
-  // Product / Gallery / Blog / About images
-  { src: 'donut-signature.jpg', out: 'donut-signature.webp', width: 720, quality: 80 },
-  { src: 'tart-trung.jpg', out: 'tart-trung.webp', width: 720, quality: 80 },
-  { src: 'oreo-cheesecake.jpg', out: 'oreo-cheesecake.webp', width: 720, height: 720, fit: 'cover', quality: 80 },
-  { src: 'panna-cotta.jpg', out: 'panna-cotta.webp', width: 720, quality: 80 },
-  { src: 'donut-box.jpg', out: 'donut-box.webp', width: 720, quality: 80 },
-  { src: 'donut-varieties.jpg', out: 'donut-varieties.webp', width: 460, quality: 80 },
-  { src: 'about-poster.jpg', out: 'about-poster.webp', width: 720, quality: 80 },
-  // Flavor images (full + mini thumb 80x80)
-  { src: 'donut-choco.jpg', out: 'donut-choco.webp', width: 800, quality: 80 },
-  { src: 'donut-choco.jpg', out: 'donut-choco-80.webp', width: 80, height: 80, fit: 'cover', quality: 80 },
-  { src: 'donut-vani.jpg', out: 'donut-vani.webp', width: 800, quality: 80 },
-  { src: 'donut-vani.jpg', out: 'donut-vani-80.webp', width: 80, height: 80, fit: 'cover', quality: 80 },
-  { src: 'donut-dau.jpg', out: 'donut-dau.webp', width: 800, quality: 80 },
-  { src: 'donut-dau.jpg', out: 'donut-dau-80.webp', width: 80, height: 80, fit: 'cover', quality: 80 },
-  { src: 'donut-matcha.jpg', out: 'donut-matcha.webp', width: 800, quality: 80 },
-  { src: 'donut-matcha.jpg', out: 'donut-matcha-80.webp', width: 80, height: 80, fit: 'cover', quality: 80 },
-  // QR code (high clarity)
+  // Kitten Charm Logo (JPEG for favicon/OG, WebP for header/footer/widget)
+  { src: 'kc-logo.png', out: 'logo.jpg', width: 256, height: 256, fit: 'cover', format: 'jpeg', quality: 92 },
+  { src: 'kc-logo.png', out: 'logo-96.webp', width: 96, height: 96, fit: 'cover', quality: 92 },
+  // Wide cover banner (luxury pink & gold 4-photo collage)
+  { src: 'kc-cover-banner.jpg', out: 'cover-banner.webp', width: 1200, height: 450, fit: 'cover', quality: 88 },
+  { src: 'kc-cover-banner.jpg', out: 'cover-banner-640.webp', width: 640, height: 240, fit: 'cover', quality: 84 },
+  // Hero LCP editorial image (real Velvet Heart Letter in pink starburst gift box!)
+  { src: 'products/velvet-1.jpg', out: 'kc-hero.webp', width: 828, quality: 86 },
+  { src: 'products/velvet-1.jpg', out: 'kc-hero-480.webp', width: 480, quality: 82 },
+  // Boutique About poster (real Coquette Letter Edit photo)
+  { src: 'products/coquette-1.jpg', out: 'about-poster.webp', width: 720, quality: 85 },
+  // Keep QR code (high clarity)
   { src: 'qr-vpbank.png', out: 'qr-vpbank.webp', width: 310, height: 310, lossless: true }
 ];
+
+// Dynamically add all real product photos in tai-nguyen/products/
+if (fs.existsSync(PRODUCTS_DIR)) {
+  const prodFiles = fs.readdirSync(PRODUCTS_DIR)
+    .filter(f => /\.(jpe?g|png)$/i.test(f))
+    .sort((a, b) => a.localeCompare(b));
+
+  for (const file of prodFiles) {
+    const base = file.replace(/\.(jpe?g|png)$/i, '');
+    JOBS.push({
+      src: `products/${file}`,
+      out: `products/${base}.webp`,
+      width: 720,
+      height: 720,
+      fit: 'cover',
+      quality: 85
+    });
+    JOBS.push({
+      src: `products/${file}`,
+      out: `products/${base}-80.webp`,
+      width: 80,
+      height: 80,
+      fit: 'cover',
+      quality: 82
+    });
+  }
+}
 
 async function run() {
   const results = [];
@@ -51,14 +65,17 @@ async function run() {
         width: job.width,
         height: job.height,
         fit: job.fit || 'inside',
+        position: job.position || 'center',
         withoutEnlargement: true
       });
     }
 
-    if (job.lossless) {
+    if (job.format === 'jpeg') {
+      pipeline = pipeline.jpeg({ quality: job.quality || 88, mozjpeg: true });
+    } else if (job.lossless) {
       pipeline = pipeline.webp({ lossless: true, effort: 6 });
     } else {
-      pipeline = pipeline.webp({ quality: job.quality || 80, effort: 5 });
+      pipeline = pipeline.webp({ quality: job.quality || 84, effort: 5 });
     }
 
     const info = await pipeline.toFile(outPath);

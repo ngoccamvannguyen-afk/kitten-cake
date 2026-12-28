@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hệ Thống Quản Trị CMS - Kitten Cake</title>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Hệ Thống Quản Trị CMS - Kitten Charm</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="/admin/admin.css">
+    <link rel="stylesheet" href="/admin/admin.css?v=20261235">
 </head>
 <body>
 
     <!-- Sidebar -->
     <aside class="cms-sidebar" id="sidebar">
         <div class="sidebar-header">
-            <img src="/tai-nguyen/logo.jpg" alt="Logo" class="sidebar-logo" id="sidebarLogo">
+            <img src="/tai-nguyen/logo-96.webp?v=20261235" alt="Logo" class="sidebar-logo" id="sidebarLogo">
             <div class="brand-text">
-                <h2 id="sidebarBrandName">Kitten Cake</h2>
+                <h2 id="sidebarBrandName">Kitten Charm</h2>
                 <span>Bảng Quản Trị Web</span>
             </div>
         </div>
@@ -36,20 +36,20 @@
             </li>
             <li>
                 <a href="#menu" class="menu-link" data-tab="tab-menu">
-                    <i class="fas fa-birthday-cake"></i>
-                    <span>Thực đơn & Món bánh</span>
+                    <i class="fas fa-gem"></i>
+                    <span>Bộ sưu tập & Trang sức</span>
                 </a>
             </li>
             <li>
                 <a href="#articles" class="menu-link" data-tab="tab-articles">
                     <i class="fas fa-newspaper"></i>
-                    <span>Bài viết & Mẹo bánh</span>
+                    <span>Tạp chí & Cẩm nang</span>
                 </a>
             </li>
             <li>
                 <a href="#promo" class="menu-link" data-tab="tab-promo">
                     <i class="fas fa-tags"></i>
-                    <span>Ưu đãi Donut Box</span>
+                    <span>Ưu đãi VIP & Quà tặng</span>
                 </a>
             </li>
             <li>
@@ -61,13 +61,13 @@
             <li>
                 <a href="#gallery" class="menu-link" data-tab="tab-gallery">
                     <i class="fas fa-camera-retro"></i>
-                    <span>Thư viện ảnh bánh</span>
+                    <span>Thư viện Lookbook</span>
                 </a>
             </li>
             <li>
                 <a href="#about" class="menu-link" data-tab="tab-about">
                     <i class="fas fa-store-alt"></i>
-                    <span>Về Kitten Cake</span>
+                    <span>Về Kitten Charm</span>
                 </a>
             </li>
 
@@ -75,7 +75,7 @@
             <li>
                 <a href="#orders" class="menu-link" data-tab="tab-orders">
                     <i class="fas fa-shopping-bag"></i>
-                    <span>Đơn đặt bánh</span>
+                    <span>Đơn đặt hàng</span>
                     <span class="menu-badge" id="orderBadge" style="display:none;">0</span>
                 </a>
             </li>
@@ -98,7 +98,7 @@
                 <div class="user-avatar"><i class="fas fa-user-shield"></i></div>
                 <div class="user-meta">
                     <div class="name" id="adminUserDisplayName">Admin</div>
-                    <div class="role">Chủ tiệm bánh</div>
+                    <div class="role">Chủ Boutique</div>
                 </div>
             </div>
             <button class="btn-icon-logout" id="btnLogout" title="Đăng xuất">
@@ -117,7 +117,7 @@
                 </button>
                 <div class="page-title">
                     <h1 id="pageTitle">Tổng Quan Hệ Thống</h1>
-                    <p id="pageSubtitle">Xin chào! Cập nhật nội dung website Kitten Cake thật nhanh và dễ dàng.</p>
+                    <p id="pageSubtitle">Xin chào! Cập nhật nội dung website Kitten Charm thật nhanh và dễ dàng.</p>
                 </div>
             </div>
             <div class="header-actions">
@@ -141,28 +141,28 @@
                     <div class="stat-card">
                         <div class="stat-info">
                             <h3 id="statMenuCount">4</h3>
-                            <p>Món bánh đang bán</p>
+                            <p>Thiết kế đang bán</p>
                         </div>
-                        <div class="stat-icon pink"><i class="fas fa-cookie-bite"></i></div>
+                        <div class="stat-icon pink"><i class="fas fa-gem"></i></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-info">
                             <h3 id="statGalleryCount">4</h3>
-                            <p>Ảnh góc bếp & tiệm</p>
+                            <p>Ảnh Lookbook</p>
                         </div>
                         <div class="stat-icon orange"><i class="fas fa-images"></i></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-info">
                             <h3 id="statOrdersCount">0</h3>
-                            <p>Đơn đặt bánh mới</p>
+                            <p>Đơn hàng mới</p>
                         </div>
                         <div class="stat-icon green"><i class="fas fa-bell"></i></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-info">
                             <h3 id="statPromoStatus">Bật</h3>
-                            <p>Banner ưu đãi Donut</p>
+                            <p>Banner ưu đãi VIP</p>
                         </div>
                         <div class="stat-icon blue"><i class="fas fa-gift"></i></div>
                     </div>
@@ -179,15 +179,15 @@
                         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px;">
                             <button class="btn btn-outline quick-nav-btn" data-target="tab-menu" style="padding:16px; justify-content:center; flex-direction:column; gap:10px;">
                                 <i class="fas fa-plus-circle" style="font-size:24px; color:#ff6b81;"></i>
-                                <span>Thêm / Đổi giá bánh</span>
+                                <span>Thêm / Đổi giá sản phẩm</span>
                             </button>
                             <button class="btn btn-outline quick-nav-btn" data-target="tab-promo" style="padding:16px; justify-content:center; flex-direction:column; gap:10px;">
                                 <i class="fas fa-bullhorn" style="font-size:24px; color:#ffa502;"></i>
-                                <span>Cài ưu đãi Donut Box</span>
+                                <span>Cài ưu đãi VIP</span>
                             </button>
                             <button class="btn btn-outline quick-nav-btn" data-target="tab-gallery" style="padding:16px; justify-content:center; flex-direction:column; gap:10px;">
                                 <i class="fas fa-upload" style="font-size:24px; color:#2ed573;"></i>
-                                <span>Đăng ảnh mẻ bánh mới</span>
+                                <span>Đăng ảnh Lookbook mới</span>
                             </button>
                             <button class="btn btn-outline quick-nav-btn" data-target="tab-settings" style="padding:16px; justify-content:center; flex-direction:column; gap:10px;">
                                 <i class="fas fa-phone-alt" style="font-size:24px; color:#1e90ff;"></i>
@@ -201,13 +201,13 @@
                     <div class="cms-card-header">
                         <div>
                             <h3><i class="fas fa-info-circle" style="color:#ffa502;"></i> Hướng Dẫn Nhanh & Mẹo Sử Dụng</h3>
-                            <p>Những điều bạn cần biết khi quản trị web Kitten Cake</p>
+                            <p>Những điều bạn cần biết khi quản trị web Kitten Charm</p>
                         </div>
                     </div>
                     <div class="cms-card-body" style="font-size:14px; line-height:1.7; color:#57606f;">
                         <ul style="padding-left:20px;">
                             <li><strong>Chỉnh sửa bất kỳ lúc nào:</strong> Sau khi thay đổi nội dung, chỉ cần bấm nút màu hồng <strong>"Lưu tất cả thay đổi"</strong> ở góc trên bên phải là trang web ngoài sẽ cập nhật ngay lập tức.</li>
-                            <li><strong>Tải ảnh lên tiện lợi:</strong> Hỗ trợ ảnh JPG, PNG, WEBP. Ảnh tự động tối ưu và lưu vào thư mục tài nguyên của tiệm bánh.</li>
+                            <li><strong>Tải ảnh lên tiện lợi:</strong> Hỗ trợ ảnh JPG, PNG, WEBP. Ảnh tự động tối ưu và lưu vào thư mục tài nguyên của boutique.</li>
                             <li><strong>An tâm không sợ lỗi:</strong> Nếu lỡ chỉnh sửa sai, bạn có thể vào mục <strong>"Sao lưu & Khôi phục"</strong> để tải lại trạng thái ban đầu của website bất kỳ lúc nào.</li>
                         </ul>
                     </div>
@@ -220,7 +220,7 @@
                     <div class="cms-card-header">
                         <div>
                             <h3><i class="fas fa-th-large" style="color:#ff6b81;"></i> Danh Sách Danh Mục Sản Phẩm</h3>
-                            <p>Phân loại các dòng bánh ngọt: Donut 10K, Bánh nướng nóng, Bánh lạnh hũ, Hộp combo quà tặng...</p>
+                            <p>Phân loại trang sức: Dây chuyền, Nhẫn kiêu kỳ, Bông tai, Lắc tay &amp; Set quà VIP...</p>
                         </div>
                         <button class="btn btn-primary btn-sm" id="btnOpenAddCategoryModal">
                             <i class="fas fa-plus"></i> Thêm danh mục mới
@@ -253,15 +253,15 @@
                 <div class="cms-card">
                     <div class="cms-card-header">
                         <div>
-                            <h3><i class="fas fa-heading" style="color:#ff6b81;"></i> Tiêu Đề Khu Vực Thực Đơn</h3>
-                            <p>Hiển thị ở phần đầu của danh sách bánh trên trang chủ</p>
+                            <h3><i class="fas fa-heading" style="color:#c2186e;"></i> Tiêu Đề Khu Vực Bộ Sưu Tập</h3>
+                            <p>Hiển thị ở phần đầu danh sách sản phẩm trang sức trên trang chủ</p>
                         </div>
                     </div>
                     <div class="cms-card-body">
                         <div class="form-grid">
                             <div class="form-group">
                                 <label>Tiêu đề phần 1</label>
-                                <input type="text" id="menuTitlePart1" class="form-control" placeholder="Thực Đơn">
+                                <input type="text" id="menuTitlePart1" class="form-control" placeholder="Bộ Sưu Tập">
                             </div>
                             <div class="form-group">
                                 <label>Chữ nổi bật màu hồng</label>
@@ -269,7 +269,7 @@
                             </div>
                             <div class="form-group form-full">
                                 <label>Đoạn mô tả ngắn dưới tiêu đề</label>
-                                <textarea id="menuSectionDesc" class="form-control" rows="2" placeholder="Mô tả thực đơn..."></textarea>
+                                <textarea id="menuSectionDesc" class="form-control" rows="2" placeholder="Mô tả bộ sưu tập..."></textarea>
                             </div>
                         </div>
                     </div>
@@ -278,7 +278,7 @@
                 <div class="cms-card">
                     <div class="cms-card-header">
                         <div>
-                            <h3><i class="fas fa-birthday-cake" style="color:#ff6b81;"></i> Danh Sách Món Bánh Hiện Tại</h3>
+                            <h3><i class="fas fa-gem" style="color:#c2186e;"></i> Danh Sách Sản Phẩm Hiện Tại</h3>
                             <p>Bật/tắt trạng thái món, đổi giá hoặc bấm nút Sửa để thay đổi thông tin chi tiết</p>
                         </div>
                         <button class="btn btn-primary btn-sm" id="btnOpenAddMenuModal">
@@ -291,7 +291,7 @@
                                 <thead>
                                     <tr>
                                         <th style="width:60px;">Thứ tự</th>
-                                        <th>Món bánh</th>
+                                        <th>Sản phẩm</th>
                                         <th>Loại / Tag</th>
                                         <th>Giá bán</th>
                                         <th>Huy hiệu</th>
@@ -348,8 +348,8 @@
                 <div class="cms-card">
                     <div class="cms-card-header">
                         <div>
-                            <h3><i class="fas fa-gift" style="color:#ff6b81;"></i> Banner Khuyến Mãi Hộp Donut</h3>
-                            <p>Khối ưu đãi nằm ngay dưới bảng thực đơn (Ưu đãi Combo học sinh - sinh viên)</p>
+                            <h3><i class="fas fa-gift" style="color:#ff6b81;"></i> Banner Khuyến Mãi Vòng cứng Blush</h3>
+                            <p>Khối ưu đãi nằm ngay dưới bảng sản phẩm (Ưu đãi mua từ 2 charm giảm 10%)</p>
                         </div>
                         <div style="display:flex; align-items:center; gap:10px;">
                             <span style="font-size:13px; font-weight:700;">Hiển thị banner:</span>
@@ -363,11 +363,11 @@
                         <div class="form-grid">
                             <div class="form-group form-full">
                                 <label>Tiêu đề chương trình ưu đãi</label>
-                                <input type="text" id="promoTitle" class="form-control" placeholder="🍩 Ưu Đãi Độc Quyền...">
+                                <input type="text" id="promoTitle" class="form-control" placeholder="✨ Ưu Đãi Độc Quyền...">
                             </div>
                             <div class="form-group form-full">
                                 <label>Nội dung chi tiết khuyến mãi (Hỗ trợ định dạng nhấn mạnh)</label>
-                                <textarea id="promoDesc" class="form-control" rows="3" placeholder="Mua Combo 5 Donut tặng ngay 1 Donut..."></textarea>
+                                <textarea id="promoDesc" class="form-control" rows="3" placeholder="Chọn từ 2 thiết kế bất kỳ, tự động giảm 10% món thấp nhất..."></textarea>
                             </div>
                             <div class="form-group">
                                 <label>Chữ trên nút bấm</label>
@@ -378,10 +378,10 @@
                                 <input type="text" id="promoBtnLink" class="form-control" placeholder="https://www.facebook.com/...">
                             </div>
                             <div class="form-group form-full">
-                                <label>Hình ảnh hộp quà Donut</label>
+                                <label>Hình ảnh hộp quà VIP</label>
                                 <div class="image-uploader-box">
                                     <div class="img-preview-wrap">
-                                        <img id="promoImgPreview" src="/tai-nguyen/donut-box.jpg" alt="Donut Box">
+                                        <img id="promoImgPreview" src="/tai-nguyen/products/velvet-1.webp" alt="Kitten Charm Gift Box">
                                     </div>
                                     <div class="uploader-controls">
                                         <label class="btn-upload">
@@ -410,11 +410,11 @@
                         <div class="form-grid">
                             <div class="form-group">
                                 <label>Tiêu đề chính dòng 1</label>
-                                <input type="text" id="heroTitlePart1" class="form-control" placeholder="Thiên Đường Donut">
+                                <input type="text" id="heroTitlePart1" class="form-control" placeholder="Lấp Lánh Tiểu Thư">
                             </div>
                             <div class="form-group">
                                 <label>Chữ nổi bật dòng 2 (Màu hồng cam)</label>
-                                <input type="text" id="heroTitleHighlight" class="form-control" placeholder="Đồng Giá Chỉ 10K">
+                                <input type="text" id="heroTitleHighlight" class="form-control" placeholder="Chạm Nét Kiêu Kỳ">
                             </div>
                             <div class="form-group form-full">
                                 <label>Đoạn giới thiệu ngắn</label>
@@ -422,34 +422,34 @@
                             </div>
                             <div class="form-group">
                                 <label>Huy hiệu nổi bật trên ảnh</label>
-                                <input type="text" id="heroBadgeText" class="form-control" placeholder="Donut Signature 10K">
+                                <input type="text" id="heroBadgeText" class="form-control" placeholder="Kitten Charm • Sparkling Edit">
                             </div>
                             <div class="form-group">
                                 <label>Nút chính (Tên & Link)</label>
                                 <div style="display:flex; gap:10px;">
-                                    <input type="text" id="heroBtn1Text" class="form-control" placeholder="Thử Ngay Donut 10K">
+                                    <input type="text" id="heroBtn1Text" class="form-control" placeholder="Khám Phá Bộ Sưu Tập">
                                     <input type="text" id="heroBtn1Link" class="form-control" placeholder="#menu">
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label>Nút phụ (Tên & Link)</label>
                                 <div style="display:flex; gap:10px;">
-                                    <input type="text" id="heroBtn2Text" class="form-control" placeholder="Chỉ đường tới tiệm">
+                                    <input type="text" id="heroBtn2Text" class="form-control" placeholder="Ghé Boutique Quận 7">
                                     <input type="text" id="heroBtn2Link" class="form-control" placeholder="#contact">
                                 </div>
                             </div>
                             <div class="form-group form-full">
-                                <label>Ảnh bộ sưu tập Donut chính</label>
+                                <label>Ảnh bộ sưu tập chính (Hero)</label>
                                 <div class="image-uploader-box">
                                     <div class="img-preview-wrap">
-                                        <img id="heroImgPreview" src="/tai-nguyen/donut-collection.jpg" alt="Hero Donut">
+                                        <img id="heroImgPreview" src="/tai-nguyen/kc-hero.webp" alt="Hero Kitten Charm">
                                     </div>
                                     <div class="uploader-controls">
                                         <label class="btn-upload">
                                             <i class="fas fa-cloud-upload-alt"></i> Tải ảnh Hero mới
                                             <input type="file" id="heroImgInput" accept="image/*">
                                         </label>
-                                        <div class="uploader-hint">Khuyên dùng ảnh chụp đẹp, có dĩa/khay donut bắt mắt.</div>
+                                        <div class="uploader-hint">Khuyên dùng ảnh chụp trang sức sắc nét, ánh sáng lấp lánh trên nền hồng/kem.</div>
                                     </div>
                                 </div>
                             </div>
@@ -538,8 +538,8 @@
                 <div class="cms-card">
                     <div class="cms-card-header">
                         <div>
-                            <h3><i class="fas fa-store-alt" style="color:#ff6b81;"></i> Giới Thiệu Về Tiệm Bánh</h3>
-                            <p>Nội dung câu chuyện thương hiệu và hình ảnh poster Kitten Cake</p>
+                            <h3><i class="fas fa-store-alt" style="color:#ff6b81;"></i> Giới Thiệu Về Thương Hiệu</h3>
+                            <p>Nội dung câu chuyện thương hiệu và hình ảnh poster Kitten Charm</p>
                         </div>
                     </div>
                     <div class="cms-card-body">
@@ -550,7 +550,7 @@
                             </div>
                             <div class="form-group">
                                 <label>Chữ nổi bật</label>
-                                <input type="text" id="aboutTitleHighlight" class="form-control" placeholder="Kitten Cake">
+                                <input type="text" id="aboutTitleHighlight" class="form-control" placeholder="Kitten Charm">
                             </div>
                             <div class="form-group form-full">
                                 <label>Đoạn giới thiệu 1</label>
@@ -597,12 +597,12 @@
                 </div>
             </div>
 
-            <!-- 7. TAB ORDERS (ĐẶT BÁNH NHANH) -->
+            <!-- 7. TAB ORDERS (ĐƠN HÀNG NHANH) -->
             <div class="tab-pane" id="tab-orders">
                 <div class="cms-card">
                     <div class="cms-card-header">
                         <div>
-                            <h3><i class="fas fa-shopping-bag" style="color:#ff6b81;"></i> Danh Sách Yêu Cầu & Đơn Đặt Bánh</h3>
+                            <h3><i class="fas fa-shopping-bag" style="color:#ff6b81;"></i> Danh Sách Yêu Cầu &amp; Đơn Đặt Hàng</h3>
                             <p>Khách hàng gửi yêu cầu trực tiếp từ website sẽ hiển thị ngay tại đây</p>
                         </div>
                         <button class="btn btn-outline btn-sm" id="btnRefreshOrders">
@@ -617,7 +617,7 @@
                                         <th>Thời gian</th>
                                         <th>Khách hàng</th>
                                         <th>Địa chỉ / Quận</th>
-                                        <th>Danh sách bánh</th>
+                                        <th>Sản phẩm đặt</th>
                                         <th>Tổng tiền</th>
                                         <th>Thanh toán</th>
                                         <th>Trạng thái</th>
@@ -638,15 +638,15 @@
                 <div class="cms-card">
                     <div class="cms-card-header">
                         <div>
-                            <h3><i class="fas fa-info" style="color:#ff6b81;"></i> Thông Tin Tiệm Bánh & Nhận Diện</h3>
+                            <h3><i class="fas fa-info" style="color:#ff6b81;"></i> Thông Tin Thương Hiệu & Nhận Diện</h3>
                             <p>Tên tiệm, câu khẩu hiệu và logo</p>
                         </div>
                     </div>
                     <div class="cms-card-body">
                         <div class="form-grid">
                             <div class="form-group">
-                                <label>Tên tiệm bánh (Hiển thị góc trên & footer)</label>
-                                <input type="text" id="setBrandName" class="form-control" placeholder="Kitten Cake">
+                                <label>Tên boutique (Hiển thị góc trên & footer)</label>
+                                <input type="text" id="setBrandName" class="form-control" placeholder="Kitten Charm">
                             </div>
                             <div class="form-group">
                                 <label>Tiêu đề trang (Thẻ Title trên tab trình duyệt)</label>
@@ -657,10 +657,10 @@
                                 <input type="text" id="setBrandTagline" class="form-control">
                             </div>
                             <div class="form-group form-full">
-                                <label>Logo tiệm bánh</label>
+                                <label>Logo boutique</label>
                                 <div class="image-uploader-box">
                                     <div class="img-preview-wrap" style="width:70px; height:70px; border-radius:50%;">
-                                        <img id="setLogoPreview" src="/tai-nguyen/logo.jpg" alt="Logo" style="border-radius:50%;">
+                                        <img id="setLogoPreview" src="/tai-nguyen/logo-96.webp?v=20261235" alt="Logo" style="border-radius:50%;">
                                     </div>
                                     <div class="uploader-controls">
                                         <label class="btn-upload">
@@ -689,7 +689,7 @@
                                 <input type="text" id="setAddress" class="form-control" placeholder="Quận 7, TP. Hồ Chí Minh">
                             </div>
                             <div class="form-group">
-                                <label>Hotline đặt bánh</label>
+                                <label>Hotline tư vấn & đặt hàng</label>
                                 <input type="text" id="setHotline" class="form-control" placeholder="0898575717">
                             </div>
                             <div class="form-group">
@@ -715,7 +715,7 @@
                 <div class="cms-card">
                     <div class="cms-card-header">
                         <div>
-                            <h3><i class="fas fa-share-alt" style="color:#1e90ff;"></i> Kênh Mạng Xã Hội & Nút Đặt Bánh Header</h3>
+                            <h3><i class="fas fa-share-alt" style="color:#1e90ff;"></i> Kênh Mạng Xã Hội &amp; Nút Giỏ Hàng Header</h3>
                             <p>Liên kết Fanpage Facebook, Instagram, TikTok của tiệm</p>
                         </div>
                     </div>
@@ -734,7 +734,7 @@
                                 <input type="text" id="setTiktokUrl" class="form-control" placeholder="https://tiktok.com/@...">
                             </div>
                             <div class="form-group">
-                                <label>Đường dẫn khi bấm "Đặt bánh ngay" trên Header</label>
+                                <label>Đường dẫn khi bấm "Giỏ hàng" trên Header</label>
                                 <input type="text" id="setHeaderOrderLink" class="form-control" placeholder="https://www.facebook.com/...">
                             </div>
                         </div>
@@ -760,7 +760,7 @@
                             </div>
                             <div class="form-group form-full">
                                 <label>Tên chủ tài khoản (In hoa không dấu)</label>
-                                <input type="text" id="setBankAccountName" class="form-control" placeholder="TIEM BANH KITTEN CAKE">
+                                <input type="text" id="setBankAccountName" class="form-control" placeholder="KITTEN CHARM">
                             </div>
 
                             <div class="form-group form-full">
@@ -802,7 +802,7 @@
                         <div class="form-grid">
                             <div style="background:#fafbfc; border:1px solid #e9ecef; border-radius:12px; padding:20px;">
                                 <h4 style="font-size:16px; margin-bottom:8px; color:#2f3542;"><i class="fas fa-download" style="color:#2ed573;"></i> 1. Tải Về Bản Sao Lưu (.json)</h4>
-                                <p style="font-size:13px; color:#747d8c; margin-bottom:16px;">Tải toàn bộ thực đơn, giá, hình ảnh và cài đặt về máy tính của bạn để lưu trữ dự phòng.</p>
+                                <p style="font-size:13px; color:#747d8c; margin-bottom:16px;">Tải toàn bộ sản phẩm & nội dung, giá, hình ảnh và cài đặt về máy tính của bạn để lưu trữ dự phòng.</p>
                                 <button class="btn btn-outline" id="btnDownloadBackup">
                                     <i class="fas fa-file-download"></i> Tải bản sao lưu ngay
                                 </button>
@@ -820,8 +820,8 @@
 
                         <div style="margin-top:24px; padding-top:20px; border-top:1px solid #e9ecef; display:flex; justify-content:space-between; align-items:center;">
                             <div>
-                                <h4 style="font-size:15px; color:#ff4757;"><i class="fas fa-undo"></i> Khôi phục dữ liệu tiệm bánh ban đầu</h4>
-                                <p style="font-size:13px; color:#747d8c;">Đưa toàn bộ thực đơn và thông tin về dữ liệu mẫu lúc mới bàn giao web.</p>
+                                <h4 style="font-size:15px; color:#ff4757;"><i class="fas fa-undo"></i> Khôi phục dữ liệu boutique ban đầu</h4>
+                                <p style="font-size:13px; color:#747d8c;">Đưa toàn bộ sản phẩm & nội dung và thông tin về dữ liệu mẫu lúc mới bàn giao web.</p>
                             </div>
                             <button class="btn btn-danger btn-sm" id="btnResetToDefaults">
                                 <i class="fas fa-history"></i> Khôi phục mặc định
@@ -864,15 +864,15 @@
     <div class="modal-overlay" id="menuModal">
         <div class="modal-container">
             <div class="modal-header">
-                <h3 id="menuModalTitle">Thêm Món Bánh Mới</h3>
+                <h3 id="menuModalTitle">Thêm Sản Phẩm Mới</h3>
                 <button class="modal-close" onclick="closeModal('menuModal')"><i class="fas fa-times"></i></button>
             </div>
             <div class="modal-body">
                 <input type="hidden" id="modalMenuId">
                 <div class="form-grid">
                     <div class="form-group form-full">
-                        <label>Tên món bánh <span style="color:#ff4757;">*</span></label>
-                        <input type="text" id="modalMenuName" class="form-control" placeholder="Ví dụ: Donut Xốp Mềm, Bánh Chuối Nướng..." required>
+                        <label>Tên sản phẩm <span style="color:#ff4757;">*</span></label>
+                        <input type="text" id="modalMenuName" class="form-control" placeholder="Ví dụ: Coquette Letter Edit - Dây chuyền nơ mềm mại..." required>
                     </div>
                     <div class="form-group">
                         <label>Danh mục sản phẩm <span style="color:#ff4757;">*</span></label>
@@ -883,13 +883,15 @@
                     <div class="form-group">
                         <label>Phân loại / Tag</label>
                         <select id="modalMenuTag" class="form-control">
-                            <option value="🍩 Món Signature">🍩 Món Signature</option>
-                            <option value="🥧 Bánh Nướng Nóng">🥧 Bánh Nướng Nóng</option>
-                            <option value="🍰 Bánh Lạnh Hũ">🍰 Bánh Lạnh Hũ</option>
-                            <option value="🍮 Tráng Miệng Ý">🍮 Tráng Miệng Ý</option>
-                            <option value="🎁 Combo Tiết Kiệm">🎁 Combo Tiết Kiệm</option>
-                            <option value="🍪 Bánh Quy Giòn">🍪 Bánh Quy Giòn</option>
-                            <option value="🥖 Bánh Mì Tươi">🥖 Bánh Mì Tươi</option>
+                            <option value="🎀 Dây Chuyền Charm">🎀 Dây Chuyền Charm</option>
+                            <option value="✨ Dây Chuyền Charm">✨ Dây Chuyền Charm</option>
+                            <option value="🐚 Dây Chuyền Charm">🐚 Dây Chuyền Charm</option>
+                            <option value="💖 Dây Chuyền Charm">💖 Dây Chuyền Charm</option>
+                            <option value="💗 Dây Chuyền Charm">💗 Dây Chuyền Charm</option>
+                            <option value="⭐ Khuyên Tai">⭐ Khuyên Tai</option>
+                            <option value="☀️ Khuyên Rốn">☀️ Khuyên Rốn</option>
+                            <option value="💎 Vòng / Kiềng Tay">💎 Vòng / Kiềng Tay</option>
+                            <option value="🎁 Set Quà Tặng">🎁 Set Quà Tặng</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -918,16 +920,16 @@
                     <div class="form-group form-full flavor-manager-card">
                         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
                             <div>
-                                <label style="font-weight:800; color:#ff4757; font-size:14px; display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-                                    <i class="fas fa-palette"></i> Phân Loại Hương Vị & Hình Ảnh Biểu Trưng Từng Vị
+                                <label style="font-weight:800; color:#8f651d; font-size:14px; display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                                    <i class="fas fa-palette" style="color:#c96c8d;"></i> Phân Loại Sản Phẩm &amp; Bảng Chữ Cái A–Z (Có sẵn / Pre-order / Hết)
                                 </label>
-                                <p style="font-size:12px; color:#57606f; margin:0; line-height:1.4;">
-                                    Thêm từng vị kèm ảnh biểu trưng tương ứng (Ví dụ: <em>Vị Choco, Vani, Matcha, Dâu...</em>). Khi khách chọn vị trên web, hệ thống sẽ tự động đổi sang ảnh minh họa của vị đó!
+                                <p style="font-size:12px; color:#7a5c67; margin:0; line-height:1.45;">
+                                    Mỗi phân loại có bảng <strong>26 chữ cái A–Z</strong> riêng. Bấm vào từng chữ cái để chuyển trạng thái <em>Pre-order → Có sẵn → Tạm hết</em> bất cứ lúc nào trong tương lai!
                                 </p>
                             </div>
                             <div style="display:flex; gap:8px;">
-                                <button type="button" class="btn btn-sm btn-outline" id="btnQuickPresetFlavors" style="font-size:12px; border-color:#ff6b81; color:#ff6b81;" title="Nạp nhanh 4 vị Donut Choco, Vani, Matcha, Dâu kèm ảnh chuẩn">
-                                    <i class="fas fa-magic"></i> Nạp mẫu 4 vị Donut
+                                <button type="button" class="btn btn-sm btn-outline" id="btnQuickPresetFlavors" style="font-size:12px; border-color:#ff6b81; color:#ff6b81;" title="Nạp nhanh 4 phiên bản trang sức Kitten Charm kèm ảnh chuẩn">
+                                    <i class="fas fa-magic"></i> Nạp mẫu 3 màu mạ
                                 </button>
                                 <button type="button" class="btn btn-sm btn-primary" id="btnAddFlavorRow" style="font-size:12px;">
                                     <i class="fas fa-plus"></i> Thêm vị mới
@@ -942,30 +944,30 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Tình trạng bánh hôm nay</label>
+                        <label>Tình trạng hàng</label>
                         <select id="modalMenuInStock" class="form-control">
-                            <option value="in_stock">Còn bánh (Bán bình thường / Sẵn sàng giao)</option>
-                            <option value="pre_order">Đặt trước (Pre-order - Đang mở nhận đặt)</option>
-                            <option value="out_of_stock">Hết bánh hôm nay (Sold Out / Tạm ngưng)</option>
+                            <option value="pre_order">Đặt trước (Pre-order - Mặc định)</option>
+                            <option value="in_stock">Sẵn hàng (Có sẵn giao ngay)</option>
+                            <option value="out_of_stock">Tạm hết hàng (Sold Out / Tạm ngưng)</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Hạn sử dụng & bảo quản</label>
-                        <input type="text" id="modalMenuShelfLife" class="form-control" placeholder="Ví dụ: Dùng trong ngày, ngăn mát 2-3 ngày">
+                        <label>Bảo quản & Bảo hành</label>
+                        <input type="text" id="modalMenuShelfLife" class="form-control" placeholder="Ví dụ: Bảo quản trong hộp nhung/túi zip khi không đeo">
                     </div>
                     <div class="form-group form-full">
-                        <label>Nguyên liệu nổi bật</label>
-                        <input type="text" id="modalMenuIngredients" class="form-control" placeholder="Ví dụ: Bột mì Nhật, Bơ Anchor, Trứng tươi, Socola Bỉ">
+                        <label>Chất liệu & Chế tác</label>
+                        <input type="text" id="modalMenuIngredients" class="form-control" placeholder="Ví dụ: Thép titan mạ vàng 18K, đá CZ & xà cừ ánh ngọc">
                     </div>
                     <div class="form-group form-full">
-                        <label>Mô tả hương vị món bánh</label>
-                        <textarea id="modalMenuDesc" class="form-control" rows="2" placeholder="Ruột mềm xốp phủ socola Bỉ, dâu tây hoặc matcha ngọt dịu..."></textarea>
+                        <label>Mô tả thiết kế sản phẩm</label>
+                        <textarea id="modalMenuDesc" class="form-control" rows="2" placeholder="Thiết kế tiểu thư Coquette lấp lánh, chọn chữ cái A-Z theo yêu cầu..."></textarea>
                     </div>
                     <div class="form-group form-full">
-                        <label style="font-weight:700; color:#2f3542;">Hình ảnh đại diện món bánh <span style="color:#ff4757;">*</span></label>
+                        <label style="font-weight:700; color:#2f3542;">Hình ảnh đại diện sản phẩm <span style="color:#ff4757;">*</span></label>
                         <div class="image-uploader-box">
                             <div class="img-preview-wrap">
-                                <img id="modalMenuImgPreview" src="/tai-nguyen/donut-signature.jpg" alt="Preview">
+                                <img id="modalMenuImgPreview" src="/tai-nguyen/products/coquette-1.webp" alt="Preview">
                             </div>
                             <div class="uploader-controls">
                                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -976,18 +978,18 @@
                                     <span style="font-size:12px; color:#a4b0be;">hoặc</span>
                                 </div>
                                 <div style="margin-top:8px;">
-                                    <input type="text" id="modalMenuImgUrl" class="form-control" placeholder="Dán link hoặc đường dẫn ảnh (ví dụ: tai-nguyen/donut-signature.jpg)" style="font-size:12px; padding:7px 10px;">
+                                    <input type="text" id="modalMenuImgUrl" class="form-control" placeholder="Dán link hoặc đường dẫn ảnh (ví dụ: tai-nguyen/products/coquette-1.webp)" style="font-size:12px; padding:7px 10px;">
                                 </div>
                                 <div class="uploader-hint" style="margin-top:6px;">
-                                    <i class="fas fa-info-circle"></i> Ảnh đại diện món bánh sẽ xuất hiện tại Thực đơn trang chủ và danh sách món.
+                                    <i class="fas fa-info-circle"></i> Ảnh đại diện sản phẩm sẽ xuất hiện tại Bộ sưu tập trang chủ và danh sách sản phẩm.
                                 </div>
                                 <div class="menu-quick-thumbs">
                                     <span style="font-size:11px; font-weight:700; color:#747d8c;">Chọn nhanh ảnh tiệm:</span>
-                                    <button type="button" class="quick-thumb-chip" onclick="quickSelectMainImg('tai-nguyen/donut-signature.jpg')"><img src="/tai-nguyen/donut-signature.jpg"> Donut Signature</button>
-                                    <button type="button" class="quick-thumb-chip" onclick="quickSelectMainImg('tai-nguyen/donut-box.jpg')"><img src="/tai-nguyen/donut-box.jpg"> Hộp Donut</button>
-                                    <button type="button" class="quick-thumb-chip" onclick="quickSelectMainImg('tai-nguyen/tart-trung.jpg')"><img src="/tai-nguyen/tart-trung.jpg"> Tart Trứng</button>
-                                    <button type="button" class="quick-thumb-chip" onclick="quickSelectMainImg('tai-nguyen/oreo-cheesecake.jpg')"><img src="/tai-nguyen/oreo-cheesecake.jpg"> Oreo Cheesecake</button>
-                                    <button type="button" class="quick-thumb-chip" onclick="quickSelectMainImg('tai-nguyen/panna-cotta.jpg')"><img src="/tai-nguyen/panna-cotta.jpg"> Panna Cotta</button>
+                                    <button type="button" class="quick-thumb-chip" onclick="quickSelectMainImg('tai-nguyen/products/coquette-1.webp')"><img src="/tai-nguyen/products/coquette-1.webp"> Dây chuyền</button>
+                                    <button type="button" class="quick-thumb-chip" onclick="quickSelectMainImg('tai-nguyen/products/velvet-1.webp')"><img src="/tai-nguyen/products/velvet-1.webp"> Vòng cứng Blush</button>
+                                    <button type="button" class="quick-thumb-chip" onclick="quickSelectMainImg('tai-nguyen/products/nova-1.webp')"><img src="/tai-nguyen/products/nova-1.webp"> Set Rose Quartz</button>
+                                    <button type="button" class="quick-thumb-chip" onclick="quickSelectMainImg('tai-nguyen/products/seashell-1.webp')"><img src="/tai-nguyen/products/seashell-1.webp"> Bông tai Chandelier</button>
+                                    <button type="button" class="quick-thumb-chip" onclick="quickSelectMainImg('tai-nguyen/products/twin-1.webp')"><img src="/tai-nguyen/products/twin-1.webp"> Lắc tay Baroque</button>
                                 </div>
                             </div>
                         </div>
@@ -1000,7 +1002,7 @@
             </div>
             <div class="modal-footer">
                 <button class="btn btn-outline" onclick="closeModal('menuModal')">Hủy bỏ</button>
-                <button class="btn btn-primary" id="btnSaveMenuItem">Lưu món bánh</button>
+                <button class="btn btn-primary" id="btnSaveMenuItem">Lưu sản phẩm</button>
             </div>
         </div>
     </div>
@@ -1009,7 +1011,7 @@
     <div class="modal-overlay" id="categoryModal">
         <div class="modal-container" style="max-width:550px;">
             <div class="modal-header">
-                <h3 id="categoryModalTitle">Thêm Danh Mục Bánh Mới</h3>
+                <h3 id="categoryModalTitle">Thêm Danh Mục Trang Sức Mới</h3>
                 <button class="modal-close" onclick="closeModal('categoryModal')"><i class="fas fa-times"></i></button>
             </div>
             <div class="modal-body">
@@ -1026,13 +1028,13 @@
                     <div class="form-group">
                         <label>Biểu tượng Icon (FontAwesome)</label>
                         <select id="modalCatIcon" class="form-control">
-                            <option value="fa-cookie-bite">🍪 Donut / Cookie (fa-cookie-bite)</option>
-                            <option value="fa-fire-alt">🔥 Bánh Nướng (fa-fire-alt)</option>
-                            <option value="fa-ice-cream">🍨 Bánh Lạnh / Kem (fa-ice-cream)</option>
-                            <option value="fa-lemon">🍋 Tráng Miệng / Panna (fa-lemon)</option>
-                            <option value="fa-gift">🎁 Hộp Quà / Combo (fa-gift)</option>
-                            <option value="fa-birthday-cake">🎂 Bánh Sinh Nhật (fa-birthday-cake)</option>
-                            <option value="fa-bread-slice">🍞 Bánh Mì (fa-bread-slice)</option>
+                            <option value="fa-gem">💎 Kim cương / Dây chuyền (fa-gem)</option>
+                            <option value="fa-ring">💍 Nhẫn (fa-ring)</option>
+                            <option value="fa-star">✨ Ngôi sao / Bông tai (fa-star)</option>
+                            <option value="fa-heart">💗 Lắc tay / Charm (fa-heart)</option>
+                            <option value="fa-gift">🎁 Set Quà VIP (fa-gift)</option>
+                            <option value="fa-gem">🎂 Bánh Sinh Nhật (fa-gem)</option>
+                            <option value="fa-gem">💎 Phụ kiện khác (fa-gem)</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -1064,7 +1066,7 @@
                 <div class="form-grid">
                     <div class="form-group form-full">
                         <label>Tiêu đề bài viết <span style="color:#ff4757;">*</span></label>
-                        <input type="text" id="modalArtTitle" class="form-control" placeholder="Ví dụ: Bí Quyết Bảo Quản Bánh Donut 10K Nướng Mềm Xốp..." required>
+                        <input type="text" id="modalArtTitle" class="form-control" placeholder="Ví dụ: Bí Quyết Phối Layer Dây Chuyền Charm Chữ Cái Chuẩn Tiểu Thư..." required>
                     </div>
                     <div class="form-group">
                         <label>Chuyên mục bài viết <span style="color:#ff4757;">*</span></label>
@@ -1074,16 +1076,16 @@
                     </div>
                     <div class="form-group">
                         <label>Tác giả</label>
-                        <input type="text" id="modalArtAuthor" class="form-control" placeholder="Kitten Cake Team">
+                        <input type="text" id="modalArtAuthor" class="form-control" placeholder="Kitten Charm Team">
                     </div>
                     <div class="form-group">
                         <label>Thời gian đọc</label>
                         <input type="text" id="modalArtReadTime" class="form-control" placeholder="3 phút đọc">
                     </div>
                     <div class="form-group">
-                        <label>Món bánh gắn trong bài (Shoppable)</label>
+                        <label>Sản phẩm gắn trong bài (Shoppable)</label>
                         <select id="modalArtFeaturedProduct" class="form-control">
-                            <option value="">-- Không gắn món bánh --</option>
+                            <option value="">-- Không gắn sản phẩm --</option>
                             <!-- Populated dynamically -->
                         </select>
                     </div>
@@ -1095,14 +1097,14 @@
                         <label>Ảnh bìa bài viết</label>
                         <div class="image-uploader-box">
                             <div class="img-preview-wrap" style="width:120px; height:80px;">
-                                <img id="modalArtCoverPreview" src="/tai-nguyen/donut-collection.jpg" alt="Article Cover">
+                                <img id="modalArtCoverPreview" src="/tai-nguyen/kc-hero.webp" alt="Article Cover">
                             </div>
                             <div class="uploader-controls">
                                 <label class="btn-upload">
                                     <i class="fas fa-cloud-upload-alt"></i> Tải ảnh từ máy tính
                                     <input type="file" id="modalArtCoverInput" accept="image/*">
                                 </label>
-                                <input type="text" id="modalArtCoverUrl" class="form-control" placeholder="Dán link ảnh (VD: tai-nguyen/donut-collection.jpg)" style="font-size:12px; margin-top:8px;">
+                                <input type="text" id="modalArtCoverUrl" class="form-control" placeholder="Dán link ảnh (VD: tai-nguyen/kc-hero.webp)" style="font-size:12px; margin-top:8px;">
                             </div>
                         </div>
                     </div>
@@ -1112,7 +1114,7 @@
                     </div>
                     <div class="form-group form-full">
                         <label>Thẻ Tags (phân cách bằng dấu phẩy)</label>
-                        <input type="text" id="modalArtTags" class="form-control" placeholder="Donut, Mẹo Hay, Bánh Ngọt, Quận 7">
+                        <input type="text" id="modalArtTags" class="form-control" placeholder="Layering, It-Girl, Trang Sức, Quận 7">
                     </div>
                 </div>
             </div>
@@ -1133,13 +1135,13 @@
             <div class="modal-body">
                 <div class="form-group" style="margin-bottom:16px;">
                     <label>Dòng chữ chú thích khi khách rê chuột vào ảnh</label>
-                    <input type="text" id="modalGalleryCaption" class="form-control" placeholder="Ví dụ: Khay Donut tình yêu vừa ra lò">
+                    <input type="text" id="modalGalleryCaption" class="form-control" placeholder="Ví dụ: Velvet Heart Letter trong hộp quà sao vàng">
                 </div>
                 <div class="form-group">
                     <label>Chọn hình ảnh</label>
                     <div class="image-uploader-box">
                         <div class="img-preview-wrap" style="width:120px; height:100px;">
-                            <img id="modalGalleryImgPreview" src="/tai-nguyen/donut-varieties.jpg" alt="Gallery Preview">
+                            <img id="modalGalleryImgPreview" src="/tai-nguyen/products/coquette-1.webp" alt="Gallery Preview">
                         </div>
                         <div class="uploader-controls">
                             <label class="btn-upload">
@@ -1167,9 +1169,9 @@
             <div class="modal-body" id="orderModalPrintArea">
                 <!-- Printable packing slip -->
                 <div class="packing-slip-header" style="text-align:center; padding-bottom:14px; border-bottom:2px dashed #e9ecef; margin-bottom:16px;">
-                    <h2 style="font-size:20px; color:#ff4757; margin-bottom:4px;">🍰 TIỆM BÁNH KITTEN CAKE</h2>
+                    <h2 style="font-size:20px; color:#ff4757; margin-bottom:4px;">💎 KITTEN CHARM BOUTIQUE</h2>
                     <p style="font-size:12px; color:#747d8c; margin:0;">Quận 7, TP. Hồ Chí Minh • Hotline: 0898575717 • Email: kittencake7dis@gmail.com</p>
-                    <div style="font-weight:700; font-size:14px; margin-top:6px; color:#2f3542;" id="slipOrderCode">PHIẾU ĐÓNG HỘP BÁNH - #ord_123</div>
+                    <div style="font-weight:700; font-size:14px; margin-top:6px; color:#2f3542;" id="slipOrderCode">PHIẾU ĐÓNG HỘP NHUNG - #ord_123</div>
                 </div>
 
                 <div class="order-detail-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:13px; margin-bottom:16px;">
@@ -1183,13 +1185,13 @@
                     </div>
                 </div>
 
-                <h4 style="font-size:14px; margin-bottom:8px; color:#2f3542;"><i class="fas fa-box-open"></i> Danh sách bánh cần đóng hộp:</h4>
+                <h4 style="font-size:14px; margin-bottom:8px; color:#2f3542;"><i class="fas fa-box-open"></i> Danh sách trang sức cần đóng hộp:</h4>
                 <div class="table-responsive" style="margin-bottom:16px;">
                     <table class="cms-table" style="font-size:13px;">
                         <thead>
                             <tr>
-                                <th>Món bánh</th>
-                                <th>Hương vị</th>
+                                <th>Sản phẩm</th>
+                                <th>Màu mạ / Size</th>
                                 <th style="text-align:center;">SL</th>
                                 <th style="text-align:right;">Đơn giá</th>
                                 <th style="text-align:right;">Thành tiền</th>
@@ -1202,7 +1204,7 @@
                 </div>
 
                 <div class="slip-summary" style="text-align:right; font-size:13px; display:flex; flex-direction:column; gap:4px;">
-                    <div>Tiền bánh: <strong id="slipSubtotal">0 đ</strong></div>
+                    <div>Tạm tính: <strong id="slipSubtotal">0 đ</strong></div>
                     <div>Phí ship: <strong id="slipShipping">0 đ</strong></div>
                     <div>Giảm giá: <strong id="slipDiscount" style="color:#2ed573;">0 đ</strong></div>
                     <div style="font-size:16px; margin-top:6px; color:#ff4757;">Tổng thu khách: <strong id="slipTotal" style="font-size:18px;">0 đ</strong></div>
@@ -1213,7 +1215,7 @@
                     <label style="font-size:13px; font-weight:700; margin-right:8px;">Trạng thái:</label>
                     <select id="modalOrderStatusSelect" class="form-control" style="display:inline-block; width:160px; padding:6px 10px; font-size:13px;">
                         <option value="pending">Chờ xác nhận</option>
-                        <option value="preparing">Đang làm bánh</option>
+                        <option value="crafting">Đang kiểm định & đóng hộp</option>
                         <option value="delivering">Đang giao hàng</option>
                         <option value="completed">Đã hoàn thành</option>
                         <option value="cancelled">Đã hủy đơn</option>
@@ -1230,6 +1232,6 @@
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
-    <script src="/admin/admin.js"></script>
+    <script src="/admin/admin.js?v=20261235"></script>
 </body>
 </html>

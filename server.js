@@ -251,7 +251,7 @@ if (require.main === module) {
 
   app.listen(PORT, () => {
     console.log(`=======================================================`);
-    console.log(`🍰 KITTEN CAKE CMS SERVER RUNNING!`);
+    console.log(`💎 KITTEN CHARM JEWELRY CMS SERVER RUNNING!`);
     console.log(`👉 Trang chủ khách xem : http://localhost:${PORT}`);
     console.log(`👉 Trang quản trị (CMS): http://localhost:${PORT}/admin`);
     console.log(`🔐 Tài khoản mặc định : admin / 123`);

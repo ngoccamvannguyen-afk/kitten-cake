@@ -1,13 +1,13 @@
 {
   "general": {
-    "siteTitle": "Kitten Cake - Tiệm Bánh Ngọt Nhỏ Xinh Quận 7",
-    "brandName": "Kitten Cake",
-    "logo": "/tai-nguyen/logo-96.webp",
-    "brandTagline": "Tiệm bánh ngọt nhỏ xinh tại Quận 7 - Nơi gửi gắm yêu thương qua từng vị ngọt.",
+    "siteTitle": "Kitten Charm - Trang Sức Charm Tiểu Thư Lấp Lánh Quận 7",
+    "brandName": "Kitten Charm",
+    "logo": "/tai-nguyen/logo-96.webp?v=20261233",
+    "brandTagline": "Trang sức charm chữ cái, xà cừ ánh ngọc & pha lê hồng lấp lánh dành cho những cô nàng tiểu thư ngọt ngào, kiêu kỳ.",
     "hotline": "0898575717",
     "address": "Quận 7, TP. Hồ Chí Minh",
     "email": "kittencake7dis@gmail.com",
-    "orderButtonText": "Đặt bánh ngay",
+    "orderButtonText": "Giỏ hàng",
     "orderButtonLink": "cart.html",
     "socialLinks": {
       "facebook": "https://www.facebook.com/profile.php?id=61594490844705",
@@ -15,16 +15,16 @@
       "tiktok": "https://tiktok.com/@kittencake7"
     },
     "openingHours": {
-      "weekdays": "Thứ 2 - Thứ 6: 08:00 - 22:00",
-      "weekends": "Thứ 7 - CN: 07:30 - 22:30"
+      "weekdays": "Thứ 2 - Thứ 6: 09:00 - 21:30",
+      "weekends": "Thứ 7 - CN: 09:00 - 22:00"
     },
-    "copyright": "© 2026 Kitten Cake Bakery. Nền tảng thương mại điện tử bánh ngọt hiện đại."
+    "copyright": "© 2026 Kitten Charm. Trang sức charm tiểu thư lấp lánh."
   },
   "shippingConfig": {
-    "district7Fee": 15000,
-    "otherDistrictFee": 25000,
-    "freeShippingMin": 399000,
-    "district7FreeShippingMin": 129000
+    "district7Fee": 20000,
+    "otherDistrictFee": 30000,
+    "freeShippingMin": 990000,
+    "district7FreeShippingMin": 500000
   },
   "paymentConfig": {
     "bankId": "VPB",
@@ -37,423 +37,1003 @@
   },
   "categories": [
     {
-      "id": "cat_donut",
-      "slug": "donut-signature",
-      "name": "Donut Signature 10K",
-      "icon": "fa-cookie-bite",
+      "id": "cat_necklace",
+      "slug": "day-chuyen-charm",
+      "name": "Dây Chuyền Charm",
+      "icon": "fa-gem",
       "badge": "Hot",
-      "description": "Donut ruột mềm xốp đồng giá 10k nướng tươi mỗi ngày, ngập tràn vị ngọt ngào."
+      "description": "Dây chuyền charm chữ cái A-Z đính đá, xà cừ ánh ngọc, nơ tiểu thư và trái tim pha lê hồng lấp lánh."
     },
     {
-      "id": "cat_baked",
-      "slug": "banh-nuong-nong",
-      "name": "Bánh Nướng Nóng",
-      "icon": "fa-fire-alt",
-      "badge": "Thơm Giòn",
-      "description": "Tart trứng vỏ ngàn lớp, bánh croissant nướng vàng rụm ngát hương bơ Pháp."
+      "id": "cat_earrings",
+      "slug": "khuyen-tai",
+      "name": "Khuyên Tai",
+      "icon": "fa-star",
+      "badge": "Sắp ra mắt",
+      "description": "Bộ sưu tập khuyên tai ngọc trai, nơ đá & pha lê bắt sáng chuẩn tiểu thư — sắp cập bến Kitten Charm."
     },
     {
-      "id": "cat_cold",
-      "slug": "banh-lanh-hu",
-      "name": "Bánh Lạnh & Mousse Hũ",
-      "icon": "fa-ice-cream",
-      "badge": "Bestseller",
-      "description": "Oreo Cheesecake béo ngậy, Panna Cotta chua ngọt đóng hũ cực tiện lợi."
+      "id": "cat_belly",
+      "slug": "khuyen-ron",
+      "name": "Khuyên Rốn",
+      "icon": "fa-sun",
+      "badge": "Sắp ra mắt",
+      "description": "Khuyên rốn thép y tế mạ vàng đính đá hồng & charm trái tim lấp lánh quyến rũ — sắp ra mắt."
     },
     {
-      "id": "cat_combo",
-      "slug": "combo-hop-qua",
-      "name": "Combo & Hộp Quà Tặng",
-      "icon": "fa-gift",
-      "badge": "Tiết Kiệm",
-      "description": "Set bánh hộp mèo Kitten Cake siêu dễ thương cho sinh nhật, tiệc lớp, quà tặng."
+      "id": "cat_bracelet",
+      "slug": "vong-kieng-tay",
+      "name": "Vòng / Kiềng Tay",
+      "icon": "fa-heart",
+      "badge": "Sắp ra mắt",
+      "description": "Vòng tay charm chữ cái và kiềng tay ánh vàng sang chảnh tôn cổ tay mảnh mai — sắp ra mắt."
     }
   ],
   "vouchers": [
     {
       "code": "KITTEN10",
       "discountPercent": 10,
-      "description": "Ưu đãi học sinh - sinh viên giảm 10% tổng đơn bánh"
+      "description": "Đặc quyền nàng thơ mới: Giảm 10% tổng đơn trang sức Kitten Charm"
     },
     {
       "code": "FREESHIPQ7",
-      "discountFixed": 15000,
-      "description": "Miễn phí giao hàng nội thành Quận 7 (trừ 15.000đ phí ship)"
+      "discountFixed": 20000,
+      "description": "Miễn phí giao hàng hỏa tốc nội thành Quận 7 (trừ 20.000đ phí ship)"
     },
     {
-      "code": "DONUTLOVE",
-      "discountFixed": 20000,
-      "description": "Giảm ngay 20.000đ cho đơn hàng từ 100.000đ"
+      "code": "CHARM50",
+      "discountFixed": 50000,
+      "description": "Giảm ngay 50.000đ cho đơn hàng lấp lánh từ 500.000đ"
     }
   ],
   "hero": {
-    "titlePart1": "Thiên Đường Donut",
-    "titleHighlight": "Đồng Giá Chỉ 10K",
-    "description": "Khám phá thế giới bánh ngọt tươi ngon tại <strong>Kitten Cake</strong> giữa lòng Quận 7. Bánh tươi mềm xốp nướng mới mỗi sáng, ngập tràn vị ngọt ngào chỉ từ <strong>10.000đ/chiếc</strong>!",
-    "badgeText": "Donut Signature 10K",
-    "image": "/tai-nguyen/donut-collection.webp",
-    "btnPrimaryText": "Khám Phá Menu Bánh",
+    "titlePart1": "Lấp Lánh Tiểu Thư",
+    "titleHighlight": "Chạm Nét Kiêu Kỳ",
+    "description": "Chào mừng đến với <strong>Kitten Charm</strong> — bộ sưu tập dây chuyền charm chữ cái A-Z, xà cừ ánh ngọc & pha lê hồng mạ vàng 18K. Ngọt ngào, lấp lánh và sang chảnh trong từng khoảnh khắc.",
+    "badgeText": "Kitten Charm • Coquette Edit",
+    "image": "/tai-nguyen/kc-hero.webp",
+    "btnPrimaryText": "Khám Phá Bộ Sưu Tập",
     "btnPrimaryLink": "products.html",
-    "btnOutlineText": "Chỉ đường tới tiệm",
+    "btnOutlineText": "Ghé Boutique Quận 7",
     "btnOutlineLink": "#contact"
   },
   "brandStrip": {
     "enabled": true,
-    "image": "/tai-nguyen/cover-banner.webp",
-    "alt": "Kitten Cake - Bánh ngọt cho những khoảnh khắc thêm đáng yêu"
+    "image": "/tai-nguyen/cover-banner.webp?v=20261233",
+    "alt": "Kitten Charm - Dây chuyền charm chữ cái, xà cừ ánh ngọc và pha lê hồng lấp lánh"
   },
   "menu": {
-    "sectionTitlePart1": "Thực Đơn",
-    "sectionTitleHighlight": "Signature",
-    "sectionDescription": "Món chính Donut 10K thơm ngon bất bại cùng các dòng bánh ngọt ngào được giới trẻ Quận 7 săn đón nhất.",
+    "sectionTitlePart1": "Bộ Sưu Tập",
+    "sectionTitleHighlight": "Kitten Charm",
+    "sectionDescription": "Tất cả 5 thiết kế dây chuyền charm chữ cái A–Z hiện đang mở đặt trước (Pre-order). Chọn phân loại & chữ cái A–Z yêu thích trực tiếp trên từng sản phẩm!",
     "items": [
       {
-        "id": "menu_1",
-        "slug": "donut-xop-mem-signature",
-        "name": "Donut Xốp Mềm Signature",
-        "tag": "🍩 Món Signature",
-        "categoryId": "cat_donut",
-        "price": 10000,
-        "originalPrice": 15000,
+        "id": "kc_1",
+        "slug": "coquette-letter-edit",
+        "name": "Coquette Letter Edit - Dây chuyền nơ mềm mại",
+        "tag": "🎀 Dây Chuyền Charm",
+        "categoryId": "cat_necklace",
+        "price": 340000,
+        "originalPrice": 420000,
         "rating": 5,
-        "reviewsCount": 128,
-        "isFeatured": true,
-        "badge": "Best Seller • Món Chính",
-        "description": "Món bánh chủ đạo nướng tươi mỗi ngày, ruột mềm xốp phủ socola Bỉ, cốm cầu vồng, dâu tây hoặc matcha ngọt dịu.",
-        "image": "/tai-nguyen/donut-collection.webp",
-        "orderLink": "cart.html",
-        "status": "active",
-        "inStock": true,
-        "flavors": [
-          {
-            "name": "Vị Choco",
-            "image": "/tai-nguyen/donut-choco.webp"
-          },
-          {
-            "name": "Vị Vani",
-            "image": "/tai-nguyen/donut-vani.webp"
-          },
-          {
-            "name": "Vị Matcha",
-            "image": "/tai-nguyen/donut-matcha.webp"
-          },
-          {
-            "name": "Vị Dâu",
-            "image": "/tai-nguyen/donut-dau.webp"
-          }
-        ],
-        "details": {
-          "shelfLife": "Dùng ngon nhất trong ngày hoặc 2 ngày ngăn mát tủ lạnh.",
-          "ingredients": "Bột mì thượng hạng, bơ lạt nguyên chất, trứng gà tươi, men Pháp, sốt chocolate và matcha nhập khẩu."
-        }
-      },
-      {
-        "id": "menu_2",
-        "slug": "tart-trung-beo-ngay-gion-rum",
-        "name": "Tart Trứng Béo Ngậy Giòn Rụm",
-        "tag": "🥧 Bánh Nướng Nóng",
-        "categoryId": "cat_baked",
-        "price": 18000,
-        "originalPrice": 22000,
-        "rating": 4.9,
-        "reviewsCount": 94,
-        "isFeatured": true,
-        "badge": "Vỏ Ngàn Lớp",
-        "description": "Lớp vỏ ngàn lớp giòn tan rụm kết hợp cùng nhân kem trứng sữa nướng xém mặt thơm lừng béo ngậy chuẩn vị Hồng Kông.",
-        "image": "/tai-nguyen/tart-trung.webp",
-        "orderLink": "cart.html",
-        "status": "active",
-        "inStock": true,
-        "flavors": [
-          {
-            "name": "Tart Trứng Truyền Thống",
-            "image": "/tai-nguyen/tart-trung.webp"
-          }
-        ],
-        "details": {
-          "shelfLife": "Ngon nhất khi ăn nóng trong ngày; bảo quản ngăn mát 2 ngày, làm nóng lại bằng nồi chiên không dầu 3 phút.",
-          "ingredients": "Bột ngàn lớp cao cấp, lòng đỏ trứng gà tươi, whipping cream, sữa tươi tiệt trùng, bơ Anchor."
-        }
-      },
-      {
-        "id": "menu_3",
-        "slug": "oreo-cheesecake",
-        "name": "Oreo Cheesecake",
-        "tag": "🍰 Bánh Lạnh Hũ",
-        "categoryId": "cat_cold",
-        "price": 35000,
-        "originalPrice": 40000,
-        "rating": 5,
-        "reviewsCount": 86,
-        "isFeatured": true,
-        "badge": "Yêu Thích",
-        "description": "Sự kết hợp hoàn hảo giữa cream cheese béo ngậy chua dịu và vụn bánh quy Oreo giòn rụm, đóng hũ sạch sẽ tiện lợi.",
-        "image": "/tai-nguyen/oreo-cheesecake.webp",
-        "orderLink": "cart.html",
-        "status": "active",
-        "inStock": true,
-        "flavors": [
-          {
-            "name": "Oreo Vụn Giòn",
-            "image": "/tai-nguyen/oreo-cheesecake.webp"
-          }
-        ],
-        "details": {
-          "shelfLife": "Bảo quản ngăn mát từ 3 - 5 ngày. Dùng lạnh trực tiếp.",
-          "ingredients": "Cream cheese New Zealand, bánh Oreo nguyên bản, whipping cream tươi, bơ lạt, đường ăn kiêng nhẹ."
-        }
-      },
-      {
-        "id": "menu_4",
-        "slug": "panna-cotta-trai-cay-thanh-mat",
-        "name": "Panna Cotta Trái Cây Thanh Mát",
-        "tag": "🍮 Tráng Miệng Ý",
-        "categoryId": "cat_cold",
-        "price": 25000,
-        "originalPrice": 30000,
-        "rating": 4.8,
-        "reviewsCount": 62,
+        "reviewsCount": 148,
         "isFeatured": false,
-        "badge": "Thanh Mát",
-        "description": "Món tráng miệng thanh mát từ nước Ý, pudding sữa mềm mịn tan ngay trên đầu lưỡi cùng sốt mứt trái cây chua ngọt.",
-        "image": "/tai-nguyen/panna-cotta.webp",
+        "badge": "Best Seller • Coquette",
+        "unitSubtext": "Mạ vàng 18K • Đá CZ",
+        "description": "Thiết kế phối tầng tiểu thư cực ngọt với charm nơ vàng mảnh, trái tim pha lê hồng cắt facet và chữ cái đính đá lấp lánh — có thể mix cùng choker ngọc trai.",
+        "image": "/tai-nguyen/products/coquette-1.webp",
+        "gallery": [
+          "/tai-nguyen/products/coquette-1.webp",
+          "/tai-nguyen/products/coquette-2.webp",
+          "/tai-nguyen/products/coquette-3.webp",
+          "/tai-nguyen/products/coquette-4.webp",
+          "/tai-nguyen/products/coquette-5.webp"
+        ],
         "orderLink": "cart.html",
         "status": "active",
-        "inStock": true,
+        "inStock": "pre_order",
         "flavors": [
           {
-            "name": "Sốt Dâu Tây Tươi",
-            "image": "/tai-nguyen/panna-cotta.webp"
+            "name": "Dây mảnh • Vàng 18K",
+            "image": "/tai-nguyen/products/coquette-1.webp",
+            "letterInventory": {
+              "A": "pre_order",
+              "B": "pre_order",
+              "C": "pre_order",
+              "D": "pre_order",
+              "E": "pre_order",
+              "F": "pre_order",
+              "G": "pre_order",
+              "H": "pre_order",
+              "I": "pre_order",
+              "J": "pre_order",
+              "K": "pre_order",
+              "L": "pre_order",
+              "M": "pre_order",
+              "N": "pre_order",
+              "O": "pre_order",
+              "P": "pre_order",
+              "Q": "pre_order",
+              "R": "pre_order",
+              "S": "pre_order",
+              "T": "pre_order",
+              "U": "pre_order",
+              "V": "pre_order",
+              "W": "pre_order",
+              "X": "pre_order",
+              "Y": "pre_order",
+              "Z": "pre_order"
+            }
           },
           {
-            "name": "Sốt Chanh Dây Chua Ngọt",
-            "image": "/tai-nguyen/panna-cotta.webp"
+            "name": "Mix Choker Ngọc Trai",
+            "image": "/tai-nguyen/products/coquette-2.webp",
+            "letterInventory": {
+              "A": "pre_order",
+              "B": "pre_order",
+              "C": "pre_order",
+              "D": "pre_order",
+              "E": "pre_order",
+              "F": "pre_order",
+              "G": "pre_order",
+              "H": "pre_order",
+              "I": "pre_order",
+              "J": "pre_order",
+              "K": "pre_order",
+              "L": "pre_order",
+              "M": "pre_order",
+              "N": "pre_order",
+              "O": "pre_order",
+              "P": "pre_order",
+              "Q": "pre_order",
+              "R": "pre_order",
+              "S": "pre_order",
+              "T": "pre_order",
+              "U": "pre_order",
+              "V": "pre_order",
+              "W": "pre_order",
+              "X": "pre_order",
+              "Y": "pre_order",
+              "Z": "pre_order"
+            }
           },
           {
-            "name": "Sốt Kiwi Xanh",
-            "image": "/tai-nguyen/panna-cotta.webp"
+            "name": "Full Box Quà Nhung Hồng",
+            "image": "/tai-nguyen/products/coquette-3.webp",
+            "letterInventory": {
+              "A": "pre_order",
+              "B": "pre_order",
+              "C": "pre_order",
+              "D": "pre_order",
+              "E": "pre_order",
+              "F": "pre_order",
+              "G": "pre_order",
+              "H": "pre_order",
+              "I": "pre_order",
+              "J": "pre_order",
+              "K": "pre_order",
+              "L": "pre_order",
+              "M": "pre_order",
+              "N": "pre_order",
+              "O": "pre_order",
+              "P": "pre_order",
+              "Q": "pre_order",
+              "R": "pre_order",
+              "S": "pre_order",
+              "T": "pre_order",
+              "U": "pre_order",
+              "V": "pre_order",
+              "W": "pre_order",
+              "X": "pre_order",
+              "Y": "pre_order",
+              "Z": "pre_order"
+            }
+          }
+        ],
+        "addons": [
+          {
+            "id": "addon_starbox",
+            "name": "Hộp quà sao vàng Kitten Charm",
+            "price": 35000
+          },
+          {
+            "id": "addon_letter",
+            "name": "Thêm 1 charm chữ cái A-Z",
+            "price": 45000
+          },
+          {
+            "id": "addon_card",
+            "name": "Thiệp chúc mừng ép kim",
+            "price": 20000
+          },
+          {
+            "id": "addon_cloth",
+            "name": "Khăn lau trang sức chuyên dụng",
+            "price": 25000
           }
         ],
         "details": {
-          "shelfLife": "Dùng lạnh, bảo quản ngăn mát tủ lạnh trong 3 ngày.",
-          "ingredients": "Sữa tươi Đà Lạt, whipping cream, gelatin hữu cơ, mứt trái cây cô đặc tự nấu không chất bảo quản."
-        }
+          "shelfLife": "Bảo hành hỗ trợ làm sáng & thay khoen tại Kitten Charm. Tránh xịt trực tiếp nước hoa và cất trong hộp nhung/túi zip khi không đeo.",
+          "ingredients": "Hợp kim thép titan mạ vàng 18K bền màu, charm nơ mềm mại, pha lê hồng cắt facet và chữ cái A-Z đính đá CZ lấp lánh."
+        },
+        "stockStatus": "pre_order",
+        "isPreOrder": true
       },
       {
-        "id": "menu_5",
-        "slug": "combo-hop-6-donut-qua-tang",
-        "name": "Combo Hộp 6 Donut Quà Tặng",
-        "tag": "🎁 Combo Tiết Kiệm",
-        "categoryId": "cat_combo",
-        "price": 50000,
-        "originalPrice": 60000,
+        "id": "kc_2",
+        "slug": "nova-oval-initial",
+        "name": "Nova Oval Initial - Charm oval xà cừ & chữ cái",
+        "tag": "✨ Dây Chuyền Charm",
+        "categoryId": "cat_necklace",
+        "price": 360000,
+        "originalPrice": 450000,
         "rating": 5,
-        "reviewsCount": 115,
+        "reviewsCount": 132,
         "isFeatured": true,
-        "badge": "Mua 5 Tặng 1",
-        "description": "Hộp quà tặng mèo Kitten Cake siêu cưng gồm 6 chiếc Donut đủ vị (Choco, Vani, Dâu tây, Matcha, Hạnh nhân). Tặng kèm thiệp nhỏ!",
-        "image": "/tai-nguyen/donut-box.webp",
+        "badge": "It-Girl Pick • Luxury",
+        "unitSubtext": "Xà cừ • Mạ vàng 18K",
+        "description": "Mặt oval xà cừ thiên nhiên khắc tia sao ánh vàng sang chảnh, kết hợp charm ngôi sao mini và chữ cái đính đá CZ bắt sáng rực rỡ trên nền dây bi vàng mảnh.",
+        "image": "/tai-nguyen/products/nova-1.webp",
+        "gallery": [
+          "/tai-nguyen/products/nova-1.webp",
+          "/tai-nguyen/products/nova-2.webp",
+          "/tai-nguyen/products/nova-3.webp",
+          "/tai-nguyen/products/nova-4.webp",
+          "/tai-nguyen/products/nova-5.webp",
+          "/tai-nguyen/products/nova-6.webp"
+        ],
         "orderLink": "cart.html",
         "status": "active",
-        "inStock": true,
+        "inStock": "pre_order",
         "flavors": [
           {
-            "name": "Set Mix 6 Vị Đầy Đủ",
-            "image": "/tai-nguyen/donut-box.webp"
+            "name": "Mặt Oval Xà Cừ • Vàng 18K",
+            "image": "/tai-nguyen/products/nova-1.webp",
+            "letterInventory": {
+              "A": "pre_order",
+              "B": "pre_order",
+              "C": "pre_order",
+              "D": "pre_order",
+              "E": "pre_order",
+              "F": "pre_order",
+              "G": "pre_order",
+              "H": "pre_order",
+              "I": "pre_order",
+              "J": "pre_order",
+              "K": "pre_order",
+              "L": "pre_order",
+              "M": "pre_order",
+              "N": "pre_order",
+              "O": "pre_order",
+              "P": "pre_order",
+              "Q": "pre_order",
+              "R": "pre_order",
+              "S": "pre_order",
+              "T": "pre_order",
+              "U": "pre_order",
+              "V": "pre_order",
+              "W": "pre_order",
+              "X": "pre_order",
+              "Y": "pre_order",
+              "Z": "pre_order"
+            }
+          },
+          {
+            "name": "Mặt Tim Xà Cừ • Vàng 18K",
+            "image": "/tai-nguyen/products/nova-2.webp",
+            "letterInventory": {
+              "A": "pre_order",
+              "B": "pre_order",
+              "C": "pre_order",
+              "D": "pre_order",
+              "E": "pre_order",
+              "F": "pre_order",
+              "G": "pre_order",
+              "H": "pre_order",
+              "I": "pre_order",
+              "J": "pre_order",
+              "K": "pre_order",
+              "L": "pre_order",
+              "M": "pre_order",
+              "N": "pre_order",
+              "O": "pre_order",
+              "P": "pre_order",
+              "Q": "pre_order",
+              "R": "pre_order",
+              "S": "pre_order",
+              "T": "pre_order",
+              "U": "pre_order",
+              "V": "pre_order",
+              "W": "pre_order",
+              "X": "pre_order",
+              "Y": "pre_order",
+              "Z": "pre_order"
+            }
+          },
+          {
+            "name": "Full Box Quà Nhung Hồng",
+            "image": "/tai-nguyen/products/nova-3.webp",
+            "letterInventory": {
+              "A": "pre_order",
+              "B": "pre_order",
+              "C": "pre_order",
+              "D": "pre_order",
+              "E": "pre_order",
+              "F": "pre_order",
+              "G": "pre_order",
+              "H": "pre_order",
+              "I": "pre_order",
+              "J": "pre_order",
+              "K": "pre_order",
+              "L": "pre_order",
+              "M": "pre_order",
+              "N": "pre_order",
+              "O": "pre_order",
+              "P": "pre_order",
+              "Q": "pre_order",
+              "R": "pre_order",
+              "S": "pre_order",
+              "T": "pre_order",
+              "U": "pre_order",
+              "V": "pre_order",
+              "W": "pre_order",
+              "X": "pre_order",
+              "Y": "pre_order",
+              "Z": "pre_order"
+            }
+          }
+        ],
+        "addons": [
+          {
+            "id": "addon_starbox",
+            "name": "Hộp quà sao vàng Kitten Charm",
+            "price": 35000
+          },
+          {
+            "id": "addon_letter",
+            "name": "Thêm 1 charm chữ cái A-Z",
+            "price": 45000
+          },
+          {
+            "id": "addon_card",
+            "name": "Thiệp chúc mừng ép kim",
+            "price": 20000
+          },
+          {
+            "id": "addon_cloth",
+            "name": "Khăn lau trang sức chuyên dụng",
+            "price": 25000
           }
         ],
         "details": {
-          "shelfLife": "Dùng trong 24h - 48h. Thích hợp mang tặng bạn bè, người yêu, sinh nhật.",
-          "ingredients": "Đầy đủ các vị signature Donut Kitten Cake."
-        }
+          "shelfLife": "Lau nhẹ mặt xà cừ bằng khăn mềm khô sau khi sử dụng. Tránh ngâm nước muối/hóa chất tẩy rửa mạnh để giữ ánh ngọc óng ả.",
+          "ingredients": "Thép titan mạ vàng 18K ít gây kích ứng, mặt oval xà cừ khắc sao Bắc Đẩu và charm chữ cái A-Z đính đá CZ cao cấp."
+        },
+        "stockStatus": "pre_order",
+        "isPreOrder": true
       },
       {
-        "id": "menu_6",
-        "slug": "hop-4-tart-trung-nong-gion",
-        "name": "Hộp 4 Tart Trứng Nóng Giòn",
-        "tag": "🥧 Bánh Nướng Nóng",
-        "categoryId": "cat_baked",
-        "price": 65000,
-        "originalPrice": 72000,
+        "id": "kc_3",
+        "slug": "seashell-whisper",
+        "name": "Seashell Whisper - Dây chuyền xà cừ ánh ngọc",
+        "tag": "🐚 Dây Chuyền Charm",
+        "categoryId": "cat_necklace",
+        "price": 320000,
+        "originalPrice": 390000,
         "rating": 4.9,
-        "reviewsCount": 57,
-        "isFeatured": false,
-        "badge": "Tiết Kiệm",
-        "description": "Set 4 chiếc Tart trứng nướng nóng hổi đóng hộp sang trọng, giòn tan ngàn lớp cho bữa xế văn phòng ấm áp.",
-        "image": "/tai-nguyen/tart-trung.webp",
+        "reviewsCount": 96,
+        "isFeatured": true,
+        "badge": "Mermaid Glow",
+        "unitSubtext": "Xà cừ ngũ sắc • CZ",
+        "description": "Vẻ đẹp yêu kiều như nàng tiên cá với mặt vỏ sò xà cừ ánh ngũ sắc, điểm xuyết viên đá vuông hồng phấn và charm chữ cái đính đá trên dây mì vàng bóng mượt.",
+        "image": "/tai-nguyen/products/seashell-1.webp",
+        "gallery": [
+          "/tai-nguyen/products/seashell-1.webp",
+          "/tai-nguyen/products/seashell-2.webp",
+          "/tai-nguyen/products/seashell-3.webp",
+          "/tai-nguyen/products/seashell-4.webp"
+        ],
         "orderLink": "cart.html",
         "status": "active",
-        "inStock": true,
+        "inStock": "pre_order",
         "flavors": [
           {
-            "name": "Hộp 4 Chiếc Tiêu Chuẩn",
-            "image": "/tai-nguyen/tart-trung.webp"
+            "name": "Dây mì vàng 40+5cm",
+            "image": "/tai-nguyen/products/seashell-1.webp",
+            "letterInventory": {
+              "A": "pre_order",
+              "B": "pre_order",
+              "C": "pre_order",
+              "D": "pre_order",
+              "E": "pre_order",
+              "F": "pre_order",
+              "G": "pre_order",
+              "H": "pre_order",
+              "I": "pre_order",
+              "J": "pre_order",
+              "K": "pre_order",
+              "L": "pre_order",
+              "M": "pre_order",
+              "N": "pre_order",
+              "O": "pre_order",
+              "P": "pre_order",
+              "Q": "pre_order",
+              "R": "pre_order",
+              "S": "pre_order",
+              "T": "pre_order",
+              "U": "pre_order",
+              "V": "pre_order",
+              "W": "pre_order",
+              "X": "pre_order",
+              "Y": "pre_order",
+              "Z": "pre_order"
+            }
+          },
+          {
+            "name": "Dây xích mảnh 40+5cm",
+            "image": "/tai-nguyen/products/seashell-2.webp",
+            "letterInventory": {
+              "A": "pre_order",
+              "B": "pre_order",
+              "C": "pre_order",
+              "D": "pre_order",
+              "E": "pre_order",
+              "F": "pre_order",
+              "G": "pre_order",
+              "H": "pre_order",
+              "I": "pre_order",
+              "J": "pre_order",
+              "K": "pre_order",
+              "L": "pre_order",
+              "M": "pre_order",
+              "N": "pre_order",
+              "O": "pre_order",
+              "P": "pre_order",
+              "Q": "pre_order",
+              "R": "pre_order",
+              "S": "pre_order",
+              "T": "pre_order",
+              "U": "pre_order",
+              "V": "pre_order",
+              "W": "pre_order",
+              "X": "pre_order",
+              "Y": "pre_order",
+              "Z": "pre_order"
+            }
+          },
+          {
+            "name": "Full Box Quà Nhung Hồng",
+            "image": "/tai-nguyen/products/seashell-3.webp",
+            "letterInventory": {
+              "A": "pre_order",
+              "B": "pre_order",
+              "C": "pre_order",
+              "D": "pre_order",
+              "E": "pre_order",
+              "F": "pre_order",
+              "G": "pre_order",
+              "H": "pre_order",
+              "I": "pre_order",
+              "J": "pre_order",
+              "K": "pre_order",
+              "L": "pre_order",
+              "M": "pre_order",
+              "N": "pre_order",
+              "O": "pre_order",
+              "P": "pre_order",
+              "Q": "pre_order",
+              "R": "pre_order",
+              "S": "pre_order",
+              "T": "pre_order",
+              "U": "pre_order",
+              "V": "pre_order",
+              "W": "pre_order",
+              "X": "pre_order",
+              "Y": "pre_order",
+              "Z": "pre_order"
+            }
+          }
+        ],
+        "addons": [
+          {
+            "id": "addon_starbox",
+            "name": "Hộp quà sao vàng Kitten Charm",
+            "price": 35000
+          },
+          {
+            "id": "addon_letter",
+            "name": "Thêm 1 charm chữ cái A-Z",
+            "price": 45000
+          },
+          {
+            "id": "addon_card",
+            "name": "Thiệp chúc mừng ép kim",
+            "price": 20000
+          },
+          {
+            "id": "addon_cloth",
+            "name": "Khăn lau trang sức chuyên dụng",
+            "price": 25000
           }
         ],
         "details": {
-          "shelfLife": "Ăn ngon nhất khi còn ấm giòn trong ngày.",
-          "ingredients": "Trứng gà tươi, whipping cream, bơ lạt hảo hạng."
-        }
+          "shelfLife": "Bảo quản trong túi zip riêng tặng kèm, tránh cọ xát mặt vỏ sò xà cừ với vật cứng nhọn.",
+          "ingredients": "Dây mì thép titan mạ vàng 18K bóng gương, mặt vỏ sò xà cừ ánh ngọc, đá vuông hồng phấn và chữ cái đính đá CZ."
+        },
+        "stockStatus": "pre_order",
+        "isPreOrder": true
+      },
+      {
+        "id": "kc_4",
+        "slug": "twin-charm-duo",
+        "name": "Twin Charm Duo - Dây chuyền đôi charm chữ",
+        "tag": "💖 Dây Chuyền Charm",
+        "categoryId": "cat_necklace",
+        "price": 350000,
+        "originalPrice": 430000,
+        "rating": 5,
+        "reviewsCount": 114,
+        "isFeatured": true,
+        "badge": "Sparkle Duo",
+        "unitSubtext": "Charm đôi • Mạ vàng 18K",
+        "description": "Combo charm đôi siêu bắt sáng gồm trái tim vàng khảm đá hồng, charm ngôi sao pha lê và chữ cái đính đá CZ, dễ dàng layer cùng choker giọt lệ vàng sang chảnh.",
+        "image": "/tai-nguyen/products/twin-1.webp",
+        "gallery": [
+          "/tai-nguyen/products/twin-1.webp",
+          "/tai-nguyen/products/twin-2.webp",
+          "/tai-nguyen/products/twin-3.webp",
+          "/tai-nguyen/products/twin-4.webp"
+        ],
+        "orderLink": "cart.html",
+        "status": "active",
+        "inStock": "pre_order",
+        "flavors": [
+          {
+            "name": "Dây mảnh Charm Đôi",
+            "image": "/tai-nguyen/products/twin-1.webp",
+            "letterInventory": {
+              "A": "pre_order",
+              "B": "pre_order",
+              "C": "pre_order",
+              "D": "pre_order",
+              "E": "pre_order",
+              "F": "pre_order",
+              "G": "pre_order",
+              "H": "pre_order",
+              "I": "pre_order",
+              "J": "pre_order",
+              "K": "pre_order",
+              "L": "pre_order",
+              "M": "pre_order",
+              "N": "pre_order",
+              "O": "pre_order",
+              "P": "pre_order",
+              "Q": "pre_order",
+              "R": "pre_order",
+              "S": "pre_order",
+              "T": "pre_order",
+              "U": "pre_order",
+              "V": "pre_order",
+              "W": "pre_order",
+              "X": "pre_order",
+              "Y": "pre_order",
+              "Z": "pre_order"
+            }
+          },
+          {
+            "name": "Set 2 Tầng Layer",
+            "image": "/tai-nguyen/products/twin-2.webp",
+            "letterInventory": {
+              "A": "pre_order",
+              "B": "pre_order",
+              "C": "pre_order",
+              "D": "pre_order",
+              "E": "pre_order",
+              "F": "pre_order",
+              "G": "pre_order",
+              "H": "pre_order",
+              "I": "pre_order",
+              "J": "pre_order",
+              "K": "pre_order",
+              "L": "pre_order",
+              "M": "pre_order",
+              "N": "pre_order",
+              "O": "pre_order",
+              "P": "pre_order",
+              "Q": "pre_order",
+              "R": "pre_order",
+              "S": "pre_order",
+              "T": "pre_order",
+              "U": "pre_order",
+              "V": "pre_order",
+              "W": "pre_order",
+              "X": "pre_order",
+              "Y": "pre_order",
+              "Z": "pre_order"
+            }
+          },
+          {
+            "name": "Full Box Quà Nhung Hồng",
+            "image": "/tai-nguyen/products/twin-3.webp",
+            "letterInventory": {
+              "A": "pre_order",
+              "B": "pre_order",
+              "C": "pre_order",
+              "D": "pre_order",
+              "E": "pre_order",
+              "F": "pre_order",
+              "G": "pre_order",
+              "H": "pre_order",
+              "I": "pre_order",
+              "J": "pre_order",
+              "K": "pre_order",
+              "L": "pre_order",
+              "M": "pre_order",
+              "N": "pre_order",
+              "O": "pre_order",
+              "P": "pre_order",
+              "Q": "pre_order",
+              "R": "pre_order",
+              "S": "pre_order",
+              "T": "pre_order",
+              "U": "pre_order",
+              "V": "pre_order",
+              "W": "pre_order",
+              "X": "pre_order",
+              "Y": "pre_order",
+              "Z": "pre_order"
+            }
+          }
+        ],
+        "addons": [
+          {
+            "id": "addon_starbox",
+            "name": "Hộp quà sao vàng Kitten Charm",
+            "price": 35000
+          },
+          {
+            "id": "addon_letter",
+            "name": "Thêm 1 charm chữ cái A-Z",
+            "price": 45000
+          },
+          {
+            "id": "addon_card",
+            "name": "Thiệp chúc mừng ép kim",
+            "price": 20000
+          },
+          {
+            "id": "addon_cloth",
+            "name": "Khăn lau trang sức chuyên dụng",
+            "price": 25000
+          }
+        ],
+        "details": {
+          "shelfLife": "Mỗi sản phẩm kèm túi zip chống oxy hóa và hướng dẫn bảo quản giữ độ sáng bóng dài lâu.",
+          "ingredients": "Thép titan mạ vàng 18K, charm tim vàng đính đá hồng, charm ngôi sao pha lê và chữ cái A-Z pavé CZ."
+        },
+        "stockStatus": "pre_order",
+        "isPreOrder": true
+      },
+      {
+        "id": "kc_5",
+        "slug": "velvet-heart-letter",
+        "name": "Velvet Heart Letter - Dây chuyền tim hồng & chữ",
+        "tag": "💗 Dây Chuyền Charm",
+        "categoryId": "cat_necklace",
+        "price": 380000,
+        "originalPrice": 460000,
+        "rating": 5,
+        "reviewsCount": 165,
+        "isFeatured": true,
+        "badge": "Signature Gift",
+        "unitSubtext": "Pha lê hồng • Quà VIP",
+        "description": "Trái tim pha lê hồng ngọt ngào ôm vòng halo đính đá tựa hành tinh lấp lánh, phối cùng chữ cái thư pháp đính pha lê — đặt gọn trong hộp quà sao vàng chuẩn tiểu thư.",
+        "image": "/tai-nguyen/products/velvet-1.webp",
+        "gallery": [
+          "/tai-nguyen/products/velvet-1.webp",
+          "/tai-nguyen/products/velvet-2.webp",
+          "/tai-nguyen/products/velvet-3.webp",
+          "/tai-nguyen/products/velvet-4.webp"
+        ],
+        "orderLink": "cart.html",
+        "status": "active",
+        "inStock": "pre_order",
+        "flavors": [
+          {
+            "name": "Dây mì vàng • Tim Pha Lê Hồng",
+            "image": "/tai-nguyen/products/velvet-1.webp",
+            "letterInventory": {
+              "A": "pre_order",
+              "B": "pre_order",
+              "C": "pre_order",
+              "D": "pre_order",
+              "E": "pre_order",
+              "F": "pre_order",
+              "G": "pre_order",
+              "H": "pre_order",
+              "I": "pre_order",
+              "J": "pre_order",
+              "K": "pre_order",
+              "L": "pre_order",
+              "M": "pre_order",
+              "N": "pre_order",
+              "O": "pre_order",
+              "P": "pre_order",
+              "Q": "pre_order",
+              "R": "pre_order",
+              "S": "pre_order",
+              "T": "pre_order",
+              "U": "pre_order",
+              "V": "pre_order",
+              "W": "pre_order",
+              "X": "pre_order",
+              "Y": "pre_order",
+              "Z": "pre_order"
+            }
+          },
+          {
+            "name": "Kèm Hộp Quà Sao Vàng",
+            "image": "/tai-nguyen/products/velvet-2.webp",
+            "letterInventory": {
+              "A": "pre_order",
+              "B": "pre_order",
+              "C": "pre_order",
+              "D": "pre_order",
+              "E": "pre_order",
+              "F": "pre_order",
+              "G": "pre_order",
+              "H": "pre_order",
+              "I": "pre_order",
+              "J": "pre_order",
+              "K": "pre_order",
+              "L": "pre_order",
+              "M": "pre_order",
+              "N": "pre_order",
+              "O": "pre_order",
+              "P": "pre_order",
+              "Q": "pre_order",
+              "R": "pre_order",
+              "S": "pre_order",
+              "T": "pre_order",
+              "U": "pre_order",
+              "V": "pre_order",
+              "W": "pre_order",
+              "X": "pre_order",
+              "Y": "pre_order",
+              "Z": "pre_order"
+            }
+          },
+          {
+            "name": "Set Quà Tặng + Thiệp Viết Tay",
+            "image": "/tai-nguyen/products/velvet-3.webp",
+            "letterInventory": {
+              "A": "pre_order",
+              "B": "pre_order",
+              "C": "pre_order",
+              "D": "pre_order",
+              "E": "pre_order",
+              "F": "pre_order",
+              "G": "pre_order",
+              "H": "pre_order",
+              "I": "pre_order",
+              "J": "pre_order",
+              "K": "pre_order",
+              "L": "pre_order",
+              "M": "pre_order",
+              "N": "pre_order",
+              "O": "pre_order",
+              "P": "pre_order",
+              "Q": "pre_order",
+              "R": "pre_order",
+              "S": "pre_order",
+              "T": "pre_order",
+              "U": "pre_order",
+              "V": "pre_order",
+              "W": "pre_order",
+              "X": "pre_order",
+              "Y": "pre_order",
+              "Z": "pre_order"
+            }
+          }
+        ],
+        "addons": [
+          {
+            "id": "addon_starbox",
+            "name": "Hộp quà sao vàng Kitten Charm",
+            "price": 35000
+          },
+          {
+            "id": "addon_letter",
+            "name": "Thêm 1 charm chữ cái A-Z",
+            "price": 45000
+          },
+          {
+            "id": "addon_card",
+            "name": "Thiệp chúc mừng ép kim",
+            "price": 20000
+          },
+          {
+            "id": "addon_cloth",
+            "name": "Khăn lau trang sức chuyên dụng",
+            "price": 25000
+          }
+        ],
+        "details": {
+          "shelfLife": "Tặng kèm khăn lau trang sức mini và thẻ hướng dẫn bảo quản của Kitten Charm.",
+          "ingredients": "Dây mì thép titan mạ vàng 18K, tim pha lê hồng cắt giác kèm vòng halo đính đá CZ và chữ cái thư pháp pavé."
+        },
+        "stockStatus": "pre_order",
+        "isPreOrder": true
       }
     ]
   },
   "blogCategories": [
     {
       "id": "bcat_tips",
-      "slug": "meo-banh",
-      "name": "Mẹo Bánh & Thưởng Thức",
-      "icon": "fa-lightbulb"
+      "slug": "phoi-do-tieu-thu",
+      "name": "Phối Đồ Tiểu Thư",
+      "icon": "fa-gem"
     },
     {
       "id": "bcat_stories",
-      "slug": "chuyen-tiem",
-      "name": "Chuyện Bếp Kitten Cake",
+      "slug": "chuyen-charm",
+      "name": "Chuyện Charm",
       "icon": "fa-heart"
     },
     {
       "id": "bcat_promos",
-      "slug": "khuyen-mai",
-      "name": "Khuyến Mãi & Ưu Đãi",
-      "icon": "fa-bullhorn"
+      "slug": "uu-dai-vip",
+      "name": "Ưu Đãi VIP",
+      "icon": "fa-crown"
     },
     {
       "id": "bcat_storage",
-      "slug": "bao-quan",
-      "name": "Bảo Quản & Đặt Tiệc",
-      "icon": "fa-temperature-low"
+      "slug": "bao-quan-trang-suc",
+      "name": "Bảo Quản Trang Sức",
+      "icon": "fa-shield-alt"
     }
   ],
   "articles": [
     {
       "id": "art_1",
-      "slug": "bi-quyet-an-donut-ngon-chuan-vi-quan-7",
-      "title": "Bí Quyết Thưởng Thức Donut 10K Giòn Xốp Chuẩn Vị Giới Trẻ Quận 7",
+      "slug": "bi-quyet-phoi-layer-day-chuyen-charm-chu-cai",
+      "title": "Bí Quyết Phối Layer Dây Chuyền Charm Chữ Cái Chuẩn Tiểu Thư Coquette",
       "categoryId": "bcat_tips",
-      "categoryName": "Mẹo Bánh & Thưởng Thức",
-      "coverImage": "/tai-nguyen/donut-collection.webp",
-      "author": "Bếp Trưởng Kitten Cake",
-      "publishDate": "2026-10-18",
+      "categoryName": "Phối Đồ Tiểu Thư",
+      "coverImage": "/tai-nguyen/products/coquette-1.webp",
+      "author": "Stylist Kitten Charm",
+      "publishDate": "2026-12-20",
       "readTime": "3 phút đọc",
-      "featuredProductId": "menu_1",
-      "excerpt": "Làm thế nào để chiếc bánh Donut giữ trọn độ mềm xốp, thơm lừng lớp sốt chocolate Bỉ khi mang về nhà? Cùng khám phá mẹo cực hay này nhé!",
-      "content": "<p>Donut tại <strong>Kitten Cake</strong> luôn được nhào nặn và nướng mới mỗi sáng từ 7h30. Để chiếc bánh đạt độ phồng xốp hoàn hảo mà không bị ngấy dầu, tiệm áp dụng công thức ủ men chậm độc quyền kiểu Pháp.</p><h3>1. Nhiệt độ lý tưởng khi thưởng thức</h3><p>Khi nhận bánh từ shipper, bánh vẫn giữ được độ ấm mềm nhẹ. Nếu bạn để tủ lạnh, hãy cho bánh vào nồi chiên không dầu hoặc lò vi sóng ở mức 150°C trong vòng 30 - 45 giây. Lớp chocolate hoặc sốt matcha bên ngoài sẽ tan chảy nhẹ, ruột bánh nở mềm bông tơi như vừa mới ra lò!</p><h3>2. Món uống kết hợp 'bất bại'</h3><p>Một chiếc Donut Choco 10K kết hợp cùng một ly trà sữa ô long ít ngọt hoặc ly cà phê sữa đá Quận 7 sẽ giúp cân bằng hương vị, kích thích vị giác tối đa.</p><p>Đừng quên Kitten Cake có chương trình tặng 1 bánh khi mua combo 5 chiếc trong hộp mèo đáng yêu nhé!</p>",
+      "featuredProductId": "kc_1",
+      "excerpt": "Chỉ cần kết hợp sợi charm chữ cái đính đá cùng choker ngọc trai hoặc dây nơ vàng, nàng đã có ngay điểm nhấn ngọt ngào và sang chảnh hết nấc.",
+      "content": "<p>Phong cách <strong>Coquette & Pink Glam</strong> chưa bao giờ hạ nhiệt trong tủ đồ của các nàng tiểu thư hiện đại. Tại <strong>Kitten Charm</strong>, mỗi chiếc dây chuyền chữ cái A-Z đều được thiết kế để dễ dàng phối tầng.</p><h3>1. Chênh lệch độ dài 4cm tạo chiều sâu</h3><p>Đeo choker ngọc trai hoặc choker giọt lệ ôm sát cổ (38cm), sau đó layer cùng dây <strong>Coquette Letter Edit</strong> (40+5cm) để chiếc nơ vàng và chữ cái lấp lánh nằm gọn ngay xương quai xanh.</p><h3>2. Chọn màu ánh vàng & hồng phấn</h3><p>Tông vàng 18K ấm áp đi cùng đá pha lê hồng và xà cừ ánh ngọc giúp làn da bắt sáng rạng rỡ dưới cả nắng sớm lẫn ánh đèn tiệc tối.</p>",
       "tags": [
-        "Donut",
-        "Mẹo Hay",
-        "Quận 7",
-        "Bánh Ngọt"
+        "Coquette",
+        "Layering",
+        "Dây Chuyền Charm",
+        "Kitten Charm"
       ],
-      "views": 342
+      "views": 482
     },
     {
       "id": "art_2",
-      "slug": "tart-trung-ngan-lop-bi-quyet-vo-gion-tan",
-      "title": "Tart Trứng Ngàn Lớp: Vì Sao Ai Đến Kitten Cake Cũng Phải Gọi Thử?",
+      "slug": "y-nghia-charm-chu-cai-va-xa-cu-nova-oval",
+      "title": "Vì Sao Charm Chữ Cái & Xà Cừ Ánh Ngọc Là Món Quà Ý Nghĩa Nhất?",
       "categoryId": "bcat_stories",
-      "categoryName": "Chuyện Bếp Kitten Cake",
-      "coverImage": "/tai-nguyen/tart-trung.webp",
-      "author": "Kitten Baker",
-      "publishDate": "2026-10-16",
-      "readTime": "4 phút đọc",
-      "featuredProductId": "menu_2",
-      "excerpt": "Câu chuyện đằng sau chiếc Tart trứng thơm lừng béo ngậy với hơn 64 lớp bột mỏng tang giòn rụm được tạo ra như thế nào.",
-      "content": "<p>Không chỉ nổi danh với món Donut 10K, tiệm bánh nhỏ Kitten Cake tại Quận 7 còn có một 'ngôi sao thầm lặng' khác khiến các bạn trẻ mê mẩn: <strong>Tart trứng ngàn lớp nướng nóng</strong>.</p><h3>Vỏ bánh giòn rụm 64 lớp</h3><p>Điểm khác biệt của Tart trứng Kitten Cake là việc cán bột thủ công nhiều lần xen kẽ bơ Anchor nhập khẩu. Khi nướng ở nhiệt độ cao, từng lớp bột tách nở giòn tan, cắn một miếng nghe tiếng vỡ giòn rụm đã tai.</p><h3>Nhân kem sữa trứng xém mặt</h3><p>Phần nhân được nấu từ lòng đỏ trứng gà tươi và whipping cream béo ngậy, ngọt dịu vừa phải không hề gắt cổ. Mặt bánh được nướng xém nâu caramel tạo nên hương thơm khói nhẹ quyến rũ.</p>",
+      "categoryName": "Chuyện Charm",
+      "coverImage": "/tai-nguyen/products/nova-1.webp",
+      "author": "Kitten Charm Journal",
+      "publishDate": "2026-12-16",
+      "readTime": "3 phút đọc",
+      "featuredProductId": "kc_2",
+      "excerpt": "Mỗi chữ cái A-Z mang dấu ấn riêng của tên nàng hoặc người thương — kết hợp cùng mặt xà cừ tia sao Bắc Đẩu đầy lấp lánh.",
+      "content": "<p>Trang sức mang dấu ấn cá nhân luôn có sức hút đặc biệt. Với <strong>Nova Oval Initial</strong>, mặt oval xà cừ thiên nhiên khắc tia sao như lời chúc tỏa sáng rực rỡ gửi đến chính mình hoặc cô bạn thân.</p><h3>Ghi chú chữ cái riêng khi đặt hàng</h3><p>Khi chọn mua tại Kitten Charm, nàng chỉ cần ghi chú chữ cái mong muốn (A-Z) ở bước giỏ hàng — đội ngũ sẽ chuẩn bị đúng charm chữ lấp lánh và đóng hộp nhung hồng chỉn chu nhất.</p>",
       "tags": [
-        "Tart Trứng",
-        "Chuyện Bếp",
-        "Bánh Nướng Nóng"
+        "Charm Chữ Cái",
+        "Xà Cừ",
+        "Quà Tặng",
+        "Nova Oval"
       ],
-      "views": 289
+      "views": 379
     },
     {
       "id": "art_3",
-      "slug": "huong-dan-bao-quan-banh-lanh-hu-cheesecake-panna-cotta",
-      "title": "Hướng Dẫn Bảo Quản Bánh Lạnh Hũ: Oreo Cheesecake & Panna Cotta Đúng Cách",
+      "slug": "cach-bao-quan-day-chuyen-ma-vang-18k-luon-sang-bong",
+      "title": "Mẹo Bảo Quản Dây Chuyền Mạ Vàng 18K & Pha Lê Hồng Luôn Lấp Lánh",
       "categoryId": "bcat_storage",
-      "categoryName": "Bảo Quản & Đặt Tiệc",
-      "coverImage": "/tai-nguyen/oreo-cheesecake.webp",
-      "author": "Kitten Cake Team",
-      "publishDate": "2026-10-14",
+      "categoryName": "Bảo Quản Trang Sức",
+      "coverImage": "/tai-nguyen/products/seashell-1.webp",
+      "author": "Kitten Charm Care",
+      "publishDate": "2026-12-12",
       "readTime": "3 phút đọc",
-      "featuredProductId": "menu_3",
-      "excerpt": "Bánh lạnh hũ tiện lợi mang đi làm, đi học nhưng bảo quản thế nào để kem phô mai và sốt trái cây luôn thơm ngon nhất?",
-      "content": "<p>Bánh hũ thủy tinh tại Kitten Cake là giải pháp tuyệt vời cho các bạn học sinh - sinh viên và nhân viên văn phòng bận rộn. Bánh được niêm phong nắp kín, sạch sẽ và an toàn.</p><h3>Nhiệt độ bảo quản chuẩn</h3><p>Nhiệt độ tốt nhất cho các dòng bánh Cheesecake và Panna Cotta là từ <strong>3°C đến 6°C</strong> trong ngăn mát tủ lạnh. Không nên để bánh ở cánh cửa tủ lạnh vì nhiệt độ tại đó hay thay đổi khi đóng mở.</p><h3>Thời gian thưởng thức tốt nhất</h3><p>- <strong>Oreo Cheesecake:</strong> Dùng trong vòng 3 - 5 ngày để vụn bánh Oreo vẫn giữ được hương vị béo ngậy thơm ngon.<br>- <strong>Panna Cotta:</strong> Nên dùng trong vòng 2 - 3 ngày để sốt quả mọng giữ được độ tươi mọng tự nhiên.</p>",
+      "featuredProductId": "kc_3",
+      "excerpt": "Áp dụng 3 bước đơn giản giúp xà cừ ánh ngọc và đá CZ của nàng luôn mới tinh, không xỉn màu suốt cả năm.",
+      "content": "<p>Để những chiếc dây chuyền <strong>Seashell Whisper</strong> hay <strong>Twin Charm Duo</strong> luôn bắt sáng như ngày đầu mở hộp, nàng nhớ quy tắc <strong>“Đeo sau cùng, tháo đầu tiên”</strong>.</p><h3>Tránh hóa chất trực tiếp</h3><p>Xịt nước hoa, thoa lotion trước khi đeo trang sức 5 phút để bề mặt đá pha lê và xà cừ không bị bám màng mờ.</p><h3>Cất giữ trong hộp quà Kitten Charm</h3><p>Sau khi đi chơi về, lau nhẹ bằng khăn mềm khô rồi đặt vào túi zip hoặc hộp nhung hồng đi kèm để chống ẩm và tránh trầy xước.</p>",
       "tags": [
-        "Cheesecake",
-        "Panna Cotta",
-        "Bảo Quản Bánh",
-        "Bánh Lạnh"
+        "Bảo Quản",
+        "Mạ Vàng 18K",
+        "Xà Cừ"
       ],
-      "views": 215
+      "views": 318
     },
     {
       "id": "art_4",
-      "slug": "uu-dai-sinh-vien-mua-5-tang-1-donut-box",
-      "title": "Ưu Đãi Đặc Biệt Cho Học Sinh - Sinh Viên: Mua Combo 5 Donut Tặng Ngay 1",
+      "slug": "uu-dai-vip-mua-tu-2-day-chuyen-charm-giam-10-phan-tram",
+      "title": "Đặc Quyền Nàng Thơ Kitten Charm: Mua 2 Charm Giảm 10% + Hộp Quà Sao Vàng",
       "categoryId": "bcat_promos",
-      "categoryName": "Khuyến Mãi & Ưu Đãi",
-      "coverImage": "/tai-nguyen/donut-box.webp",
-      "author": "Kitten Cake Marketing",
-      "publishDate": "2026-10-12",
+      "categoryName": "Ưu Đãi VIP",
+      "coverImage": "/tai-nguyen/products/velvet-1.webp",
+      "author": "Kitten Charm Club",
+      "publishDate": "2026-12-08",
       "readTime": "2 phút đọc",
-      "featuredProductId": "menu_5",
-      "excerpt": "Chỉ 50.000đ sở hữu ngay hộp quà 6 chiếc Donut ngọt ngào bọc trong bao bì mèo Kitten Cake xinh xắn. Khám phá ngay!",
-      "content": "<p>Nhằm đồng hành cùng các bạn học sinh, sinh viên các trường ĐH Tôn Đức Thắng, ĐH RMIT, ĐH Tài chính - Marketing Quận 7, Kitten Cake chính thức triển khai chương trình ưu đãi dài hạn:</p><ul><li><strong>Mua 5 Donut tặng ngay 1 Donut</strong> (Chỉ 50.000đ được ngay 6 bánh).</li><li>Đóng gói trong hộp quà mèo Kitten Cake cực xinh, thích hợp sống ảo.</li><li>Nhập mã <code>KITTEN10</code> giảm thêm 10% hoặc <code>FREESHIPQ7</code> cho đơn giao nội thành Quận 7.</li></ul><p>Đặt bánh trực tiếp trên website để nhận bánh nóng sau 30-45 phút nhé!</p>",
+      "featuredProductId": "kc_5",
+      "excerpt": "Chốt đơn ngay 2 thiết kế để tự động giảm 10% món thứ hai, kèm mã KITTEN10 và chuẩn bị đón dòng Khuyên tai, Khuyên rốn, Vòng tay sắp ra mắt!",
+      "content": "<p>Thỏa sức diện đôi cùng hội bạn thân với ưu đãi đặc quyền tại <strong>Kitten Charm</strong>:</p><ul><li><strong>Mua từ 2 sản phẩm bất kỳ:</strong> Giảm tự động <strong>10%</strong> cho thiết kế có giá thấp nhất trong giỏ.</li><li>Nhập mã <code>KITTEN10</code> giảm thêm 10% hoặc <code>CHARM50</code> giảm ngay 50.000đ cho đơn từ 500.000đ.</li><li>Miễn phí giao hàng hỏa tốc nội thành Quận 7 cho đơn từ 500.000đ.</li></ul><p>Bật mí nhỏ: Các dòng <strong>Khuyên tai</strong>, <strong>Khuyên rốn</strong> và <strong>Vòng / Kiềng tay</strong> siêu lấp lánh sắp cập bến Kitten Charm!</p>",
       "tags": [
-        "Khuyến Mãi",
-        "Sinh Viên",
-        "Donut Box",
-        "Quận 7"
+        "Ưu Đãi",
+        "Kitten Charm",
+        "Quận 7",
+        "Sắp Ra Mắt"
       ],
-      "views": 481
+      "views": 612
     }
   ],
   "promoBanner": {
     "enabled": true,
-    "title": "🍩 Ưu Đãi Độc Quyền Cho Học Sinh - Sinh Viên",
-    "description": "Mua Combo 5 Donut tặng ngay 1 Donut (chỉ 50.000đ được 6 bánh) đóng hộp mèo Kitten Cake xinh xắn mang về!",
-    "image": "/tai-nguyen/donut-box.webp",
-    "btnText": "Đặt Hộp Combo Ngay",
+    "title": "✨ Đặc Quyền Nàng Thơ — Mua Từ 2 Charm Giảm 10%",
+    "description": "Chọn từ 2 thiết kế bất kỳ, hệ thống tự động giảm ngay 10% món thấp nhất. Nhập mã KITTEN10 & đón chờ BST Khuyên tai, Khuyên rốn, Vòng tay sắp ra mắt!",
+    "image": "/tai-nguyen/products/velvet-1.webp",
+    "btnText": "Sắm Ngay Bộ Sưu Tập",
     "btnLink": "products.html"
   },
   "gallery": {
-    "sectionTitlePart1": "Khoảnh Khắc",
-    "sectionTitleHighlight": "Ngọt Ngào",
-    "sectionDescription": "Những mẻ bánh mới ra lò mỗi ngày tại gian bếp Kitten Cake Quận 7.",
+    "sectionTitlePart1": "Lookbook",
+    "sectionTitleHighlight": "Lấp Lánh",
+    "sectionDescription": "Những khung hình thật 100% của bộ sưu tập dây chuyền charm tiểu thư sang chảnh tại Kitten Charm.",
     "items": [
       {
+        "id": "gal_1",
+        "image": "/tai-nguyen/products/velvet-1.webp",
+        "overlay": "Velvet Heart Letter trong hộp quà sao vàng"
+      },
+      {
         "id": "gal_2",
-        "image": "/tai-nguyen/donut-box.webp",
-        "overlay": "Hộp quà tặng Donut 6 vị xinh xắn"
+        "image": "/tai-nguyen/products/nova-1.webp",
+        "overlay": "Nova Oval Initial ánh xà cừ sang chảnh"
       },
       {
         "id": "gal_3",
-        "image": "/tai-nguyen/tart-trung.webp",
-        "overlay": "Tart trứng ngàn lớp nóng giòn"
+        "image": "/tai-nguyen/products/coquette-1.webp",
+        "overlay": "Coquette Letter Edit phối nơ mềm mại"
       },
       {
         "id": "gal_4",
-        "image": "/tai-nguyen/oreo-cheesecake.webp",
-        "overlay": "Oreo Cheesecake hũ tiện lợi"
+        "image": "/tai-nguyen/products/seashell-1.webp",
+        "overlay": "Seashell Whisper xà cừ ngũ sắc yêu kiều"
       },
       {
         "id": "gal_5",
-        "image": "/tai-nguyen/panna-cotta.webp",
-        "overlay": "Panna Cotta trái cây tươi mát"
+        "image": "/tai-nguyen/products/twin-1.webp",
+        "overlay": "Twin Charm Duo lấp lánh đôi charm chữ"
+      },
+      {
+        "id": "gal_6",
+        "image": "/tai-nguyen/products/nova-2.webp",
+        "overlay": "Thiết kế tinh xảo chọn chữ cái A-Z theo yêu cầu"
       }
     ]
   },
   "about": {
     "sectionTitlePart1": "Về",
-    "sectionTitleHighlight": "Kitten Cake",
+    "sectionTitleHighlight": "Kitten Charm",
     "image": "/tai-nguyen/about-poster.webp",
-    "paragraph1": "Nằm ẩn mình trong một góc nhỏ yên bình của Quận 7, Kitten Cake mang đến một không gian thơm lừng mùi bơ sữa và sự ngọt ngào đúng điệu cho giới trẻ Sài Thành.",
-    "paragraph2": "Chúng mình đặc biệt nổi tiếng với dòng bánh Donut 10K nướng mới mỗi ngày, mềm xốp và đa dạng hương vị. Với biểu tượng chú mèo lười đáng yêu, Kitten Cake hy vọng mỗi chiếc bánh trao tay đều mang lại niềm vui ngọt ngào, vừa túi tiền cho các bạn học sinh - sinh viên.",
+    "paragraph1": "Kitten Charm ra đời dành riêng cho những cô nàng yêu vẻ đẹp ngọt ngào, lấp lánh và kiêu kỳ. Từng chiếc dây chuyền charm chữ cái A-Z, mặt xà cừ ánh ngọc hay trái tim pha lê hồng đều được tuyển chọn tỉ mỉ như món quà dành cho công chúa.",
+    "paragraph2": "Không chỉ dừng lại ở Dây Chuyền Charm, Kitten Charm đang ấp ủ thêm các dòng Khuyên Tai, Khuyên Rốn và Vòng / Kiềng Tay siêu sang chảnh để nàng thỏa sức tỏa sáng từ mọi góc nhìn.",
     "features": [
-      "Donut nướng mới trong ngày, đồng giá chỉ 10K",
-      "Nguyên liệu chọn lọc chuẩn Pháp & New Zealand",
-      "Giao hàng nhanh tận tay toàn Quận 7 và TP.HCM",
-      "Đóng gói hộp mèo xinh xắn, sạch sẽ và thân thiện"
+      "Chọn chữ cái A-Z theo tên riêng hoặc người thương siêu ý nghĩa",
+      "Thép titan mạ vàng 18K bền màu, đá CZ & xà cừ bắt sáng rạng rỡ",
+      "Đóng gói hộp quà hồng ánh sao vàng chuẩn tiểu thư sang chảnh",
+      "Giao hỏa tốc nội thành Quận 7 & tư vấn phối đồ tận tình"
     ]
   },
   "adminAuth": {
@@ -463,101 +1043,108 @@
   "orders": [
     {
       "id": "KC-98579",
-      "customerName": "Hoàng Minh Khôi",
+      "customerName": "Hoàng Bảo Ngọc",
       "phone": "0933888999",
       "address": "77 Đường số 10, P. Tân Quy, Quận 7",
       "district": "Quận 7",
-      "note": "",
+      "note": "Chữ cái H + L, gói quà hộp sao vàng giúp mình nhé",
       "paymentMethod": "banking",
       "items": [
         {
-          "id": "menu_1",
-          "name": "Donut Xốp Mềm Signature",
-          "flavor": "Vị Matcha",
-          "price": 10000,
-          "quantity": 5
+          "id": "kc_1",
+          "name": "Coquette Letter Edit - Dây chuyền nơ mềm mại",
+          "flavor": "Dây mảnh • Chọn chữ A-Z",
+          "price": 340000,
+          "quantity": 1,
+          "image": "/tai-nguyen/products/coquette-1.webp",
+          "letter": "H",
+          "letterStatus": "pre_order",
+          "isPreOrder": true
         },
         {
-          "id": "menu_3",
-          "name": "Oreo Cheesecake Hũ Thủy Tinh",
-          "flavor": "Oreo Vụn Giòn",
-          "price": 35000,
-          "quantity": 1
+          "id": "kc_5",
+          "name": "Velvet Heart Letter - Dây chuyền tim hồng & chữ",
+          "flavor": "Kèm Hộp Quà Sao Vàng Kitten Charm",
+          "price": 380000,
+          "quantity": 1,
+          "image": "/tai-nguyen/products/velvet-1.webp",
+          "letter": "L",
+          "letterStatus": "pre_order",
+          "isPreOrder": true
         }
       ],
-      "subtotal": 85000,
-      "shippingFee": 15000,
-      "discount": 0,
-      "comboDiscount": 0,
-      "comboFreeDescription": "",
-      "total": 100000,
+      "subtotal": 720000,
+      "shippingFee": 0,
+      "discount": 34000,
+      "comboDiscount": 34000,
+      "comboFreeDescription": "Giảm 10% món thấp nhất: Coquette Letter Edit - Dây chuyền nơ mềm mại",
+      "total": 686000,
       "voucherCode": "",
       "status": "pending",
-      "createdAt": "2026-10-19T07:19:32.003Z"
+      "createdAt": "2026-12-26T08:15:00.000Z"
     },
     {
       "id": "KC-83921",
-      "customerName": "Trần Thị Mai Anh",
+      "customerName": "Trần Khánh Linh",
       "phone": "0912345678",
-      "address": "15 Nguyễn Hữu Thọ, Phường Tân Phong",
+      "address": "15 Nguyễn Hữu Thọ, Phường Tân Phong, Quận 7",
       "district": "Quận 7",
-      "note": "Giao bánh trước 11h trưa giúp mình nhé, viết thiệp chúc mừng",
-      "paymentMethod": "vietqr",
+      "note": "Chọn chữ Z, viết thiệp: Happy Birthday Princess!",
+      "paymentMethod": "banking",
       "items": [
         {
-          "id": "menu_1",
-          "name": "Donut Xốp Mềm Signature",
-          "flavor": "Vị Choco",
-          "price": 10000,
-          "quantity": 5,
-          "image": "/tai-nguyen/donut-collection.webp"
-        },
-        {
-          "id": "menu_2",
-          "name": "Tart Trứng Béo Ngậy Giòn Rụm",
-          "flavor": "Tart Trứng Truyền Thống",
-          "price": 18000,
-          "quantity": 2,
-          "image": "/tai-nguyen/tart-trung.webp"
+          "id": "kc_2",
+          "name": "Nova Oval Initial - Charm oval xà cừ & chữ cái",
+          "flavor": "Mặt Oval Xà Cừ • Chọn chữ A-Z",
+          "price": 360000,
+          "quantity": 1,
+          "image": "/tai-nguyen/products/nova-1.webp",
+          "letter": "Z",
+          "letterStatus": "pre_order",
+          "isPreOrder": true
         }
       ],
-      "subtotal": 86000,
-      "shippingFee": 15000,
-      "discount": 10000,
+      "subtotal": 360000,
+      "shippingFee": 20000,
+      "discount": 36000,
       "comboDiscount": 0,
-      "comboFreeDescription": "Tặng 1 Donut vị Vani",
-      "total": 91000,
+      "comboFreeDescription": "",
+      "total": 344000,
       "voucherCode": "KITTEN10",
-      "status": "baking",
-      "createdAt": "2026-10-19T09:15:00.000Z"
+      "status": "crafting",
+      "createdAt": "2026-12-27T10:20:00.000Z"
     },
     {
       "id": "KC-72419",
-      "customerName": "Lê Hoàng Phúc",
+      "customerName": "Lê Thảo My",
       "phone": "0987654321",
-      "address": "Ký túc xá ĐH Tôn Đức Thắng, Đường D6",
+      "address": "Sunrise City South, Nguyễn Hữu Thọ, Quận 7",
       "district": "Quận 7",
-      "note": "Bánh lấy nhiều sốt choco nha tiệm",
+      "note": "Chọn chữ E, gọi trước khi giao 15 phút",
       "paymentMethod": "cod",
       "items": [
         {
-          "id": "menu_5",
-          "name": "Combo Hộp 6 Donut Quà Tặng",
-          "flavor": "Set Mix 6 Vị Đầy Đủ",
-          "price": 50000,
-          "quantity": 2,
-          "image": "/tai-nguyen/donut-box.webp"
+          "id": "kc_3",
+          "name": "Seashell Whisper - Dây chuyền xà cừ ánh ngọc",
+          "flavor": "Dây mì vàng 40+5cm • Chọn chữ A-Z",
+          "price": 320000,
+          "quantity": 1,
+          "image": "/tai-nguyen/products/seashell-1.webp",
+          "letter": "E",
+          "letterStatus": "pre_order",
+          "isPreOrder": true
         }
       ],
-      "subtotal": 100000,
-      "shippingFee": 15000,
-      "discount": 15000,
+      "subtotal": 320000,
+      "shippingFee": 20000,
+      "discount": 0,
       "comboDiscount": 0,
       "comboFreeDescription": "",
-      "total": 100000,
-      "voucherCode": "FREESHIPQ7",
+      "total": 340000,
+      "voucherCode": "",
       "status": "delivering",
-      "createdAt": "2026-10-19T10:30:00.000Z"
+      "createdAt": "2026-12-28T06:45:00.000Z"
     }
-  ]
+  ],
+  "updatedAt": 1798474403919
 }

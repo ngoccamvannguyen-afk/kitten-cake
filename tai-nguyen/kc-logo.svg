@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="pinkBg" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#ff8ec8"/>
+      <stop offset="38%" stop-color="#e34392"/>
+      <stop offset="76%" stop-color="#ab1b64"/>
+      <stop offset="100%" stop-color="#6b0a3d"/>
+    </radialGradient>
+    <radialGradient id="glowCenter" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#fff0c2" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#ffb8dc" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#6b0a3d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff6cc"/>
+      <stop offset="22%" stop-color="#f5cf67"/>
+      <stop offset="48%" stop-color="#fff0b3"/>
+      <stop offset="74%" stop-color="#d49b24"/>
+      <stop offset="100%" stop-color="#a8700f"/>
+    </linearGradient>
+    <linearGradient id="goldRing" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff4bf"/>
+      <stop offset="50%" stop-color="#e7b742"/>
+      <stop offset="100%" stop-color="#fff0a6"/>
+    </linearGradient>
+    <filter id="goldShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#4d0428" flood-opacity="0.65"/>
+    </filter>
+    <g id="starburst">
+      <polygon points="256,16 266,246 256,256 246,246" fill="#ffe6f2" opacity="0.13"/>
+      <polygon points="256,496 266,266 256,256 246,266" fill="#ffe6f2" opacity="0.13"/>
+      <polygon points="16,256 246,246 256,256 246,266" fill="#ffe6f2" opacity="0.13"/>
+      <polygon points="496,256 266,246 256,256 266,266" fill="#ffe6f2" opacity="0.13"/>
+    </g>
+    <g id="diamondStar">
+      <path d="M0,-22 C3,-6 6,-3 22,0 C6,3 3,6 0,22 C-3,6 -6,3 -22,0 C-6,-3 -3,-6 0,-22 Z" fill="url(#goldGrad)"/>
+    </g>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#pinkBg)"/>
+  <use href="#starburst"/>
+  <use href="#starburst" transform="rotate(45 256 256)"/>
+  <use href="#starburst" transform="rotate(22.5 256 256)" opacity="0.6"/>
+  <use href="#starburst" transform="rotate(67.5 256 256)" opacity="0.6"/>
+  <circle cx="256" cy="256" r="240" fill="url(#glowCenter)"/>
+
+  <!-- Double gold filigree rings -->
+  <circle cx="256" cy="256" r="228" fill="none" stroke="url(#goldRing)" stroke-width="6"/>
+  <circle cx="256" cy="256" r="210" fill="none" stroke="url(#goldRing)" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.88"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#goldRing)" stroke-width="2" opacity="0.7"/>
+
+  <!-- Subtle chic cat-ear tiara/crown motif at top -->
+  <g filter="url(#goldShadow)" transform="translate(256, 128)">
+    <path d="M-54,18 L-42,-28 L-16,-4 L0,-34 L16,-4 L42,-28 L54,18 Q0,28 -54,18 Z"
+          fill="url(#goldGrad)" stroke="#fff4c4" stroke-width="1.5"/>
+    <circle cx="0" cy="-38" r="5" fill="#fff6cc"/>
+    <circle cx="-43" cy="-32" r="4" fill="#fff6cc"/>
+    <circle cx="43" cy="-32" r="4" fill="#fff6cc"/>
+    <circle cx="-22" cy="4" r="3.5" fill="#ff7db8"/>
+    <circle cx="0" cy="1" r="4.5" fill="#ff7db8"/>
+    <circle cx="22" cy="4" r="3.5" fill="#ff7db8"/>
+  </g>
+
+  <!-- Main Monogram KC -->
+  <g filter="url(#goldShadow)">
+    <text x="256" y="330" text-anchor="middle"
+          font-family="Georgia, 'Times New Roman', serif"
+          font-size="188" font-weight="700" font-style="italic"
+          letter-spacing="-6"
+          fill="url(#goldGrad)"
+          stroke="#fff6cc" stroke-width="1.2">KC</text>
+  </g>
+
+  <!-- Subtitle ribbon text -->
+  <text x="256" y="394" text-anchor="middle"
+        font-family="Georgia, serif" font-size="25" font-weight="700"
+        letter-spacing="7" fill="#fff2c2" filter="url(#goldShadow)">KITTEN CHARM</text>
+
+  <!-- Diamond sparkles -->
+  <use href="#diamondStar" transform="translate(106, 146) scale(0.95)"/>
+  <use href="#diamondStar" transform="translate(408, 152) scale(0.8)"/>
+  <use href="#diamondStar" transform="translate(96, 338) scale(0.7)"/>
+  <use href="#diamondStar" transform="translate(414, 344) scale(0.95)"/>
+  <use href="#diamondStar" transform="translate(162, 118) scale(0.45)"/>
+  <use href="#diamondStar" transform="translate(352, 116) scale(0.5)"/>
+  <use href="#diamondStar" transform="translate(256, 434) scale(0.58)"/>
+  <circle cx="136" cy="210" r="3" fill="#fff7d1"/>
+  <circle cx="378" cy="218" r="2.5" fill="#fff7d1"/>
+  <circle cx="144" cy="408" r="2.5" fill="#fff7d1"/>
+  <circle cx="368" cy="408" r="3" fill="#fff7d1"/>
+</svg>
