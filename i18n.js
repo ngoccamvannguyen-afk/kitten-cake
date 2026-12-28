@@ -13,16 +13,29 @@
         }
     } catch (e) {}
 
+    const COMMON_CARE_EN = 'Kitten Charm real gold-plated jewelry is crafted with enhanced color-retention plating, though mild oxidation may still occur naturally over time. Avoid wearing while showering or during heavy workouts, and store sealed inside the included anti-oxidation pouch when not in use.';
+    const COMMON_WARRANTY_EN = 'Enjoy 7-day hassle-free returns (item unused with original box & accessories in resaleable condition), free replacement within 3 months for quality defects, and free repair/exchange within 6 months for manufacturing issues.';
+    const COMMON_PACKAGING_EN = 'Each order includes 1 complimentary jewelry box + protective outer mailer + anti-oxidation pouch. Ordering multiple pieces and need extra gift boxes? Please leave an order note or message Kitten Charm!';
+    const COMMON_SHELF_EN = `${COMMON_CARE_EN} ${COMMON_WARRANTY_EN}`;
+
     const productsI18n = {
         kc_1: {
             name: 'Coquette Letter Edit - Ribbon Charm Necklace',
             tag: '🎀 Charm Necklaces',
             badge: 'Best Seller • Coquette',
             description: 'Sweet layered heiress necklace featuring a delicate gold ribbon bow, faceted pink crystal heart, and sparkling CZ initial charm.',
-            unitSubtext: '18K Plated • CZ',
+            unitSubtext: '40+5cm • Bow 20×13mm',
             details: {
-                shelfLife: 'Complimentary polishing & clasp care at Kitten Charm. Avoid direct perfume contact.',
-                ingredients: '18K gold plated titanium steel, delicate bow charm, pink faceted crystal heart & A-Z CZ initial.'
+                brand: 'Kitten Charm',
+                length: '40 + 5cm (adjustable)',
+                size: 'Bow charm approx. 20 × 13mm (manual measurement may vary slightly)',
+                material: 'Eco-friendly real gold-plated copper, pink crystal heart & pavé zircon initial charm.',
+                ingredients: 'Eco-friendly real gold-plated copper • Adjustable 40+5cm chain • Bow charm approx. 20×13mm.',
+                craftNote: '',
+                care: COMMON_CARE_EN,
+                warranty: COMMON_WARRANTY_EN,
+                packaging: COMMON_PACKAGING_EN,
+                shelfLife: COMMON_SHELF_EN
             }
         },
         kc_2: {
@@ -30,21 +43,37 @@
             tag: '✨ Charm Necklaces',
             badge: 'It-Girl Pick • Luxury',
             description: 'Iridescent oval mother-of-pearl medallion engraved with a gold starburst, paired with a mini star and CZ initial on a satellite chain.',
-            unitSubtext: 'MOP • 18K Gold',
+            unitSubtext: '40+5cm • Pendant 18mm',
             details: {
-                shelfLife: 'Wipe gently with a soft dry cloth after wearing to preserve the pearlescent sheen.',
-                ingredients: 'Hypoallergenic 18K gold plated titanium steel, natural mother-of-pearl oval & CZ initial charm.'
+                brand: 'Kitten Charm',
+                length: '40 + 5cm (adjustable)',
+                size: 'Pendant diameter approx. 18mm (manual measurement may vary slightly)',
+                material: 'Real gold-plated titanium steel chain • Eco-friendly real gold-plated copper pendant with starburst mother-of-pearl oval & zircon initial.',
+                ingredients: 'Real gold-plated titanium steel chain + eco-friendly real gold-plated copper charm • 40+5cm chain • Pendant approx. 18mm.',
+                craftNote: '',
+                care: COMMON_CARE_EN,
+                warranty: COMMON_WARRANTY_EN,
+                packaging: COMMON_PACKAGING_EN,
+                shelfLife: COMMON_SHELF_EN
             }
         },
         kc_3: {
             name: 'Seashell Whisper - Iridescent Pearl Necklace',
             tag: '🐚 Charm Necklaces',
             badge: 'Mermaid Glow',
-            description: 'Iridescent mother-of-pearl seashell pendant accented with a blush-pink square gem and sparkling CZ initial on a sleek snake chain.',
-            unitSubtext: 'Iridescent Shell',
+            description: 'Iridescent natural white mother-of-pearl seashell pendant accented with a blush-pink square zircon and sparkling initial on a sleek snake chain.',
+            unitSubtext: '40+5cm • Natural Shell',
             details: {
-                shelfLife: 'Store separately in the included anti-tarnish pouch away from sharp objects.',
-                ingredients: '18K gold plated snake chain, mother-of-pearl shell charm, pink crystal & pavé CZ initial.'
+                brand: 'Kitten Charm',
+                length: '40 + 5cm (adjustable)',
+                size: 'Hand-cut natural white mother-of-pearl seashell charm',
+                material: '18K gold-plated titanium steel snake chain • Natural white mother-of-pearl shell (iridescent sheen) • Pink square zircon + 18K gold-plated copper • 18K gold-plated copper initial charm.',
+                ingredients: '18K gold-plated titanium steel snake chain, natural iridescent white mother-of-pearl shell, square pink zircon & 18K gold-plated copper initial.',
+                craftNote: 'Natural shell notice: This charm is hand-cut from genuine mother-of-pearl shell, so our quality check rejects the vast majority of imperfect pieces. However, subtle variations in thickness, tint, or light natural markings may still appear on the back — these are normal traits of real shell (not defects or cracks) and are completely invisible while worn. If you require absolute perfection on the reverse side, please consider carefully before ordering.',
+                care: COMMON_CARE_EN,
+                warranty: COMMON_WARRANTY_EN,
+                packaging: COMMON_PACKAGING_EN,
+                shelfLife: COMMON_SHELF_EN
             }
         },
         kc_4: {
@@ -52,21 +81,37 @@
             tag: '💖 Charm Necklaces',
             badge: 'Sparkle Duo',
             description: 'Sparkling duo pairing a pink-crystal gold heart, crystal star charm, and pavé CZ initial — made to layer with a teardrop choker.',
-            unitSubtext: 'Twin Charm • 18K',
+            unitSubtext: '40+5cm • Pendant 19mm',
             details: {
-                shelfLife: 'Includes anti-tarnish zip pouch and Kitten Charm jewelry care guide.',
-                ingredients: '18K gold plated titanium steel, pink crystal heart, star charm & A-Z pavé CZ initial.'
+                brand: 'Kitten Charm',
+                length: '40 + 5cm (adjustable)',
+                size: 'Longest pendant charm approx. 19mm (manual measurement may vary slightly)',
+                material: 'Gold-plated titanium steel chain • Eco-friendly gold-plated copper charms with pink crystal heart, star & zircon initial.',
+                ingredients: 'Gold-plated titanium steel chain + eco-friendly gold-plated copper charms • 40+5cm chain • Longest charm approx. 19mm.',
+                craftNote: '',
+                care: COMMON_CARE_EN,
+                warranty: COMMON_WARRANTY_EN,
+                packaging: COMMON_PACKAGING_EN,
+                shelfLife: COMMON_SHELF_EN
             }
         },
         kc_5: {
             name: 'Velvet Heart Letter - Pink Halo Heart Necklace',
             tag: '💗 Charm Necklaces',
             badge: 'Signature Gift',
-            description: 'Sweet pink crystal heart framed by a shimmering halo ring and cursive CZ initial — presented in our iconic starburst pink gift box.',
-            unitSubtext: 'Pink Crystal • VIP',
+            description: 'Sweet pink crystal heart framed by a shimmering halo ring and cursive zircon initial — presented in our signature starburst pink gift box.',
+            unitSubtext: '40+5cm • Pendant 23mm',
             details: {
-                shelfLife: 'Includes mini polishing cloth and Kitten Charm signature gift card.',
-                ingredients: '18K gold plated snake chain, pink faceted heart halo pendant & cursive CZ initial.'
+                brand: 'Kitten Charm',
+                length: 'Approx. 40 + 5cm (adjustable)',
+                size: 'Longest pendant charm approx. 23mm (manual measurement may vary slightly)',
+                material: 'High color-retention eco-friendly real gold-plated copper, pink crystal halo heart & cursive zircon initial charm.',
+                ingredients: 'High color-retention eco-friendly real gold-plated copper • Approx. 40+5cm chain • Longest charm approx. 23mm.',
+                craftNote: '',
+                care: COMMON_CARE_EN,
+                warranty: COMMON_WARRANTY_EN,
+                packaging: COMMON_PACKAGING_EN,
+                shelfLife: COMMON_SHELF_EN
             }
         }
     };
@@ -255,7 +300,47 @@
             pdp_combo_badge: 'ĐẶC QUYỀN VIP',
             pdp_combo_text: 'Mua từ <strong>2 sản phẩm bất kỳ</strong>: Hệ thống tự động <strong>GIẢM 10% sản phẩm có giá thấp nhất</strong> trong giỏ hàng!',
             pdp_in_stock: 'Sẵn hàng tại boutique',
-            tab_ingredients: 'Chất liệu & Chế tác',
+            pdp_pre_order: 'Đặt trước (Pre-order)',
+            pdp_lbl_letter: 'Chọn chữ cái charm (A–Z):',
+            legend_in_stock: 'Có sẵn',
+            legend_pre_order: 'Pre-order',
+            legend_out_of_stock: 'Hết',
+            pdp_rating_count: '(Hơn 140+ nàng tiểu thư yêu thích)',
+            pdp_large_order: 'Cần tư vấn chọn chữ cái hoặc đặt nhiều hộp quà?',
+            pdp_chat_link: 'Nhắn tin Concierge Kitten Charm',
+            spec_brand: 'Thương hiệu',
+            spec_length: 'Chiều dài dây',
+            spec_material: 'Chất liệu',
+            spec_size: 'Kích thước charm',
+            spec_craft_note_title: 'Lưu ý chất liệu vỏ trai tự nhiên',
+            spec_care_title: 'Chăm sóc & Chống oxy hóa',
+            spec_warranty_title: 'Đổi trả & Bảo hành',
+            spec_packaging_title: 'Quy cách đóng gói',
+            pdp_tab1_title: 'Thông số & Chất liệu tuyển chọn',
+            pdp_tab1_li1: 'Không chứa niken hay chì, dịu nhẹ và an toàn cho làn da nhạy cảm.',
+            pdp_tab1_li2: 'Độ hoàn thiện sắc nét, bắt sáng tinh tế dưới ánh nắng và đèn tiệc.',
+            pdp_tab1_li3: 'Kiểm định kỹ từng khoen khóa & chấu đá trước khi đóng hộp gửi nàng.',
+            pdp_tab2_title: 'Hướng dẫn bảo quản & Chính sách bảo hành',
+            pdp_tab2_tips_head: 'Quy tắc vàng của các nàng Coquette:',
+            pdp_tab2_tips_desc: 'Hãy đeo trang sức sau cùng (sau khi hoàn tất nước hoa & dưỡng da) và tháo ra đầu tiên trước khi tắm hoặc tập luyện để giữ lớp mạ vàng thật luôn sáng đẹp.',
+            pdp_tab3_title: 'Chính sách giao hàng & Đóng gói Kitten Charm',
+            pdp_tab3_d7_title: 'Nội thành Quận 7:',
+            pdp_tab3_d7_desc: 'Đồng giá 20.000đ • Giao hỏa tốc 1–2 giờ.',
+            pdp_tab3_other_title: 'Quận lân cận & TP.HCM:',
+            pdp_tab3_other_desc: '30.000đ – 35.000đ • Đóng gói chống sốc & hộp quà chỉn chu.',
+            pdp_tab3_free_title: 'Miễn phí giao hàng:',
+            pdp_tab3_free_desc: 'Nội thành Quận 7 miễn ship cho đơn từ 500K. Các khu vực khác miễn ship cho đơn từ 990K!',
+            pdp_related_title: 'Thiết Kế <span class="highlight">Phối Kèm Hoàn Hảo</span>',
+            pdp_related_subtitle: 'Gợi ý các món trang sức được các nàng tiểu thư yêu thích phối cùng nhau.',
+            hero_eyebrow: 'Parisian Coquette Jewelry • Quận 7',
+            cameo_necklace_title: 'Dây Chuyền Charm',
+            cameo_necklace_pill: '5 mẫu Pre-order',
+            cameo_earrings_title: 'Khuyên Tai',
+            cameo_belly_title: 'Khuyên Rốn',
+            cameo_bracelet_title: 'Vòng / Kiềng Tay',
+            cameo_soon_pill: 'Sắp ra mắt',
+            menu_subtitle: 'Tất cả 5 thiết kế hiện đang mở Pre-order. Chọn màu Gold hoặc Silver và chữ cái A–Z yêu thích trên từng sản phẩm!',
+            tab_ingredients: 'Thông số & Chất liệu',
             tab_preservation: 'Bảo quản & Bảo hành',
             tab_shipping: 'Giao hàng & Đóng gói'
         },
@@ -389,7 +474,47 @@
             pdp_combo_badge: 'VIP PRIVILEGE',
             pdp_combo_text: 'Buy <strong>2+ pieces</strong>: Automatically enjoy <strong>10% OFF the lowest-priced item</strong> in your bag!',
             pdp_in_stock: 'In stock at boutique',
-            tab_ingredients: 'Materials & Craft',
+            pdp_pre_order: 'Pre-order',
+            pdp_lbl_letter: 'Select initial charm (A–Z):',
+            legend_in_stock: 'In Stock',
+            legend_pre_order: 'Pre-order',
+            legend_out_of_stock: 'Sold Out',
+            pdp_rating_count: '(Loved by 140+ Coquette girls)',
+            pdp_large_order: 'Need help choosing letters or extra gift boxes?',
+            pdp_chat_link: 'Message Kitten Charm Concierge',
+            spec_brand: 'Brand',
+            spec_length: 'Chain Length',
+            spec_material: 'Material',
+            spec_size: 'Charm Size',
+            spec_craft_note_title: 'Natural Mother-of-Pearl Notice',
+            spec_care_title: 'Care & Anti-Oxidation',
+            spec_warranty_title: 'Returns & Warranty',
+            spec_packaging_title: 'Packaging Details',
+            pdp_tab1_title: 'Specifications & Curated Materials',
+            pdp_tab1_li1: 'Nickel-free and lead-free, gentle and safe for sensitive skin.',
+            pdp_tab1_li2: 'Crisp finishing that sparkles gracefully in both daylight and evening light.',
+            pdp_tab1_li3: 'Every clasp and stone setting is quality-checked before boxing.',
+            pdp_tab2_title: 'Care Guide & Warranty Policy',
+            pdp_tab2_tips_head: 'The Coquette Golden Rule:',
+            pdp_tab2_tips_desc: 'Put jewelry on last (after perfume & skincare) and take it off first before showering or exercising to keep the real gold plating radiant.',
+            pdp_tab3_title: 'Kitten Charm Shipping & Packaging',
+            pdp_tab3_d7_title: 'District 7 (HCMC):',
+            pdp_tab3_d7_desc: 'Flat 20,000đ • Express 1–2 hour delivery.',
+            pdp_tab3_other_title: 'Nearby Districts & Nationwide:',
+            pdp_tab3_other_desc: '30,000đ – 35,000đ • Shock-proof outer mailer & boutique box.',
+            pdp_tab3_free_title: 'Free Shipping:',
+            pdp_tab3_free_desc: 'Free in District 7 on orders from 500K VND. Other areas free from 990K VND!',
+            pdp_related_title: 'Perfectly <span class="highlight">Paired Pieces</span>',
+            pdp_related_subtitle: 'Curated designs our Coquette girls love to layer together.',
+            hero_eyebrow: 'Parisian Coquette Jewelry • District 7',
+            cameo_necklace_title: 'Charm Necklaces',
+            cameo_necklace_pill: '5 Pre-order Designs',
+            cameo_earrings_title: 'Earrings',
+            cameo_belly_title: 'Belly Piercings',
+            cameo_bracelet_title: 'Bracelets & Bangles',
+            cameo_soon_pill: 'Coming Soon',
+            menu_subtitle: 'All 5 designs are open for Pre-order. Pick Gold or Silver and your favorite A–Z initial charm!',
+            tab_ingredients: 'Specs & Materials',
             tab_preservation: 'Care & Warranty',
             tab_shipping: 'Shipping & Packaging'
         }
@@ -440,12 +565,11 @@
         getTranslatedProductName(name) {
             if (this.getLang() !== 'en' || !name) return name;
             const map = {
-                'Dây Chuyền Layer Ngọc Trai Aurelia': 'Aurelia Layered Pearl Necklace',
-                'Set Đá Hồng Giọt Lệ Rose Quartz': 'Rose Quartz Teardrop Jewelry Set',
-                'Bông Tai Ngọc Trai Chandelier': 'Velvet Chandelier Pearl Earrings',
-                'Lắc Tay Ngọc Trai Baroque Petite': 'Petite Baroque Pearl Bracelet',
-                'Vòng Cứng Sculptural Blush Cuff': 'Sculptural Blush Resin Cuff',
-                'Set Quà Tặng VIP Pink Heirloom': 'Pink Heirloom VIP Gift Set'
+                'Coquette Letter Edit - Dây chuyền nơ mềm mại': 'Coquette Letter Edit - Ribbon Charm Necklace',
+                'Nova Oval Initial - Charm oval xà cừ & chữ cái': 'Nova Oval Initial - Mother-of-Pearl Charm Necklace',
+                'Seashell Whisper - Dây chuyền xà cừ ánh ngọc': 'Seashell Whisper - Iridescent Pearl Necklace',
+                'Twin Charm Duo - Dây chuyền đôi charm chữ': 'Twin Charm Duo - Double Charm Initial Necklace',
+                'Velvet Heart Letter - Dây chuyền tim hồng & chữ': 'Velvet Heart Letter - Pink Halo Heart Necklace'
             };
             return map[name] || name;
         },

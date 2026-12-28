@@ -5106,3 +5106,90 @@ h1, h2, h3, h4 {
 .modal-overlay .modal-body {
     padding: 20px 22px 24px;
 }
+
+/* Coquette Product Specs Grid, Natural Shell Craft Note & Policy Cards */
+.pdp-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+}
+.pdp-spec-item {
+    background: #fff8fa;
+    border: 1px solid rgba(200, 160, 85, 0.36);
+    border-radius: 16px;
+    padding: 13px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.pdp-spec-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #966d22;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.pdp-spec-value {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #523741;
+    line-height: 1.48;
+}
+.pdp-craft-note-box {
+    margin: 16px 0 18px;
+    padding: 15px 18px;
+    background: linear-gradient(135deg, #fff6f9 0%, #fffaf2 100%);
+    border: 1px dashed #c8a055;
+    border-radius: 16px;
+    color: #5e414b;
+}
+.pdp-craft-note-box strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #8f651d;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+}
+.pdp-craft-note-box p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: #634650;
+}
+.pdp-policy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 14px 0 18px;
+}
+.pdp-policy-card {
+    background: #fff9fb;
+    border: 1px solid rgba(200, 160, 85, 0.36);
+    border-radius: 16px;
+    padding: 14px 16px;
+}
+.pdp-policy-card strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #8f651d;
+    font-size: 0.94rem;
+    margin-bottom: 6px;
+}
+.pdp-policy-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #5c3f49;
+}
+@media (max-width: 680px) {
+    .pdp-specs-grid,
+    .pdp-policy-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -323,8 +323,10 @@ function renderProductDetails(rawProduct) {
             btn.className = `letter-tile status-${st} ${l === targetLetter ? 'active' : ''}`;
             btn.textContent = l;
             btn.disabled = st === 'out_of_stock';
-            const stText = st === 'in_stock' ? 'Có sẵn' : (st === 'out_of_stock' ? 'Tạm hết' : 'Pre-order');
-            btn.title = `Chữ ${l} — ${stText}`;
+            const stText = isEn
+                ? (st === 'in_stock' ? 'In Stock' : (st === 'out_of_stock' ? 'Sold Out' : 'Pre-order'))
+                : (st === 'in_stock' ? 'Có sẵn' : (st === 'out_of_stock' ? 'Tạm hết' : 'Pre-order'));
+            btn.title = isEn ? `Letter ${l} — ${stText}` : `Chữ ${l} — ${stText}`;
             btn.addEventListener('click', () => {
                 if (st === 'out_of_stock') return;
                 gridEl.querySelectorAll('.letter-tile').forEach(b => b.classList.remove('active'));
@@ -369,10 +371,36 @@ function renderProductDetails(rawProduct) {
     selectedAddons = [];
 
     const details = product.details || {};
+    const specBrand = document.getElementById('pdpSpecBrand');
+    if (specBrand) specBrand.textContent = details.brand || 'Kitten Charm';
+    const specLength = document.getElementById('pdpSpecLength');
+    if (specLength) specLength.textContent = details.length || (isEn ? '40 + 5cm (adjustable)' : '40 + 5cm (có thể điều chỉnh)');
+    const specMaterial = document.getElementById('pdpSpecMaterial');
+    if (specMaterial) specMaterial.textContent = details.material || details.ingredients || (isEn ? 'Real gold-plated eco-friendly copper' : 'Đồng thân thiện môi trường mạ vàng thật');
+    const specSize = document.getElementById('pdpSpecSize');
+    if (specSize) specSize.textContent = details.size || (isEn ? 'Manual measurement may vary slightly' : 'Đo thủ công có thể sai số nhỏ');
+
+    const craftBox = document.getElementById('pdpCraftNoteBox');
+    const craftText = document.getElementById('pdpCraftNoteText');
+    if (craftBox && craftText) {
+        if (details.craftNote && String(details.craftNote).trim()) {
+            craftText.textContent = details.craftNote;
+            craftBox.style.display = 'block';
+        } else {
+            craftBox.style.display = 'none';
+        }
+    }
+
     const ingEl = document.getElementById('pdpDetailIngredients');
-    if (ingEl) ingEl.textContent = details.ingredients || 'Bạc S925 mạ vàng hồng 18K cao cấp & ngọc trai tuyển chọn.';
+    if (ingEl) ingEl.textContent = details.ingredients || details.material || '';
+    const careEl = document.getElementById('pdpDetailCare');
+    if (careEl && details.care) careEl.textContent = details.care;
+    const warEl = document.getElementById('pdpDetailWarranty');
+    if (warEl && details.warranty) warEl.textContent = details.warranty;
+    const packEl = document.getElementById('pdpDetailPackaging');
+    if (packEl && details.packaging) packEl.textContent = details.packaging;
     const shelfEl = document.getElementById('pdpDetailShelfLife');
-    if (shelfEl) shelfEl.textContent = details.shelfLife || 'Bảo hành làm sáng miễn phí trọn đời tại Kitten Charm.';
+    if (shelfEl) shelfEl.textContent = details.shelfLife || '';
 
     updateSubtotalPreview();
     if (window.KittenI18n && window.KittenI18n.applyTranslations) window.KittenI18n.applyTranslations();

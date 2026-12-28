@@ -162,12 +162,12 @@ function applyContentToDOM(data) {
         const heroDesc = document.querySelector('.hero-text p');
         if (heroDesc) {
             heroDesc.innerHTML = isEn
-                ? `Discover S925 sterling silver, 18K rose gold plated necklaces, and luminous pearls at <strong>Kitten Charm</strong> — crafted to turn heads effortlessly.`
+                ? `Discover real gold-plated initial charm necklaces, natural mother-of-pearl, and pink crystals at <strong>Kitten Charm</strong> — sweet, sparkling Coquette pieces made for you.`
                 : h.description;
         }
         const heroBadge = document.querySelector('.floating-badge');
         if (heroBadge) {
-            heroBadge.innerHTML = `<i class="fas fa-crown"></i> ${isEn ? 'New Season • Pink Glam' : (h.badgeText || 'New Season • Pink Glam')}`;
+            heroBadge.innerHTML = `<i class="fas fa-ribbon"></i> ${isEn ? 'Kitten Charm • Coquette Edit' : (h.badgeText || 'Kitten Charm • Coquette Edit')}`;
         }
         const heroImg = document.querySelector('.hero-image img');
         if (heroImg && h.image) setImgSrcIfChanged(heroImg, h.image);
@@ -203,7 +203,7 @@ function applyContentToDOM(data) {
         const menuDesc = document.querySelector('#menu .section-title p');
         if (menuDesc) {
             menuDesc.textContent = isEn
-                ? 'Curated sample pieces capturing Pink Glam & Old Money Chic. Easily replace with your live inventory inside Admin CMS.'
+                ? 'All 5 designs are open for Pre-order. Pick Gold or Silver and your favorite A–Z initial charm!'
                 : (m.sectionDescription || menuDesc.textContent);
         }
 
