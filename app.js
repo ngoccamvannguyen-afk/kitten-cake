@@ -5,6 +5,25 @@ document.addEventListener('DOMContentLoaded', () => {
     initSite();
 });
 
+// Helper: Normalize image path to root-relative
+function normImg(url) {
+    if (!url) return '';
+    return /^(https?:\/\/|data:|\/)/i.test(url) ? url : '/' + String(url).replace(/^\/+/, '');
+}
+
+// Helper: Only update img.src if resolved pathname actually changed (prevents LCP re-download & CLS)
+function setImgSrcIfChanged(img, newSrc) {
+    if (!img || !newSrc) return;
+    const normalized = normImg(newSrc);
+    try {
+        const curAttr = img.getAttribute('src') || '';
+        const curUrl = new URL(curAttr, window.location.origin);
+        const nextUrl = new URL(normalized, window.location.origin);
+        if (curUrl.pathname === nextUrl.pathname && curUrl.search === nextUrl.search) return;
+    } catch (e) {}
+    img.src = normalized;
+}
+
 // Helper: Format Vietnamese Currency
 function formatCurrency(amount) {
     if (isNaN(amount)) return '0đ';
@@ -25,9 +44,20 @@ async function initSite() {
     } catch (e) {}
 
     try {
-        const res = await fetch('/api/content?_t=' + Date.now(), { cache: 'no-store' });
-        if (res.ok) {
-            const json = await res.json();
+        if (!window.__KC_CONTENT_PROMISE__) {
+            window.__KC_CONTENT_PROMISE__ = fetch('/api/content')
+                .then(res => (res.ok ? res.json() : null))
+                .then(json => {
+                    if (json && json.data) {
+                        window.__KC_SITE_CONTENT__ = json.data;
+                        return { data: json.data, updatedAt: json.updatedAt };
+                    }
+                    return null;
+                })
+                .catch(() => null);
+        }
+        const json = await window.__KC_CONTENT_PROMISE__;
+        if (json && json.data) {
             const apiData = json.data;
             const apiTime = Number(apiData?.updatedAt || json.updatedAt) || 0;
 
@@ -47,7 +77,7 @@ async function initSite() {
 
     if (!content) {
         try {
-            const resLocal = await fetch('data/content.json?_t=' + Date.now(), { cache: 'no-store' });
+            const resLocal = await fetch('/data/content.json');
             if (resLocal.ok) {
                 content = await resLocal.json();
             }
@@ -58,6 +88,7 @@ async function initSite() {
 
     if (content) {
         currentSiteContent = content;
+        window.__KC_SITE_CONTENT__ = content;
         applyContentToDOM(content);
         setupQuickOrderModal(content);
     }
@@ -95,7 +126,7 @@ function applyContentToDOM(data) {
 
         // Logo & Brand Name
         document.querySelectorAll('.logo img').forEach(img => {
-            if (g.logo) img.src = g.logo;
+            if (g.logo) setImgSrcIfChanged(img, g.logo);
         });
         const headerBrand = document.querySelector('.header .logo span');
         if (headerBrand && g.brandName) headerBrand.textContent = g.brandName;
@@ -181,7 +212,7 @@ function applyContentToDOM(data) {
         }
 
         const heroImg = document.querySelector('.hero-image img');
-        if (heroImg && h.image) heroImg.src = h.image;
+        if (heroImg && h.image) setImgSrcIfChanged(heroImg, h.image);
 
         const btnPrimary = document.querySelector('.hero-buttons .btn-primary');
         if (btnPrimary) {
@@ -206,7 +237,7 @@ function applyContentToDOM(data) {
             } else {
                 strip.style.display = 'block';
                 const img = strip.querySelector('img');
-                if (img && data.brandStrip.image) img.src = data.brandStrip.image;
+                if (img && data.brandStrip.image) setImgSrcIfChanged(img, data.brandStrip.image);
             }
         }
     }
@@ -231,69 +262,77 @@ function applyContentToDOM(data) {
 
         const menuGrid = document.querySelector('.menu-grid');
         if (menuGrid && m.items && m.items.length > 0) {
-            menuGrid.innerHTML = '';
-            m.items.forEach(rawItem => {
-                if (rawItem.status === 'inactive') return;
-
-                const item = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedProduct(rawItem) : rawItem;
-                const isPreOrder = rawItem.stockStatus === 'pre_order' || rawItem.inStock === 'pre_order' || rawItem.isPreOrder === true || item.stockStatus === 'pre_order' || item.isPreOrder === true;
-                const isOutOfStock = rawItem.inStock === false || rawItem.stockStatus === 'out_of_stock' || item.inStock === false;
-
-                const card = document.createElement('div');
-                card.className = `menu-item ${item.isFeatured ? 'featured' : ''}`;
-
-                const subtext = item.unitSubtext || (item.id === 'menu_1' 
-                    ? (isEn ? 'Flat 10K (~$0.40)' : 'Đồng giá 10K') 
-                    : (item.id === 'menu_3' || item.id === 'menu_4' 
-                        ? (isEn ? 'Chilled Cup' : 'Bánh hũ lạnh') 
-                        : (isEn ? 'Freshly Baked' : 'Bánh nướng nóng')));
-
-                card.innerHTML = `
-                    ${item.badge ? `<span class="hot-badge"><i class="fas fa-fire"></i> ${item.badge}</span>` : ''}
-                    <div class="menu-img">
-                        <a href="/san-pham/${item.slug || item.id}">
-                            <img src="${item.image}" alt="${item.name}">
-                        </a>
-                    </div>
-                    <div class="menu-info">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                            <span class="item-tag">${item.tag || (isEn ? '🍩 Signature' : '🍩 Món Bánh')}</span>
-                            ${isPreOrder ? `
-                                <span class="stock-pill pre-order"><i class="fas fa-calendar-alt"></i> <span>${isEn ? 'Pre-order' : 'Đặt trước'}</span></span>
-                            ` : (isOutOfStock ? `
-                                <span class="stock-pill out-of-stock"><i class="fas fa-times-circle"></i> <span>${isEn ? 'Sold Out' : 'Tạm hết'}</span></span>
-                            ` : '')}
-                        </div>
-                        <h3><a href="/san-pham/${item.slug || item.id}" style="color:inherit; text-decoration:none;">${item.name}</a></h3>
-                        <p>${item.description || ''}</p>
-                        <div class="menu-card-bottom">
-                            <div class="menu-price-row">
-                                <div class="menu-price">${window.KittenI18n ? window.KittenI18n.formatMoney(item.price) : formatCurrency(item.price)}</div>
-                                <span class="menu-price-subtext">${subtext}</span>
-                            </div>
-                            <div class="menu-card-actions">
-                                <a href="/san-pham/${item.slug || item.id}" class="menu-order-btn btn-view-detail" title="${isEn ? 'View Cake Details' : 'Xem chi tiết'}">
-                                    <i class="fas fa-eye"></i> <span>${isEn ? 'Details' : 'Chi tiết'}</span>
-                                </a>
-                                ${isOutOfStock ? `
-                                    <button type="button" class="menu-order-btn btn-quick-add-cart disabled" disabled style="opacity:0.6; cursor:not-allowed;" title="${isEn ? 'Out of Stock' : 'Tạm hết bánh'}">
-                                        <i class="fas fa-ban"></i> <span>${isEn ? 'Sold Out' : 'Tạm hết'}</span>
-                                    </button>
-                                ` : (isPreOrder ? `
-                                    <button type="button" class="menu-order-btn btn-quick-add-cart" data-item-id="${item.id}" title="${isEn ? 'Pre-order Cake' : 'Đặt trước bánh'}">
-                                        <i class="fas fa-calendar-plus"></i> <span>${isEn ? 'Pre-order' : 'Đặt trước'}</span>
-                                    </button>
-                                ` : `
-                                    <button type="button" class="menu-order-btn btn-quick-add-cart" data-item-id="${item.id}" title="${isEn ? 'Add to Cart' : 'Thêm vào giỏ'}">
-                                        <i class="fas fa-cart-plus"></i> <span>${isEn ? 'Add to Cart' : 'Thêm giỏ'}</span>
-                                    </button>
-                                `)}
-                            </div>
-                        </div>
-                    </div>
-                `;
-                menuGrid.appendChild(card);
+            const activeItems = m.items.filter(rawItem => rawItem.status !== 'inactive');
+            const existingCards = menuGrid.querySelectorAll('.menu-item');
+            const currentGridLang = menuGrid.getAttribute('data-lang') || 'vi';
+            const matchesStatic = !isEn && currentGridLang === 'vi' && existingCards.length === activeItems.length && activeItems.every((it, idx) => {
+                const btn = existingCards[idx].querySelector('.btn-quick-add-cart');
+                return btn && btn.getAttribute('data-item-id') === it.id;
             });
+            if (!matchesStatic) {
+                menuGrid.setAttribute('data-lang', isEn ? 'en' : 'vi');
+                menuGrid.innerHTML = '';
+                activeItems.forEach(rawItem => {
+                    const item = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedProduct(rawItem) : rawItem;
+                    const isPreOrder = rawItem.stockStatus === 'pre_order' || rawItem.inStock === 'pre_order' || rawItem.isPreOrder === true || item.stockStatus === 'pre_order' || item.isPreOrder === true;
+                    const isOutOfStock = rawItem.inStock === false || rawItem.stockStatus === 'out_of_stock' || item.inStock === false;
+
+                    const card = document.createElement('div');
+                    card.className = `menu-item ${item.isFeatured ? 'featured' : ''}`;
+
+                    const subtext = item.unitSubtext || (item.id === 'menu_1' 
+                        ? (isEn ? 'Flat 10K (~$0.40)' : 'Đồng giá 10K') 
+                        : (item.id === 'menu_3' || item.id === 'menu_4' 
+                            ? (isEn ? 'Chilled Cup' : 'Bánh hũ lạnh') 
+                            : (isEn ? 'Freshly Baked' : 'Bánh nướng nóng')));
+
+                    card.innerHTML = `
+                        ${item.badge ? `<span class="hot-badge"><i class="fas fa-fire"></i> ${item.badge}</span>` : ''}
+                        <div class="menu-img">
+                            <a href="/san-pham/${item.slug || item.id}" aria-hidden="true" tabindex="-1">
+                                <img src="${normImg(item.image)}" alt="" width="720" height="720" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                        <div class="menu-info">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                <span class="item-tag">${item.tag || (isEn ? '🍩 Signature' : '🍩 Món Bánh')}</span>
+                                ${isPreOrder ? `
+                                    <span class="stock-pill pre-order"><i class="fas fa-calendar-alt"></i> <span>${isEn ? 'Pre-order' : 'Đặt trước'}</span></span>
+                                ` : (isOutOfStock ? `
+                                    <span class="stock-pill out-of-stock"><i class="fas fa-times-circle"></i> <span>${isEn ? 'Sold Out' : 'Tạm hết'}</span></span>
+                                ` : '')}
+                            </div>
+                            <h3><a href="/san-pham/${item.slug || item.id}" style="color:inherit; text-decoration:none;">${item.name}</a></h3>
+                            <p>${item.description || ''}</p>
+                            <div class="menu-card-bottom">
+                                <div class="menu-price-row">
+                                    <div class="menu-price">${window.KittenI18n ? window.KittenI18n.formatMoney(item.price) : formatCurrency(item.price)}</div>
+                                    <span class="menu-price-subtext">${subtext}</span>
+                                </div>
+                                <div class="menu-card-actions">
+                                    <a href="/san-pham/${item.slug || item.id}" class="menu-order-btn btn-view-detail" aria-label="${isEn ? 'View details for ' : 'Xem chi tiết '}${item.name}" title="${isEn ? 'View Cake Details' : 'Xem chi tiết'}">
+                                        <i class="fas fa-eye"></i> <span>${isEn ? 'Details' : 'Chi tiết'}</span>
+                                    </a>
+                                    ${isOutOfStock ? `
+                                        <button type="button" class="menu-order-btn btn-quick-add-cart disabled" disabled style="opacity:0.6; cursor:not-allowed;" title="${isEn ? 'Out of Stock' : 'Tạm hết bánh'}">
+                                            <i class="fas fa-ban"></i> <span>${isEn ? 'Sold Out' : 'Tạm hết'}</span>
+                                        </button>
+                                    ` : (isPreOrder ? `
+                                        <button type="button" class="menu-order-btn btn-quick-add-cart" data-item-id="${item.id}" title="${isEn ? 'Pre-order Cake' : 'Đặt trước bánh'}">
+                                            <i class="fas fa-calendar-plus"></i> <span>${isEn ? 'Pre-order' : 'Đặt trước'}</span>
+                                        </button>
+                                    ` : `
+                                        <button type="button" class="menu-order-btn btn-quick-add-cart" data-item-id="${item.id}" title="${isEn ? 'Add to Cart' : 'Thêm vào giỏ'}">
+                                            <i class="fas fa-cart-plus"></i> <span>${isEn ? 'Add to Cart' : 'Thêm giỏ'}</span>
+                                        </button>
+                                    `)}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    menuGrid.appendChild(card);
+                });
+            }
         }
     }
 
@@ -307,7 +346,7 @@ function applyContentToDOM(data) {
             } else {
                 banner.style.display = 'flex';
                 const img = banner.querySelector('.donut-highlight-img img');
-                if (img && p.image) img.src = p.image;
+                if (img && p.image) setImgSrcIfChanged(img, p.image);
 
                 const title = banner.querySelector('.donut-highlight-text h3');
                 if (title) {
@@ -371,7 +410,7 @@ function applyContentToDOM(data) {
                 const itemDiv = document.createElement('div');
                 itemDiv.className = 'gallery-item';
                 itemDiv.innerHTML = `
-                    <img src="${item.image}" alt="${overlayText}">
+                    <img src="${normImg(item.image)}" alt="${overlayText}" width="720" height="720" loading="lazy" decoding="async">
                     <div class="gallery-overlay">${overlayText}</div>
                 `;
                 galleryGrid.appendChild(itemDiv);
@@ -401,7 +440,7 @@ function applyContentToDOM(data) {
         }
 
         const aboutImg = document.querySelector('.about-image img');
-        if (aboutImg && a.image) aboutImg.src = a.image;
+        if (aboutImg && a.image) setImgSrcIfChanged(aboutImg, a.image);
 
         const featList = document.querySelector('.about-features');
         if (featList) {
@@ -440,8 +479,8 @@ function applyContentToDOM(data) {
                 });
                 const coverImg = card.querySelector('.blog-card-img img');
                 if (coverImg) {
-                    if (art.coverImage) coverImg.src = art.coverImage;
-                    coverImg.alt = tArt.title;
+                    if (art.coverImage) setImgSrcIfChanged(coverImg, art.coverImage);
+                    coverImg.alt = '';
                 }
                 const catBadge = card.querySelector('.blog-card-category');
                 if (catBadge) catBadge.textContent = tArt.categoryName || (isEn ? 'Baking Tips' : 'Mẹo Bánh');

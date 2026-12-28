@@ -1,3 +1,8 @@
+function normImg(url) {
+    if (!url) return '';
+    return /^(https?:\/\/|data:|\/)/i.test(url) ? url : '/' + String(url).replace(/^\/+/, '');
+}
+
 // Kitten Cake - Products Catalog Controller
 const FALLBACK_CATALOG_DATA = {
     categories: [
@@ -48,14 +53,14 @@ const FALLBACK_CATALOG_DATA = {
                 isFeatured: true,
                 badge: "Best Seller • Món Chính",
                 description: "Món bánh chủ đạo nướng tươi mỗi ngày, ruột mềm xốp phủ socola Bỉ, cốm cầu vồng, dâu tây hoặc matcha ngọt dịu.",
-                image: "tai-nguyen/donut-collection-1791974653397.jpg",
+                image: "/tai-nguyen/donut-collection.webp",
                 status: "active",
                 inStock: true,
                 flavors: [
-                    { name: "Vị Choco", image: "tai-nguyen/donut-choco.jpg" },
-                    { name: "Vị Vani", image: "tai-nguyen/donut-vani.jpg" },
-                    { name: "Vị Matcha", image: "tai-nguyen/donut-matcha.jpg" },
-                    { name: "Vị Dâu", image: "tai-nguyen/donut-dau.jpg" }
+                    { name: "Vị Choco", image: "/tai-nguyen/donut-choco.webp" },
+                    { name: "Vị Vani", image: "/tai-nguyen/donut-vani.webp" },
+                    { name: "Vị Matcha", image: "/tai-nguyen/donut-matcha.webp" },
+                    { name: "Vị Dâu", image: "/tai-nguyen/donut-dau.webp" }
                 ],
                 details: {
                     shelfLife: "Dùng ngon nhất trong ngày hoặc 2 ngày ngăn mát tủ lạnh.",
@@ -74,11 +79,11 @@ const FALLBACK_CATALOG_DATA = {
                 isFeatured: true,
                 badge: "Vỏ Ngàn Lớp",
                 description: "Lớp vỏ ngàn lớp giòn tan rụm kết hợp cùng nhân kem trứng sữa nướng xém mặt thơm lừng béo ngậy chuẩn vị Hồng Kông.",
-                image: "tai-nguyen/tart-trung.jpg",
+                image: "/tai-nguyen/tart-trung.webp",
                 status: "active",
                 inStock: true,
                 flavors: [
-                    { name: "Tart Trứng Truyền Thống", image: "tai-nguyen/tart-trung.jpg" }
+                    { name: "Tart Trứng Truyền Thống", image: "/tai-nguyen/tart-trung.webp" }
                 ],
                 details: {
                     shelfLife: "Ngon nhất khi ăn nóng trong ngày; bảo quản ngăn mát 2 ngày, làm nóng lại bằng nồi chiên không dầu 3 phút.",
@@ -97,11 +102,11 @@ const FALLBACK_CATALOG_DATA = {
                 isFeatured: true,
                 badge: "Yêu Thích",
                 description: "Sự kết hợp hoàn hảo giữa cream cheese béo ngậy chua dịu và vụn bánh quy Oreo giòn rụm, đóng hũ sạch sẽ tiện lợi.",
-                image: "tai-nguyen/oreo-cheesecake.jpg",
+                image: "/tai-nguyen/oreo-cheesecake.webp",
                 status: "active",
                 inStock: true,
                 flavors: [
-                    { name: "Oreo Vụn Giòn", image: "tai-nguyen/oreo-cheesecake.jpg" }
+                    { name: "Oreo Vụn Giòn", image: "/tai-nguyen/oreo-cheesecake.webp" }
                 ],
                 details: {
                     shelfLife: "Bảo quản ngăn mát từ 3 - 5 ngày. Dùng lạnh trực tiếp.",
@@ -120,13 +125,13 @@ const FALLBACK_CATALOG_DATA = {
                 isFeatured: false,
                 badge: "Thanh Mát",
                 description: "Món tráng miệng thanh mát từ nước Ý, pudding sữa mềm mịn tan ngay trên đầu lưỡi cùng sốt mứt trái cây chua ngọt.",
-                image: "tai-nguyen/panna-cotta.jpg",
+                image: "/tai-nguyen/panna-cotta.webp",
                 status: "active",
                 inStock: true,
                 flavors: [
-                    { name: "Sốt Dâu Tây Tươi", image: "tai-nguyen/panna-cotta.jpg" },
-                    { name: "Sốt Chanh Dây Chua Ngọt", image: "tai-nguyen/panna-cotta.jpg" },
-                    { name: "Sốt Kiwi Xanh", image: "tai-nguyen/panna-cotta.jpg" }
+                    { name: "Sốt Dâu Tây Tươi", image: "/tai-nguyen/panna-cotta.webp" },
+                    { name: "Sốt Chanh Dây Chua Ngọt", image: "/tai-nguyen/panna-cotta.webp" },
+                    { name: "Sốt Kiwi Xanh", image: "/tai-nguyen/panna-cotta.webp" }
                 ],
                 details: {
                     shelfLife: "Dùng lạnh, bảo quản ngăn mát tủ lạnh trong 3 ngày.",
@@ -145,11 +150,11 @@ const FALLBACK_CATALOG_DATA = {
                 isFeatured: true,
                 badge: "Mua 5 Tặng 1",
                 description: "Hộp quà tặng mèo Kitten Cake siêu cưng gồm 6 chiếc Donut đủ vị (Choco, Vani, Dâu tây, Matcha, Hạnh nhân). Tặng kèm thiệp nhỏ!",
-                image: "tai-nguyen/donut-box.jpg",
+                image: "/tai-nguyen/donut-box.webp",
                 status: "active",
                 inStock: true,
                 flavors: [
-                    { name: "Set Mix 6 Vị Đầy Đủ", image: "tai-nguyen/donut-box.jpg" }
+                    { name: "Set Mix 6 Vị Đầy Đủ", image: "/tai-nguyen/donut-box.webp" }
                 ],
                 details: {
                     shelfLife: "Dùng trong 24h - 48h. Thích hợp mang tặng bạn bè, người yêu, sinh nhật.",
@@ -168,11 +173,11 @@ const FALLBACK_CATALOG_DATA = {
                 isFeatured: false,
                 badge: "Tiết Kiệm",
                 description: "Set 4 chiếc Tart trứng nướng nóng hổi đóng hộp sang trọng, giòn tan ngàn lớp cho bữa xế văn phòng ấm áp.",
-                image: "tai-nguyen/tart-trung.jpg",
+                image: "/tai-nguyen/tart-trung.webp",
                 status: "active",
                 inStock: true,
                 flavors: [
-                    { name: "Hộp 4 Chiếc Tiêu Chuẩn", image: "tai-nguyen/tart-trung.jpg" }
+                    { name: "Hộp 4 Chiếc Tiêu Chuẩn", image: "/tai-nguyen/tart-trung.webp" }
                 ],
                 details: {
                     shelfLife: "Ăn ngon nhất khi còn ấm giòn trong ngày.",
@@ -268,9 +273,20 @@ async function initCatalog() {
     } catch (e) {}
 
     try {
-        const res = await fetch('/api/content?_t=' + Date.now(), { cache: 'no-store' });
-        if (res.ok) {
-            const json = await res.json();
+        if (!window.__KC_CONTENT_PROMISE__) {
+            window.__KC_CONTENT_PROMISE__ = fetch('/api/content')
+                .then(res => (res.ok ? res.json() : null))
+                .then(json => {
+                    if (json && json.data) {
+                        window.__KC_SITE_CONTENT__ = json.data;
+                        return { data: json.data, updatedAt: json.updatedAt };
+                    }
+                    return null;
+                })
+                .catch(() => null);
+        }
+        const json = await window.__KC_CONTENT_PROMISE__;
+        if (json && json.data) {
             const apiData = json.data;
             const apiTime = Number(apiData?.updatedAt || json.updatedAt) || 0;
             if (localData && localTime > apiTime) {
@@ -289,7 +305,7 @@ async function initCatalog() {
 
     if (!data) {
         try {
-            const resLocal = await fetch('data/content.json?_t=' + Date.now(), { cache: 'no-store' });
+            const resLocal = await fetch('/data/content.json');
             if (resLocal.ok) data = await resLocal.json();
         } catch (e) {
             console.error('Cannot load data file');
@@ -470,11 +486,12 @@ function renderProductsGrid(items) {
     if (emptyState) emptyState.style.display = 'none';
     grid.innerHTML = '';
 
-    items.forEach(rawItem => {
+    items.forEach((rawItem, idx) => {
         const isEn = window.KittenI18n?.getLang() === 'en';
         const item = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedProduct(rawItem) : rawItem;
         const card = document.createElement('div');
         card.className = `menu-item ${item.isFeatured ? 'featured' : ''}`;
+        const imgLoadingAttr = idx < 2 ? (idx === 0 ? 'fetchpriority="high"' : '') : 'loading="lazy"';
 
         // Rating Stars
         const ratingVal = item.rating || 5;
@@ -500,8 +517,8 @@ function renderProductsGrid(items) {
         card.innerHTML = `
             ${item.badge ? `<span class="hot-badge"><i class="fas fa-fire"></i> ${item.badge}</span>` : ''}
             <div class="menu-img">
-                <a href="/san-pham/${rawItem.slug || rawItem.id}">
-                    <img src="${item.image}" alt="${item.name}" loading="lazy">
+                <a href="/san-pham/${rawItem.slug || rawItem.id}" aria-hidden="true" tabindex="-1">
+                    <img src="${normImg(item.image)}" alt="" width="720" height="720" decoding="async" ${imgLoadingAttr}>
                 </a>
             </div>
             <div class="menu-info">
@@ -532,7 +549,7 @@ function renderProductsGrid(items) {
                         ` : ''}
                     </div>
                     <div class="menu-card-actions">
-                        <a href="/san-pham/${rawItem.slug || rawItem.id}" class="menu-order-btn btn-view-detail" title="${isEn ? 'View Cake Details' : 'Xem chi tiết'}">
+                        <a href="/san-pham/${rawItem.slug || rawItem.id}" class="menu-order-btn btn-view-detail" aria-label="${isEn ? 'View details for ' : 'Xem chi tiết '}${item.name}" title="${isEn ? 'View Cake Details' : 'Xem chi tiết'}">
                             <i class="fas fa-eye"></i> <span data-i18n="menu_btn_details">${isEn ? 'Details' : 'Chi tiết'}</span>
                         </a>
                         ${isOutOfStock ? `
@@ -753,15 +770,6 @@ function setupEventListeners() {
         openMiniCartBtn.onclick = () => {
             window.location.href = 'cart.html';
         };
-    }
-
-    // Mobile nav toggle
-    const mobileBtn = document.querySelector('.mobile-menu-btn');
-    const nav = document.querySelector('.nav');
-    if (mobileBtn && nav) {
-        mobileBtn.addEventListener('click', () => {
-            nav.classList.toggle('active');
-        });
     }
 
     // Re-render when language changes

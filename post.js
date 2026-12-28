@@ -67,28 +67,50 @@ async function initPostDetail() {
         } catch(e) {}
     }
 
-    let loadedFromApi = false;
-    try {
-        const res = await fetch(`/api/articles/${postParam}?_t=` + Date.now(), { cache: 'no-store' });
-        if (res.ok) {
-            const json = await res.json();
-            if (!localData || localTime <= (json.updatedAt || 0)) {
-                currentArticle = json.data;
-                currentFeaturedProduct = json.featuredProduct;
-                window._currentRelatedArticles = json.related;
-                renderArticle(currentArticle, json.related);
-                loadedFromApi = true;
+    let loadedFromSsr = false;
+    const ssrEl = document.getElementById('ssrInitialData');
+    if (ssrEl && ssrEl.textContent) {
+        try {
+            const ssrData = JSON.parse(ssrEl.textContent);
+            if (ssrData && ssrData.general) {
+                window.__KC_SITE_CONTENT__ = { general: ssrData.general };
             }
+            const ssrTime = Number(ssrData?.updatedAt) || 0;
+            const ssrArt = ssrData?.article;
+            if (ssrArt && (ssrArt.id === postParam || ssrArt.slug === postParam) && (!localData || ssrTime >= localTime)) {
+                currentArticle = ssrArt;
+                currentFeaturedProduct = ssrData.featuredProduct || null;
+                window._currentRelatedArticles = ssrData.related || [];
+                renderArticle(currentArticle, ssrData.related || []);
+                loadedFromSsr = true;
+            }
+        } catch (e) {}
+    }
+
+    let loadedFromApi = loadedFromSsr;
+    if (!loadedFromSsr) {
+        try {
+            const res = await fetch(`/api/articles/${encodeURIComponent(postParam)}`);
+            if (res.ok) {
+                const json = await res.json();
+                if (!localData || localTime <= (json.updatedAt || 0)) {
+                    currentArticle = json.data;
+                    currentFeaturedProduct = json.featuredProduct;
+                    window._currentRelatedArticles = json.related;
+                    renderArticle(currentArticle, json.related);
+                    loadedFromApi = true;
+                }
+            }
+        } catch (e) {
+            console.warn('API error, fallback to local content.json');
         }
-    } catch (e) {
-        console.warn('API error, fallback to local content.json');
     }
 
     if (!loadedFromApi) {
         let data = localData;
         if (!data) {
             try {
-                const resLocal = await fetch('data/content.json?_t=' + Date.now(), { cache: 'no-store' });
+                const resLocal = await fetch('/data/content.json');
                 if (resLocal.ok) data = await resLocal.json();
             } catch (e) {
                 console.error('Cannot load local data');
@@ -185,7 +207,8 @@ function renderArticle(rawArt, related) {
 
     const coverImg = document.getElementById('postCoverImg');
     if (coverImg && art.coverImage) {
-        coverImg.src = normImg(art.coverImage);
+        const normalizedCover = normImg(art.coverImage);
+        if (coverImg.getAttribute('src') !== normalizedCover) coverImg.src = normalizedCover;
         coverImg.alt = art.title;
     }
 
@@ -242,12 +265,12 @@ function renderArticle(rawArt, related) {
             const item = document.createElement('div');
             item.style.cssText = 'display:flex; gap:12px; align-items:center;';
             item.innerHTML = `
-                <img src="${normImg(r.coverImage)}" alt="${r.title}" style="width:70px; height:70px; object-fit:cover; border-radius:10px; flex-shrink:0;">
+                <img src="${normImg(r.coverImage)}" alt="" width="70" height="70" loading="lazy" decoding="async" style="width:70px; height:70px; object-fit:cover; border-radius:10px; flex-shrink:0;">
                 <div>
                     <h4 style="font-size:0.92rem; margin:0 0 4px 0; line-height:1.4;">
                         <a href="/blog/${rawR.slug || rawR.id}" style="color:#222; text-decoration:none; transition:color 0.2s;">${r.title}</a>
                     </h4>
-                    <span style="font-size:0.75rem; color:#888;"><i class="fas fa-calendar-alt"></i> ${r.publishDate}</span>
+                    <span style="font-size:0.75rem; color:#595959;"><i class="fas fa-calendar-alt"></i> ${r.publishDate}</span>
                 </div>
             `;
             relatedContainer.appendChild(item);
@@ -303,15 +326,7 @@ function setupPostEvents() {
 
     const openMiniCartBtn = document.getElementById('openMiniCartBtn');
     if (openMiniCartBtn) {
-        openMiniCartBtn.onclick = () => window.location.href = 'cart.html';
-    }
-
-    const mobileBtn = document.querySelector('.mobile-menu-btn');
-    const nav = document.querySelector('.nav');
-    if (mobileBtn && nav) {
-        mobileBtn.addEventListener('click', () => {
-            nav.classList.toggle('active');
-        });
+        openMiniCartBtn.onclick = () => window.location.href = '/cart.html';
     }
 }
 

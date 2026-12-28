@@ -39,12 +39,18 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.min.css?v=20261228">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="i18n.js"></script>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="image" href="/tai-nguyen/donut-collection.webp" fetchpriority="high">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    </noscript>
+    <script src="/i18n.min.js?v=20261228" defer></script>
 </head>
 <body class="blog-list-page">
 
@@ -52,10 +58,10 @@
     <header class="header">
         <div class="container header-container">
             <a href="index.html" class="logo" style="text-decoration:none;">
-                <img src="tai-nguyen/logo.jpg" alt="Kitten Cake Logo">
+                <img src="/tai-nguyen/logo-96.webp" alt="Kitten Cake Logo" width="42" height="42" decoding="async">
                 <span>Kitten Cake</span>
             </a>
-            <nav class="nav">
+            <nav class="nav" aria-label="Menu chính">
                 <ul class="nav-list">
                     <li><a href="index.html"><span data-i18n="nav_home">Trang chủ</span></a></li>
                     <li><a href="products.html"><span data-i18n="nav_menu">Thực đơn</span></a></li>
@@ -66,14 +72,19 @@
                 </ul>
             </nav>
             <div class="header-btn">
-                <div class="lang-switcher-wrap"></div>
-                <button class="cart-trigger-btn" id="openMiniCartBtn" title="Xem giỏ hàng">
+                <div class="lang-switcher-wrap">
+                    <div class="lang-switcher" title="Chọn ngôn ngữ / Select Language">
+                        <button type="button" class="btn-lang-toggle active" data-lang="vi" aria-label="Tiếng Việt"><span class="flag-icon">🇻🇳</span> <span class="lang-text">VI</span></button>
+                        <button type="button" class="btn-lang-toggle" data-lang="en" aria-label="English"><span class="flag-icon">🇬🇧</span> <span class="lang-text">EN</span></button>
+                    </div>
+                </div>
+                <button type="button" class="cart-trigger-btn" id="openMiniCartBtn" title="Xem giỏ hàng" aria-label="Xem giỏ hàng bánh">
                     <i class="fas fa-shopping-bag"></i>
                     <span class="cart-count-badge" id="cartCountBadge" style="display:none;">0</span>
                 </button>
                 <a href="cart.html" class="btn btn-primary"><i class="fas fa-shopping-cart"></i> <span data-i18n="nav_cart">Giỏ hàng</span></a>
             </div>
-            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            <button type="button" class="mobile-menu-btn" aria-label="Mở menu điều hướng" aria-expanded="false"><i class="fas fa-bars"></i></button>
         </div>
     </header>
 
@@ -103,25 +114,117 @@
             <!-- Category Chips & Search Bar -->
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom: 24px;">
                 <div class="category-chips-scroll" id="blogCategoryChips" style="padding:0;">
-                    <button class="category-chip active" data-category="all">
+                    <button type="button" class="category-chip active" data-category="all">
                         <i class="fas fa-newspaper"></i> <span data-i18n="blog_all_cats">Tất Cả Bài Viết</span>
                     </button>
-                    <!-- Dynamic categories -->
+                    <button type="button" class="category-chip" data-category="bcat_tips"><i class="fas fa-lightbulb"></i> Mẹo Bánh & Thưởng Thức</button>
+                    <button type="button" class="category-chip" data-category="bcat_stories"><i class="fas fa-heart"></i> Chuyện Bếp Kitten Cake</button>
+                    <button type="button" class="category-chip" data-category="bcat_promos"><i class="fas fa-bullhorn"></i> Khuyến Mãi & Ưu Đãi</button>
+                    <button type="button" class="category-chip" data-category="bcat_storage"><i class="fas fa-temperature-low"></i> Bảo Quản & Đặt Tiệc</button>
                 </div>
                 <div style="position:relative; min-width:260px;">
+                    <label for="blogSearchInput" class="sr-only">Tìm kiếm bài viết</label>
                     <input type="text" id="blogSearchInput" class="catalog-search-input" style="width:100%; padding-left:36px;" data-i18n-ph="blog_search_ph" placeholder="Tìm bài viết, mẹo bánh...">
-                    <i class="fas fa-search" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#ff9a9e;"></i>
+                    <i class="fas fa-search" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#c42058;" aria-hidden="true"></i>
                 </div>
             </div>
 
-            <!-- Featured Big Article Banner -->
-            <div id="featuredArticleBanner" style="display:none; background:#ffffff; border-radius:20px; border:1px solid #ffe3e8; overflow:hidden; box-shadow:0 8px 30px rgba(255, 154, 158, 0.18); margin-bottom: 40px;">
-                <!-- Populated by JS -->
+            <!-- Featured Big Article Banner (Pre-rendered to eliminate CLS) -->
+            <div id="featuredArticleBanner" data-slug="bi-quyet-an-donut-ngon-chuan-vi-quan-7" style="display:block; background:#ffffff; border-radius:20px; border:1px solid #ffe3e8; overflow:hidden; box-shadow:0 8px 30px rgba(255, 154, 158, 0.18); margin-bottom: 40px;">
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items:center;">
+                    <div style="height:320px; overflow:hidden;">
+                        <img src="/tai-nguyen/donut-collection.webp" alt="Bí Quyết Thưởng Thức Donut 10K Giòn Xốp Chuẩn Vị Giới Trẻ Quận 7" width="828" height="953" fetchpriority="high" decoding="async" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div style="padding: 35px 30px;">
+                        <span class="post-header-badge"><i class="fas fa-crown"></i> Bài Viết Nổi Bật</span>
+                        <h2 style="font-size:1.6rem; margin-bottom:12px; line-height:1.4;">
+                            <a href="/blog/bi-quyet-an-donut-ngon-chuan-vi-quan-7" style="color:#222; text-decoration:none;">Bí Quyết Thưởng Thức Donut 10K Giòn Xốp Chuẩn Vị Giới Trẻ Quận 7</a>
+                        </h2>
+                        <div class="blog-meta" style="margin-bottom:14px;">
+                            <span><i class="fas fa-calendar-alt"></i> 2026-10-18</span>
+                            <span><i class="fas fa-user-edit"></i> Bếp Trưởng Kitten Cake</span>
+                            <span><i class="fas fa-clock"></i> 3 phút đọc</span>
+                        </div>
+                        <p style="font-size:0.95rem; color:#595959; line-height:1.6; margin-bottom:20px;">
+                            Làm thế nào để chiếc bánh Donut giữ trọn độ mềm xốp, thơm lừng lớp sốt chocolate Bỉ khi mang về nhà? Cùng khám phá mẹo cực hay này nhé!
+                        </p>
+                        <a href="/blog/bi-quyet-an-donut-ngon-chuan-vi-quan-7" class="btn btn-primary" aria-label="Đọc tiếp: Bí Quyết Thưởng Thức Donut 10K Giòn Xốp Chuẩn Vị Giới Trẻ Quận 7" style="display:inline-flex;">
+                            Đọc tiếp bài viết <i class="fas fa-arrow-right" style="margin-left:6px;"></i>
+                        </a>
+                    </div>
+                </div>
             </div>
 
-            <!-- Articles Grid -->
+            <!-- Articles Grid (Pre-rendered to eliminate CLS) -->
             <div class="blog-grid" id="blogArticlesGrid">
-                <!-- Dynamic Article Cards -->
+                <div class="blog-card" data-slug="tart-trung-ngan-lop-bi-quyet-vo-gion-tan">
+                    <div class="blog-card-img">
+                        <a href="/blog/tart-trung-ngan-lop-bi-quyet-vo-gion-tan" aria-hidden="true" tabindex="-1">
+                            <img src="/tai-nguyen/tart-trung.webp" alt="" width="720" height="960" loading="lazy" decoding="async">
+                        </a>
+                        <span class="blog-card-category">Chuyện Bếp Kitten Cake</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar-alt"></i> 2026-10-16</span>
+                            <span><i class="fas fa-clock"></i> 4 phút đọc</span>
+                        </div>
+                        <h3 class="blog-card-title">
+                            <a href="/blog/tart-trung-ngan-lop-bi-quyet-vo-gion-tan">Tart Trứng Ngàn Lớp: Vì Sao Ai Đến Kitten Cake Cũng Phải Gọi Thử?</a>
+                        </h3>
+                        <p class="blog-card-excerpt">Câu chuyện đằng sau chiếc Tart trứng thơm lừng béo ngậy với hơn 64 lớp bột mỏng tang giòn rụm được tạo ra như thế nào.</p>
+                        <div class="blog-card-footer">
+                            <span style="font-size:0.8rem; color:#595959;"><i class="fas fa-eye"></i> 289 lượt xem</span>
+                            <a href="/blog/tart-trung-ngan-lop-bi-quyet-vo-gion-tan" class="btn-read-more" aria-label="Đọc chi tiết: Tart Trứng Ngàn Lớp">Đọc chi tiết <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card" data-slug="huong-dan-bao-quan-banh-lanh-hu-cheesecake-panna-cotta">
+                    <div class="blog-card-img">
+                        <a href="/blog/huong-dan-bao-quan-banh-lanh-hu-cheesecake-panna-cotta" aria-hidden="true" tabindex="-1">
+                            <img src="/tai-nguyen/oreo-cheesecake.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
+                        </a>
+                        <span class="blog-card-category">Bảo Quản & Đặt Tiệc</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar-alt"></i> 2026-10-14</span>
+                            <span><i class="fas fa-clock"></i> 3 phút đọc</span>
+                        </div>
+                        <h3 class="blog-card-title">
+                            <a href="/blog/huong-dan-bao-quan-banh-lanh-hu-cheesecake-panna-cotta">Hướng Dẫn Bảo Quản Bánh Lạnh Hũ: Oreo Cheesecake & Panna Cotta Đúng Cách</a>
+                        </h3>
+                        <p class="blog-card-excerpt">Bánh lạnh hũ tiện lợi mang đi làm, đi học nhưng bảo quản thế nào để kem phô mai và sốt trái cây luôn thơm ngon nhất?</p>
+                        <div class="blog-card-footer">
+                            <span style="font-size:0.8rem; color:#595959;"><i class="fas fa-eye"></i> 215 lượt xem</span>
+                            <a href="/blog/huong-dan-bao-quan-banh-lanh-hu-cheesecake-panna-cotta" class="btn-read-more" aria-label="Đọc chi tiết: Hướng Dẫn Bảo Quản Bánh Lạnh Hũ">Đọc chi tiết <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card" data-slug="uu-dai-sinh-vien-mua-5-tang-1-donut-box">
+                    <div class="blog-card-img">
+                        <a href="/blog/uu-dai-sinh-vien-mua-5-tang-1-donut-box" aria-hidden="true" tabindex="-1">
+                            <img src="/tai-nguyen/donut-box.webp" alt="" width="720" height="710" loading="lazy" decoding="async">
+                        </a>
+                        <span class="blog-card-category">Khuyến Mãi & Ưu Đãi</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar-alt"></i> 2026-10-12</span>
+                            <span><i class="fas fa-clock"></i> 2 phút đọc</span>
+                        </div>
+                        <h3 class="blog-card-title">
+                            <a href="/blog/uu-dai-sinh-vien-mua-5-tang-1-donut-box">Ưu Đãi Đặc Biệt Cho Học Sinh - Sinh Viên: Mua Combo 5 Donut Tặng Ngay 1</a>
+                        </h3>
+                        <p class="blog-card-excerpt">Chỉ 50.000đ sở hữu ngay hộp quà 6 chiếc Donut ngọt ngào bọc trong bao bì mèo Kitten Cake xinh xắn. Khám phá ngay!</p>
+                        <div class="blog-card-footer">
+                            <span style="font-size:0.8rem; color:#595959;"><i class="fas fa-eye"></i> 481 lượt xem</span>
+                            <a href="/blog/uu-dai-sinh-vien-mua-5-tang-1-donut-box" class="btn-read-more" aria-label="Đọc chi tiết: Ưu Đãi Đặc Biệt Cho Học Sinh - Sinh Viên">Đọc chi tiết <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Empty State -->
@@ -142,7 +245,7 @@
         <div class="container footer-content">
             <div class="footer-brand">
                 <div class="logo">
-                    <img src="tai-nguyen/logo.jpg" alt="Kitten Cake Logo">
+                    <img src="/tai-nguyen/logo-96.webp" alt="Kitten Cake Logo" width="42" height="42" loading="lazy" decoding="async">
                     <span>Kitten Cake</span>
                 </div>
                 <p data-i18n="footer_tagline">Tiệm bánh ngọt nhỏ xinh tại Quận 7 - Nơi gửi gắm yêu thương qua từng vị ngọt thơm lừng nướng mới mỗi ngày.</p>
@@ -165,7 +268,7 @@
                 <ul>
                     <li data-i18n="footer_weekdays">Thứ 2 - Thứ 6: 08:00 - 22:00</li>
                     <li data-i18n="footer_weekends">Thứ 7 - CN: 07:30 - 22:30</li>
-                    <li><a href="order-tracking.html" style="color:#f6416c; font-weight:700;"><i class="fas fa-search-location"></i> <span data-i18n="nav_tracking">Tra cứu đơn hàng của bạn</span></a></li>
+                    <li><a href="order-tracking.html" style="color:#ff8fa3; font-weight:700;"><i class="fas fa-search-location"></i> <span data-i18n="nav_tracking">Tra cứu đơn hàng của bạn</span></a></li>
                 </ul>
             </div>
         </div>
@@ -176,7 +279,7 @@
         </div>
     </footer>
 
-    <script src="blog.js"></script>
-    <script src="chat-widget.js"></script>
+    <script src="/blog.min.js?v=20261228" defer></script>
+    <script src="/chat-widget.min.js?v=20261228" defer></script>
 </body>
 </html>

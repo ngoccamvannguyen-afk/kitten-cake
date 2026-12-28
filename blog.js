@@ -41,10 +41,21 @@ async function initBlog() {
     }
 
     try {
-        const res = await fetch('/api/content?_t=' + Date.now(), { cache: 'no-store' });
-        if (res.ok) {
-            const json = await res.json();
-            const apiTime = json.updatedAt || 0;
+        if (!window.__KC_CONTENT_PROMISE__) {
+            window.__KC_CONTENT_PROMISE__ = fetch('/api/content')
+                .then(res => (res.ok ? res.json() : null))
+                .then(json => {
+                    if (json && json.data) {
+                        window.__KC_SITE_CONTENT__ = json.data;
+                        return { data: json.data, updatedAt: json.updatedAt };
+                    }
+                    return null;
+                })
+                .catch(() => null);
+        }
+        const json = await window.__KC_CONTENT_PROMISE__;
+        if (json && json.data) {
+            const apiTime = Number(json.updatedAt || json.data?.updatedAt) || 0;
             if (!data || apiTime >= localTime) {
                 data = json.data;
             }
@@ -55,7 +66,7 @@ async function initBlog() {
 
     if (!data) {
         try {
-            const resLocal = await fetch('data/content.json?_t=' + Date.now(), { cache: 'no-store' });
+            const resLocal = await fetch('/data/content.json');
             if (resLocal.ok) data = await resLocal.json();
         } catch (e) {
             console.error('Cannot load local data');
@@ -192,26 +203,34 @@ function renderFeaturedBanner(articles) {
     const isEn = window.KittenI18n?.getLang() === 'en';
     const rawFeatured = articles[0];
     const featured = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedArticle(rawFeatured) : rawFeatured;
+    const expectedSlug = rawFeatured.slug || rawFeatured.id;
+    const currentBannerLang = banner.getAttribute('data-lang') || 'vi';
+    // Skip re-rendering identical pre-rendered banner to prevent CLS
+    if (!isEn && currentBannerLang === 'vi' && banner.getAttribute('data-slug') === expectedSlug && banner.style.display !== 'none') {
+        return;
+    }
+    banner.setAttribute('data-slug', expectedSlug);
+    banner.setAttribute('data-lang', isEn ? 'en' : 'vi');
     banner.style.display = 'block';
     banner.innerHTML = `
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items:center;">
             <div style="height:320px; overflow:hidden;">
-                <img src="${/^(\/|https?:\/\/|data:)/i.test(featured.coverImage || '') ? featured.coverImage : '/' + String(featured.coverImage || '').replace(/^\/+/, '')}" alt="${featured.title}" style="width:100%; height:100%; object-fit:cover;">
+                <img src="${/^(\/|https?:\/\/|data:)/i.test(featured.coverImage || '') ? featured.coverImage : '/' + String(featured.coverImage || '').replace(/^\/+/, '')}" alt="${featured.title}" width="828" height="953" fetchpriority="high" decoding="async" style="width:100%; height:100%; object-fit:cover;">
             </div>
             <div style="padding: 35px 30px;">
                 <span class="post-header-badge"><i class="fas fa-crown"></i> ${isEn ? 'Featured Article' : 'Bài Viết Nổi Bật'}</span>
                 <h2 style="font-size:1.6rem; margin-bottom:12px; line-height:1.4;">
-                    <a href="/blog/${rawFeatured.slug || rawFeatured.id}" style="color:#222; text-decoration:none;">${featured.title}</a>
+                    <a href="/blog/${expectedSlug}" style="color:#222; text-decoration:none;">${featured.title}</a>
                 </h2>
                 <div class="blog-meta" style="margin-bottom:14px;">
                     <span><i class="fas fa-calendar-alt"></i> ${featured.publishDate}</span>
                     <span><i class="fas fa-user-edit"></i> ${featured.author || 'Kitten Cake'}</span>
                     <span><i class="fas fa-clock"></i> ${featured.readTime || (isEn ? '3 min read' : '3 phút đọc')}</span>
                 </div>
-                <p style="font-size:0.95rem; color:#666; line-height:1.6; margin-bottom:20px;">
+                <p style="font-size:0.95rem; color:#595959; line-height:1.6; margin-bottom:20px;">
                     ${featured.excerpt}
                 </p>
-                <a href="/blog/${rawFeatured.slug || rawFeatured.id}" class="btn btn-primary" style="display:inline-flex;">
+                <a href="/blog/${expectedSlug}" class="btn btn-primary" aria-label="${isEn ? 'Read ' : 'Đọc tiếp: '}${featured.title}" style="display:inline-flex;">
                     ${isEn ? 'Read Article' : 'Đọc tiếp bài viết'} <i class="fas fa-arrow-right" style="margin-left:6px;"></i>
                 </a>
             </div>
@@ -230,22 +249,33 @@ function renderBlogGrid(articles) {
         return;
     }
 
-    if (emptyState) emptyState.style.display = 'none';
-    grid.innerHTML = '';
-
     const isEn = window.KittenI18n?.getLang() === 'en';
     // If showing featured banner on 'all', skip first article in grid
     const isShowingBanner = (activeBlogCategory === 'all' && !currentSearchQuery.trim() && articles.length > 1);
     const displayList = isShowingBanner ? articles.slice(1) : articles;
 
+    const existingSlugs = Array.from(grid.querySelectorAll('.blog-card')).map(c => c.getAttribute('data-slug'));
+    const nextSlugs = displayList.map(a => a.slug || a.id);
+    const currentGridLang = grid.getAttribute('data-lang') || 'vi';
+    if (!isEn && currentGridLang === 'vi' && existingSlugs.length === nextSlugs.length && existingSlugs.every((s, i) => s === nextSlugs[i])) {
+        if (emptyState) emptyState.style.display = 'none';
+        return;
+    }
+    grid.setAttribute('data-lang', isEn ? 'en' : 'vi');
+
+    if (emptyState) emptyState.style.display = 'none';
+    grid.innerHTML = '';
+
     displayList.forEach(rawArt => {
         const art = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedArticle(rawArt) : rawArt;
+        const postSlug = rawArt.slug || rawArt.id;
         const card = document.createElement('div');
         card.className = 'blog-card';
+        card.setAttribute('data-slug', postSlug);
         card.innerHTML = `
             <div class="blog-card-img">
-                <a href="/blog/${rawArt.slug || rawArt.id}">
-                    <img src="${/^(\/|https?:\/\/|data:)/i.test(art.coverImage || '') ? art.coverImage : '/' + String(art.coverImage || '').replace(/^\/+/, '')}" alt="${art.title}" loading="lazy">
+                <a href="/blog/${postSlug}" aria-hidden="true" tabindex="-1">
+                    <img src="${/^(\/|https?:\/\/|data:)/i.test(art.coverImage || '') ? art.coverImage : '/' + String(art.coverImage || '').replace(/^\/+/, '')}" alt="" width="720" height="450" loading="lazy" decoding="async">
                 </a>
                 <span class="blog-card-category">${art.categoryName || (isEn ? 'Baking Tips' : 'Mẹo Bánh')}</span>
             </div>
@@ -255,14 +285,14 @@ function renderBlogGrid(articles) {
                     <span><i class="fas fa-clock"></i> ${art.readTime || (isEn ? '3 min read' : '3 phút')}</span>
                 </div>
                 <h3 class="blog-card-title">
-                    <a href="post.html?id=${rawArt.id}">${art.title}</a>
+                    <a href="/blog/${postSlug}">${art.title}</a>
                 </h3>
                 <p class="blog-card-excerpt">
                     ${art.excerpt || ''}
                 </p>
                 <div class="blog-card-footer">
-                    <span style="font-size:0.8rem; color:#888;"><i class="fas fa-eye"></i> ${art.views || 100} ${isEn ? 'views' : 'lượt xem'}</span>
-                    <a href="post.html?id=${rawArt.id}" class="btn-read-more">
+                    <span style="font-size:0.8rem; color:#595959;"><i class="fas fa-eye"></i> ${art.views || 100} ${isEn ? 'views' : 'lượt xem'}</span>
+                    <a href="/blog/${postSlug}" class="btn-read-more" aria-label="${isEn ? 'Read more: ' : 'Đọc chi tiết: '}${art.title}">
                         ${isEn ? 'Read More' : 'Đọc chi tiết'} <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
@@ -287,15 +317,7 @@ function setupBlogEvents() {
 
     const openMiniCartBtn = document.getElementById('openMiniCartBtn');
     if (openMiniCartBtn) {
-        openMiniCartBtn.onclick = () => window.location.href = 'cart.html';
-    }
-
-    const mobileBtn = document.querySelector('.mobile-menu-btn');
-    const nav = document.querySelector('.nav');
-    if (mobileBtn && nav) {
-        mobileBtn.addEventListener('click', () => {
-            nav.classList.toggle('active');
-        });
+        openMiniCartBtn.onclick = () => window.location.href = '/cart.html';
     }
 
     window.addEventListener('languageChanged', () => {

@@ -17,14 +17,14 @@ const FALLBACK_ITEMS = [
         isFeatured: true,
         badge: "Best Seller • Món Chính",
         description: "Món bánh chủ đạo nướng tươi mỗi ngày, ruột mềm xốp phủ socola Bỉ, cốm cầu vồng, dâu tây hoặc matcha ngọt dịu.",
-        image: "tai-nguyen/donut-collection-1791974653397.jpg",
+        image: "/tai-nguyen/donut-collection.webp",
         status: "active",
         inStock: true,
         flavors: [
-            { name: "Vị Choco", image: "tai-nguyen/donut-choco.jpg" },
-            { name: "Vị Vani", image: "tai-nguyen/donut-vani.jpg" },
-            { name: "Vị Matcha", image: "tai-nguyen/donut-matcha.jpg" },
-            { name: "Vị Dâu", image: "tai-nguyen/donut-dau.jpg" }
+            { name: "Vị Choco", image: "/tai-nguyen/donut-choco.webp" },
+            { name: "Vị Vani", image: "/tai-nguyen/donut-vani.webp" },
+            { name: "Vị Matcha", image: "/tai-nguyen/donut-matcha.webp" },
+            { name: "Vị Dâu", image: "/tai-nguyen/donut-dau.webp" }
         ],
         details: {
             shelfLife: "Dùng ngon nhất trong ngày hoặc 2 ngày ngăn mát tủ lạnh.",
@@ -44,11 +44,11 @@ const FALLBACK_ITEMS = [
         isFeatured: true,
         badge: "Vỏ Ngàn Lớp",
         description: "Lớp vỏ ngàn lớp giòn tan rụm kết hợp cùng nhân kem trứng sữa nướng xém mặt thơm lừng béo ngậy chuẩn vị Hồng Kông.",
-        image: "tai-nguyen/tart-trung.jpg",
+        image: "/tai-nguyen/tart-trung.webp",
         status: "active",
         inStock: true,
         flavors: [
-            { name: "Tart Trứng Truyền Thống", image: "tai-nguyen/tart-trung.jpg" }
+            { name: "Tart Trứng Truyền Thống", image: "/tai-nguyen/tart-trung.webp" }
         ],
         details: {
             shelfLife: "Ngon nhất khi ăn nóng trong ngày; bảo quản ngăn mát 2 ngày, làm nóng lại bằng nồi chiên không dầu 3 phút.",
@@ -68,11 +68,11 @@ const FALLBACK_ITEMS = [
         isFeatured: true,
         badge: "Yêu Thích",
         description: "Sự kết hợp hoàn hảo giữa cream cheese béo ngậy chua dịu và vụn bánh quy Oreo giòn rụm, đóng hũ sạch sẽ tiện lợi.",
-        image: "tai-nguyen/oreo-cheesecake.jpg",
+        image: "/tai-nguyen/oreo-cheesecake.webp",
         status: "active",
         inStock: true,
         flavors: [
-            { name: "Oreo Vụn Giòn", image: "tai-nguyen/oreo-cheesecake.jpg" }
+            { name: "Oreo Vụn Giòn", image: "/tai-nguyen/oreo-cheesecake.webp" }
         ],
         details: {
             shelfLife: "Bảo quản ngăn mát từ 3 - 5 ngày. Dùng lạnh trực tiếp.",
@@ -92,13 +92,13 @@ const FALLBACK_ITEMS = [
         isFeatured: false,
         badge: "Thanh Mát",
         description: "Món tráng miệng thanh mát từ nước Ý, pudding sữa mềm mịn tan ngay trên đầu lưỡi cùng sốt mứt trái cây chua ngọt.",
-        image: "tai-nguyen/panna-cotta.jpg",
+        image: "/tai-nguyen/panna-cotta.webp",
         status: "active",
         inStock: true,
         flavors: [
-            { name: "Sốt Dâu Tây Tươi", image: "tai-nguyen/panna-cotta.jpg" },
-            { name: "Sốt Chanh Dây Chua Ngọt", image: "tai-nguyen/panna-cotta.jpg" },
-            { name: "Sốt Kiwi Xanh", image: "tai-nguyen/panna-cotta.jpg" }
+            { name: "Sốt Dâu Tây Tươi", image: "/tai-nguyen/panna-cotta.webp" },
+            { name: "Sốt Chanh Dây Chua Ngọt", image: "/tai-nguyen/panna-cotta.webp" },
+            { name: "Sốt Kiwi Xanh", image: "/tai-nguyen/panna-cotta.webp" }
         ],
         details: {
             shelfLife: "Dùng lạnh, bảo quản ngăn mát tủ lạnh trong 3 ngày.",
@@ -118,11 +118,11 @@ const FALLBACK_ITEMS = [
         isFeatured: true,
         badge: "Mua 5 Tặng 1",
         description: "Hộp quà tặng mèo Kitten Cake siêu cưng gồm 6 chiếc Donut đủ vị (Choco, Vani, Dâu tây, Matcha, Hạnh nhân). Tặng kèm thiệp nhỏ!",
-        image: "tai-nguyen/donut-box.jpg",
+        image: "/tai-nguyen/donut-box.webp",
         status: "active",
         inStock: true,
         flavors: [
-            { name: "Set Mix 6 Vị Đầy Đủ", image: "tai-nguyen/donut-box.jpg" }
+            { name: "Set Mix 6 Vị Đầy Đủ", image: "/tai-nguyen/donut-box.webp" }
         ],
         details: {
             shelfLife: "Dùng trong 24h - 48h. Thích hợp mang tặng bạn bè, người yêu, sinh nhật.",
@@ -142,11 +142,11 @@ const FALLBACK_ITEMS = [
         isFeatured: false,
         badge: "Tiết Kiệm",
         description: "Set 4 chiếc Tart trứng nướng nóng hổi đóng hộp sang trọng, giòn tan ngàn lớp cho bữa xế văn phòng ấm áp.",
-        image: "tai-nguyen/tart-trung.jpg",
+        image: "/tai-nguyen/tart-trung.webp",
         status: "active",
         inStock: true,
         flavors: [
-            { name: "Hộp 4 Chiếc Tiêu Chuẩn", image: "tai-nguyen/tart-trung.jpg" }
+            { name: "Hộp 4 Chiếc Tiêu Chuẩn", image: "/tai-nguyen/tart-trung.webp" }
         ],
         details: {
             shelfLife: "Ăn ngon nhất khi còn ấm giòn trong ngày.",
@@ -162,9 +162,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
 let currentProduct = null;
 let selectedFlavor = 'Vị Choco';
-let selectedFlavorImage = 'tai-nguyen/donut-choco.jpg';
+let selectedFlavorImage = '/tai-nguyen/donut-choco.webp';
 let selectedToppings = [];
 let currentQuantity = 1;
+let isInitialProductRender = true;
+
+function applyFooterContactData(g) {
+    if (!g) return;
+    const contactList = document.querySelectorAll('.footer-links')[0];
+    if (contactList) {
+        const items = contactList.querySelectorAll('li');
+        if (items[0] && g.address) items[0].innerHTML = `<i class="fas fa-map-marker-alt"></i> ${g.address}`;
+        if (items[1] && g.hotline) items[1].innerHTML = `<i class="fas fa-phone-alt"></i> Hotline: <a href="tel:${g.hotline}" style="color:inherit; text-decoration:none;">${g.hotline}</a>`;
+        if (items[2] && g.email) items[2].innerHTML = `<i class="fas fa-envelope"></i> Email: <a href="mailto:${g.email}" style="color:inherit; text-decoration:none;">${g.email}</a>`;
+    }
+}
+
+function getThumbFlavorImg(url) {
+    const normalized = normImg(url);
+    const miniMatch = normalized.match(/^\/tai-nguyen\/(donut-(?:choco|vani|dau|matcha))\.webp$/i);
+    if (miniMatch) return `/tai-nguyen/${miniMatch[1]}-80.webp`;
+    return normalized;
+}
 
 async function initProductPage() {
     const urlParams = new URLSearchParams(window.location.search);
@@ -173,8 +192,21 @@ async function initProductPage() {
 
     let productData = null;
     let relatedProducts = [];
+    let ssrData = null;
     let localData = null;
     let localTime = 0;
+
+    // 1. Read embedded SSR JSON payload (eliminates extra API fetches on initial load)
+    const ssrEl = document.getElementById('ssrInitialData');
+    if (ssrEl && ssrEl.textContent) {
+        try {
+            ssrData = JSON.parse(ssrEl.textContent);
+            if (ssrData && ssrData.general) {
+                window.__KC_SITE_CONTENT__ = { general: ssrData.general };
+                applyFooterContactData(ssrData.general);
+            }
+        } catch (e) {}
+    }
 
     try {
         const raw = localStorage.getItem('kitten_site_data');
@@ -190,25 +222,37 @@ async function initProductPage() {
         }
     } catch (e) {}
 
-    try {
-        const res = await fetch(`/api/products/${encodeURIComponent(productId)}?_t=${Date.now()}`);
-        if (res.ok) {
-            const json = await res.json();
-            if (json.success && json.data) {
-                const apiTime = Number(json.data.updatedAt) || 0;
-                if (!localData || apiTime >= localTime) {
-                    productData = json.data;
-                    relatedProducts = json.related || [];
+    const ssrTime = Number(ssrData?.updatedAt) || 0;
+    const ssrMatchesProduct = ssrData && ssrData.product && (ssrData.product.id === productId || ssrData.product.slug === productId);
+    let loadedFromSsr = false;
+
+    if (ssrMatchesProduct && (!localData || ssrTime >= localTime)) {
+        productData = ssrData.product;
+        relatedProducts = Array.isArray(ssrData.related) ? ssrData.related : [];
+        loadedFromSsr = true;
+    }
+
+    if (!loadedFromSsr) {
+        try {
+            const res = await fetch(`/api/products/${encodeURIComponent(productId)}`);
+            if (res.ok) {
+                const json = await res.json();
+                if (json.success && json.data) {
+                    const apiTime = Number(json.data.updatedAt) || 0;
+                    if (!localData || apiTime >= localTime) {
+                        productData = json.data;
+                        relatedProducts = json.related || [];
+                    }
                 }
             }
+        } catch (e) {
+            console.warn('API /api/products/:id không phản hồi, thử tải từ content.json/localStorage...');
         }
-    } catch (e) {
-        console.warn('API /api/products/:id không phản hồi, thử tải từ content.json/localStorage...');
     }
 
     if (!productData) {
         try {
-            const resContent = await fetch(`/data/content.json?_t=${Date.now()}`);
+            const resContent = await fetch('/data/content.json');
             if (resContent.ok) {
                 const data = await resContent.json();
                 const items = data?.menu?.items || [];
@@ -231,7 +275,9 @@ async function initProductPage() {
         renderRelatedProducts(relatedProducts);
         setupTabs();
         setupEvents();
-        syncFooterContact();
+        if (!ssrData || !ssrData.general) {
+            syncFooterContact();
+        }
     }
 
     // Lắng nghe cập nhật từ tab admin
@@ -253,18 +299,13 @@ async function initProductPage() {
 
 async function syncFooterContact() {
     try {
-        const res = await fetch(`/api/content?_t=${Date.now()}`);
+        const res = await fetch('/api/content');
         if (res.ok) {
             const json = await res.json();
             const g = json?.data?.general;
             if (g) {
-                const contactList = document.querySelectorAll('.footer-links')[0];
-                if (contactList) {
-                    const items = contactList.querySelectorAll('li');
-                    if (items[0] && g.address) items[0].innerHTML = `<i class="fas fa-map-marker-alt"></i> ${g.address}`;
-                    if (items[1] && g.hotline) items[1].innerHTML = `<i class="fas fa-phone-alt"></i> Hotline: <a href="tel:${g.hotline}" style="color:inherit; text-decoration:none;">${g.hotline}</a>`;
-                    if (items[2] && g.email) items[2].innerHTML = `<i class="fas fa-envelope"></i> Email: <a href="mailto:${g.email}" style="color:inherit; text-decoration:none;">${g.email}</a>`;
-                }
+                window.__KC_SITE_CONTENT__ = json.data;
+                applyFooterContactData(g);
             }
         }
     } catch (e) {}
@@ -349,10 +390,14 @@ function renderProductDetails(rawProduct) {
 
     const gallery = ((product.gallery && product.gallery.length > 0)
         ? product.gallery
-        : [product.image || 'tai-nguyen/donut-choco.jpg']).map(normImg);
+        : [product.image || '/tai-nguyen/donut-collection.webp']).map(normImg);
 
     if (mainImg) {
-        mainImg.src = gallery[0];
+        const curSrc = mainImg.getAttribute('src') || '';
+        const targetSrc = gallery[0];
+        if (!curSrc || curSrc !== targetSrc) {
+            mainImg.src = targetSrc;
+        }
         mainImg.alt = product.name;
     }
 
@@ -362,7 +407,7 @@ function renderProductDetails(rawProduct) {
             const thumb = document.createElement('div');
             thumb.className = `pdp-thumb-item ${index === 0 ? 'active' : ''}`;
             thumb.setAttribute('data-img', imgUrl);
-            thumb.innerHTML = `<img src="${normImg(imgUrl)}" alt="${product.name} ${index + 1}">`;
+            thumb.innerHTML = `<img src="${normImg(imgUrl)}" alt="" width="76" height="76" loading="lazy" decoding="async">`;
             thumb.addEventListener('click', () => {
                 selectMainImage(imgUrl);
             });
@@ -371,9 +416,10 @@ function renderProductDetails(rawProduct) {
     }
 
     function selectMainImage(imgUrl) {
-        if (mainImg) mainImg.src = normImg(imgUrl);
+        const normalized = normImg(imgUrl);
+        if (mainImg && mainImg.getAttribute('src') !== normalized) mainImg.src = normalized;
         document.querySelectorAll('.pdp-thumb-item').forEach(t => {
-            t.classList.toggle('active', t.getAttribute('data-img') === imgUrl);
+            t.classList.toggle('active', t.getAttribute('data-img') === normalized);
         });
     }
 
@@ -382,28 +428,28 @@ function renderProductDetails(rawProduct) {
     const flavorDisplay = document.getElementById('selectedFlavorName');
 
     const defaultFlavors = [
-        { name: 'Vị Choco', image: 'tai-nguyen/donut-choco.jpg' },
-        { name: 'Vị Vani', image: 'tai-nguyen/donut-vani.jpg' },
-        { name: 'Vị Matcha', image: 'tai-nguyen/donut-matcha.jpg' },
-        { name: 'Vị Dâu', image: 'tai-nguyen/donut-dau.jpg' }
+        { name: 'Vị Choco', image: '/tai-nguyen/donut-choco.webp' },
+        { name: 'Vị Vani', image: '/tai-nguyen/donut-vani.webp' },
+        { name: 'Vị Matcha', image: '/tai-nguyen/donut-matcha.webp' },
+        { name: 'Vị Dâu', image: '/tai-nguyen/donut-dau.webp' }
     ];
 
     const rawFlavors = (product.flavors && product.flavors.length > 0)
         ? product.flavors
         : defaultFlavors;
 
-    // Chuẩn hóa định dạng mảng object { name, image }
+    // Chuẩn hóa định dạng mảng object { name, image } với đường dẫn root-relative
     const flavors = rawFlavors.map(f => {
         if (typeof f === 'string') {
             const fLower = f.toLowerCase();
-            let img = 'tai-nguyen/donut-choco.jpg';
-            if (fLower.includes('trắng') || fLower.includes('white') || fLower.includes('vani')) img = 'tai-nguyen/donut-vani.jpg';
-            else if (fLower.includes('matcha')) img = 'tai-nguyen/donut-matcha.jpg';
-            else if (fLower.includes('dâu')) img = 'tai-nguyen/donut-dau.jpg';
-            else if (fLower.includes('choco')) img = 'tai-nguyen/donut-choco.jpg';
+            let img = '/tai-nguyen/donut-choco.webp';
+            if (fLower.includes('trắng') || fLower.includes('white') || fLower.includes('vani')) img = '/tai-nguyen/donut-vani.webp';
+            else if (fLower.includes('matcha')) img = '/tai-nguyen/donut-matcha.webp';
+            else if (fLower.includes('dâu')) img = '/tai-nguyen/donut-dau.webp';
+            else if (fLower.includes('choco')) img = '/tai-nguyen/donut-choco.webp';
             return { name: f, image: img };
         }
-        return f;
+        return { ...f, image: normImg(f.image) };
     });
 
     function getFlavorDisplayName(name) {
@@ -429,9 +475,13 @@ function renderProductDetails(rawProduct) {
     }
 
     selectedFlavor = flavors[0].name;
-    selectedFlavorImage = flavors[0].image || gallery[0];
+    selectedFlavorImage = normImg(flavors[0].image || gallery[0]);
     if (flavorDisplay) flavorDisplay.textContent = getFlavorDisplayName(selectedFlavor);
-    selectMainImage(selectedFlavorImage);
+    // Keep SSR hero image on initial render to prevent double image download for LCP
+    if (!isInitialProductRender) {
+        selectMainImage(selectedFlavorImage);
+    }
+    isInitialProductRender = false;
 
     if (flavorContainer) {
         flavorContainer.innerHTML = '';
@@ -441,9 +491,11 @@ function renderProductDetails(rawProduct) {
             pill.className = `flavor-pill visual-pill ${index === 0 ? 'active' : ''}`;
 
             const displayName = getFlavorDisplayName(flavorObj.name);
+            const normalizedFlavorImg = normImg(flavorObj.image);
+            const thumbFlavorImg = getThumbFlavorImg(normalizedFlavorImg);
 
             pill.innerHTML = `
-                <img src="${flavorObj.image}" alt="${displayName}" class="flavor-mini-thumb">
+                <img src="${thumbFlavorImg}" alt="" class="flavor-mini-thumb" width="32" height="32" decoding="async">
                 <span>${displayName}</span>
                 <i class="fas fa-check checkmark"></i>
             `;
@@ -452,11 +504,11 @@ function renderProductDetails(rawProduct) {
                 document.querySelectorAll('.flavor-pill').forEach(p => p.classList.remove('active'));
                 pill.classList.add('active');
                 selectedFlavor = flavorObj.name;
-                selectedFlavorImage = flavorObj.image;
+                selectedFlavorImage = normalizedFlavorImg;
                 if (flavorDisplay) flavorDisplay.textContent = getFlavorDisplayName(flavorObj.name);
 
                 // Tự động chuyển đổi hình ảnh minh họa tương ứng với vị đã chọn
-                selectMainImage(flavorObj.image);
+                selectMainImage(normalizedFlavorImg);
             });
 
             flavorContainer.appendChild(pill);
@@ -638,7 +690,7 @@ function setupEvents() {
                 price: finalUnitPrice,
                 flavor: selectedFlavor,
                 toppings: [...selectedToppings],
-                image: selectedFlavorImage || currentProduct.image || 'tai-nguyen/donut-choco.jpg',
+                image: normImg(selectedFlavorImage || currentProduct.image || '/tai-nguyen/donut-choco.webp'),
                 quantity: currentQuantity,
                 isPreOrder: isPreOrder
             }, true);
@@ -663,20 +715,12 @@ function setupEvents() {
                 price: finalUnitPrice,
                 flavor: selectedFlavor,
                 toppings: [...selectedToppings],
-                image: selectedFlavorImage || currentProduct.image || 'tai-nguyen/donut-choco.jpg',
+                image: normImg(selectedFlavorImage || currentProduct.image || '/tai-nguyen/donut-choco.webp'),
                 quantity: currentQuantity,
                 isPreOrder: isPreOrder
             }, false);
 
-            window.location.href = 'cart.html';
-        });
-    }
-
-    // Mobile nav toggle
-    const mobBtn = document.querySelector('.mobile-menu-btn');
-    if (mobBtn) {
-        mobBtn.addEventListener('click', () => {
-            document.querySelector('.nav-list').classList.toggle('active');
+            window.location.href = '/cart.html';
         });
     }
 }
@@ -726,8 +770,8 @@ function renderRelatedProducts(products) {
         card.innerHTML = `
             ${item.badge ? `<span class="hot-badge"><i class="fas fa-fire"></i> ${item.badge}</span>` : ''}
             <div class="menu-img">
-                <a href="/san-pham/${rawItem.slug || rawItem.id}">
-                    <img src="${normImg(item.image)}" alt="${item.name}">
+                <a href="/san-pham/${rawItem.slug || rawItem.id}" aria-hidden="true" tabindex="-1">
+                    <img src="${normImg(item.image)}" alt="" width="720" height="720" loading="lazy" decoding="async">
                 </a>
             </div>
             <div class="menu-info">
@@ -740,7 +784,7 @@ function renderRelatedProducts(products) {
                         <span class="menu-price-subtext">${subtext}</span>
                     </div>
                     <div class="menu-card-actions">
-                        <a href="/san-pham/${rawItem.slug || rawItem.id}" class="menu-order-btn btn-view-detail" title="${isEn ? 'View Cake Details' : 'Xem chi tiết bánh'}">
+                        <a href="/san-pham/${rawItem.slug || rawItem.id}" class="menu-order-btn btn-view-detail" aria-label="${isEn ? 'View details for ' : 'Xem chi tiết '}${item.name}" title="${isEn ? 'View Cake Details' : 'Xem chi tiết bánh'}">
                             <i class="fas fa-eye"></i> ${isEn ? 'Details' : 'Chi tiết'}
                         </a>
                         ${(rawItem.stockStatus === 'pre_order' || rawItem.isPreOrder) ? `

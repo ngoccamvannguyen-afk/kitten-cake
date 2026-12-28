@@ -10,35 +10,79 @@
         facebook: 'https://www.facebook.com/profile.php?id=61594490844705',
         messenger: 'https://m.me/61594490844705',
         zalo: 'https://zalo.me/0898575717',
-        logo: '/tai-nguyen/logo.jpg'
+        logo: '/tai-nguyen/logo-96.webp'
     };
 
-    // Tự động nạp thông tin hotline & mạng xã hội từ /api/content nếu có
-    fetch('/api/content')
-        .then(res => res.json())
-        .then(payload => {
-            const content = payload && payload.data ? payload.data : payload;
-            if (content && content.general) {
-                const g = content.general;
-                if (g.hotline) {
-                    siteContact.hotline = g.hotline.replace(/\s+/g, '');
-                    siteContact.hotlineFormatted = g.hotline;
-                    siteContact.zalo = `https://zalo.me/${siteContact.hotline}`;
-                }
-                if (g.socialLinks && g.socialLinks.facebook) {
-                    siteContact.facebook = g.socialLinks.facebook;
-                    const match = g.socialLinks.facebook.match(/id=(\d+)/);
-                    if (match) {
-                        siteContact.messenger = `https://m.me/${match[1]}`;
-                    }
-                }
-                if (g.logo) {
-                    siteContact.logo = /^(\/|https?:\/\/|data:)/i.test(g.logo) ? g.logo : '/' + String(g.logo).replace(/^\/+/, '');
-                }
-                updateWidgetLinks();
+    let contactLoaded = false;
+
+    function applyContactFromContent(content) {
+        if (!content || !content.general) return false;
+        const g = content.general;
+        if (g.hotline) {
+            siteContact.hotline = String(g.hotline).replace(/\s+/g, '');
+            siteContact.hotlineFormatted = g.hotline;
+            siteContact.zalo = `https://zalo.me/${siteContact.hotline}`;
+        }
+        if (g.socialLinks && g.socialLinks.facebook) {
+            siteContact.facebook = g.socialLinks.facebook;
+            const match = g.socialLinks.facebook.match(/id=(\d+)/);
+            if (match) {
+                siteContact.messenger = `https://m.me/${match[1]}`;
             }
-        })
-        .catch(() => {});
+        }
+        if (g.logo) {
+            siteContact.logo = /^(\/|https?:\/\/|data:)/i.test(g.logo) ? g.logo : '/' + String(g.logo).replace(/^\/+/, '');
+        }
+        contactLoaded = true;
+        updateWidgetLinks();
+        return true;
+    }
+
+    function readAvailableSiteContent() {
+        if (window.__KC_SITE_CONTENT__) return window.__KC_SITE_CONTENT__;
+        const ssrEl = document.getElementById('ssrInitialData');
+        if (ssrEl && ssrEl.textContent) {
+            try {
+                const parsed = JSON.parse(ssrEl.textContent);
+                if (parsed && parsed.general) return { general: parsed.general };
+            } catch (e) {}
+        }
+        try {
+            const raw = localStorage.getItem('kitten_site_data');
+            if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return null;
+    }
+
+    function ensureContactLoaded() {
+        if (contactLoaded) return;
+        const existing = readAvailableSiteContent();
+        if (existing && applyContactFromContent(existing)) return;
+        if (window.__KC_CONTENT_PROMISE__ && typeof window.__KC_CONTENT_PROMISE__.then === 'function') {
+            window.__KC_CONTENT_PROMISE__.then(data => {
+                if (data) applyContactFromContent(data);
+            }).catch(() => {});
+            return;
+        }
+        contactLoaded = true;
+        fetch('/api/content')
+            .then(res => res.json())
+            .then(payload => {
+                const content = payload && payload.data ? payload.data : payload;
+                if (content) {
+                    window.__KC_SITE_CONTENT__ = window.__KC_SITE_CONTENT__ || content;
+                    applyContactFromContent(content);
+                }
+            })
+            .catch(() => {});
+    }
+
+    // Reuse already available site content on load; avoid duplicate /api/content fetch
+    const initialContent = readAvailableSiteContent();
+    if (initialContent) applyContactFromContent(initialContent);
+    else if (window.__KC_CONTENT_PROMISE__) {
+        window.__KC_CONTENT_PROMISE__.then(data => { if (data) applyContactFromContent(data); }).catch(() => {});
+    }
 
     function isEnglish() {
         return window.KittenI18n && typeof window.KittenI18n.getLang === 'function' && window.KittenI18n.getLang() === 'en';
@@ -66,13 +110,13 @@
                 display: flex;
                 align-items: center;
                 gap: 10px;
-                background: linear-gradient(135deg, #ff6584 0%, #ff4757 100%);
+                background: linear-gradient(135deg, #c42058 0%, #d6336c 100%);
                 color: #ffffff;
                 border: none;
                 padding: 12px 22px;
                 border-radius: 50px;
                 cursor: pointer;
-                box-shadow: 0 8px 24px rgba(255, 71, 87, 0.45);
+                box-shadow: 0 8px 24px rgba(196, 32, 88, 0.38);
                 transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
                 text-decoration: none;
                 user-select: none;
@@ -105,14 +149,23 @@
                 background-color: #2ed573;
                 border-radius: 50%;
                 border: 2px solid #ffffff;
-                box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.7);
+            }
+
+            .kc-chat-badge-pulse::after {
+                content: '';
+                position: absolute;
+                inset: -2px;
+                border-radius: 50%;
+                background-color: rgba(46, 213, 115, 0.65);
+                pointer-events: none;
                 animation: kcChatPulse 2s infinite;
+                will-change: transform, opacity;
             }
 
             @keyframes kcChatPulse {
-                0% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.7); }
-                70% { box-shadow: 0 0 0 7px rgba(46, 213, 115, 0); }
-                100% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0); }
+                0% { transform: scale(1); opacity: 0.75; }
+                70% { transform: scale(2.4); opacity: 0; }
+                100% { transform: scale(1); opacity: 0; }
             }
 
             .kc-chat-btn-text {
@@ -366,7 +419,7 @@
             <div class="kc-chat-popover" id="kcChatPopover" aria-hidden="true">
                 <div class="kc-chat-header">
                     <div class="kc-chat-brand-info">
-                        <img src="${siteContact.logo}" alt="Logo Kitten Cake" class="kc-chat-avatar" id="kcChatAvatar">
+                        <img src="${siteContact.logo}" alt="Logo Kitten Cake" class="kc-chat-avatar" id="kcChatAvatar" width="40" height="40" loading="lazy" decoding="async">
                         <div>
                             <h4 class="kc-chat-brand-title">Kitten Cake Bakery</h4>
                             <span class="kc-chat-brand-status">
@@ -446,6 +499,7 @@
             const shouldOpen = typeof show === 'boolean' ? show : !isActive;
 
             if (shouldOpen) {
+                ensureContactLoaded();
                 popover.classList.add('active');
                 popover.setAttribute('aria-hidden', 'false');
                 setTimeout(() => {

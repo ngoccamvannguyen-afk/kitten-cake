@@ -57,15 +57,6 @@ function initTracking() {
         if (input) input.value = queryParam;
         executeTracking(queryParam);
     }
-
-    // Mobile nav toggle
-    const mobileBtn = document.querySelector('.mobile-menu-btn');
-    const nav = document.querySelector('.nav');
-    if (mobileBtn && nav) {
-        mobileBtn.addEventListener('click', () => {
-            nav.classList.toggle('active');
-        });
-    }
 }
 
 async function executeTracking(query) {
@@ -189,7 +180,7 @@ function renderTrackingOrders(orders, container) {
                 itemsHtml += `
                     <tr>
                         <td style="padding:10px; display:flex; align-items:center; gap:10px;">
-                            <img src="${it.image || 'tai-nguyen/donut-signature.jpg'}" alt="${prodName}" style="width:48px; height:48px; object-fit:cover; border-radius:8px;">
+                            <img src="${it.image || '/tai-nguyen/donut-signature.webp'}" alt="${prodName}" style="width:48px; height:48px; object-fit:cover; border-radius:8px;">
                             <div>
                                 <strong style="display:block; font-size:0.92rem; color:#222;">${prodName}</strong>
                                 <span style="font-size:0.8rem; color:#888;">${flavorName}</span>

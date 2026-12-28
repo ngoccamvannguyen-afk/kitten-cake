@@ -51,7 +51,7 @@
                     basePrice: Number(item.basePrice) || Number(item.price) || 10000,
                     flavor: flavor,
                     toppings: toppings,
-                    image: item.image || 'tai-nguyen/donut-choco.jpg',
+                    image: item.image || '/tai-nguyen/donut-choco.webp',
                     quantity: quantity
                 });
             }
@@ -238,14 +238,17 @@
             }
 
             if (emptyEl) emptyEl.style.display = 'none';
-            if (contentEl) contentEl.style.display = 'flex';
+            if (contentEl) {
+                contentEl.style.display = 'flex';
+                contentEl.style.flexDirection = 'column';
+            }
 
             if (subtotalEl) {
                 if (promo.discountAmount > 0) {
                     const finalSub = Math.max(0, subtotal - promo.discountAmount);
                     subtotalEl.innerHTML = `
                         <span style="color:var(--accent-color); font-weight:800;">${formatVNCurrency(finalSub)}</span>
-                        <del style="font-size:0.85rem; color:#a4b0be; margin-left:6px; font-weight:normal;">${formatVNCurrency(subtotal)}</del>
+                        <del style="font-size:0.85rem; color:#595959; margin-left:6px; font-weight:normal;">${formatVNCurrency(subtotal)}</del>
                     `;
                 } else {
                     subtotalEl.textContent = formatVNCurrency(subtotal);

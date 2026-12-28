@@ -1464,16 +1464,21 @@
             }
 
             targets.forEach(container => {
-                container.innerHTML = `
-                    <div class="lang-switcher" title="Chọn ngôn ngữ / Select Language">
-                        <button type="button" class="btn-lang-toggle ${currentLang === 'vi' ? 'active' : ''}" data-lang="vi" aria-label="Tiếng Việt">
-                            <span class="flag-icon">🇻🇳</span> <span class="lang-text">VI</span>
-                        </button>
-                        <button type="button" class="btn-lang-toggle ${currentLang === 'en' ? 'active' : ''}" data-lang="en" aria-label="English">
-                            <span class="flag-icon">🇬🇧</span> <span class="lang-text">EN</span>
-                        </button>
-                    </div>
-                `;
+                // Keep pre-rendered switcher markup intact to avoid header CLS
+                if (!container.querySelector('.lang-switcher')) {
+                    container.innerHTML = `
+                        <div class="lang-switcher" title="Chọn ngôn ngữ / Select Language">
+                            <button type="button" class="btn-lang-toggle ${currentLang === 'vi' ? 'active' : ''}" data-lang="vi" aria-label="Tiếng Việt">
+                                <span class="flag-icon">🇻🇳</span> <span class="lang-text">VI</span>
+                            </button>
+                            <button type="button" class="btn-lang-toggle ${currentLang === 'en' ? 'active' : ''}" data-lang="en" aria-label="English">
+                                <span class="flag-icon">🇬🇧</span> <span class="lang-text">EN</span>
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    this.updateSwitcherButtons(currentLang);
+                }
             });
 
             // Gắn sự kiện click đổi ngôn ngữ & mở mobile menu
@@ -1490,10 +1495,11 @@
                 const mobBtn = e.target.closest('.mobile-menu-btn');
                 const navList = document.querySelector('.nav-list');
                 if (mobBtn && navList) {
-                    navList.classList.toggle('active');
+                    const isOpen = navList.classList.toggle('active');
+                    mobBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
                     const icon = mobBtn.querySelector('i');
                     if (icon) {
-                        if (navList.classList.contains('active')) {
+                        if (isOpen) {
                             icon.classList.remove('fa-bars');
                             icon.classList.add('fa-times');
                         } else {
@@ -1509,6 +1515,8 @@
                     const navList = document.querySelector('.nav-list');
                     if (navList && navList.classList.contains('active')) {
                         navList.classList.remove('active');
+                        const mBtn = document.querySelector('.mobile-menu-btn');
+                        if (mBtn) mBtn.setAttribute('aria-expanded', 'false');
                         const icon = document.querySelector('.mobile-menu-btn i');
                         if (icon) {
                             icon.classList.remove('fa-times');

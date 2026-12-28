@@ -2,7 +2,7 @@
   "general": {
     "siteTitle": "Kitten Cake - Tiệm Bánh Ngọt Nhỏ Xinh Quận 7",
     "brandName": "Kitten Cake",
-    "logo": "tai-nguyen/logo.jpg",
+    "logo": "/tai-nguyen/logo-96.webp",
     "brandTagline": "Tiệm bánh ngọt nhỏ xinh tại Quận 7 - Nơi gửi gắm yêu thương qua từng vị ngọt.",
     "hotline": "0898575717",
     "address": "Quận 7, TP. Hồ Chí Minh",
@@ -31,7 +31,7 @@
     "bankName": "VPBank (Ngân hàng TMCP Việt Nam Thịnh Vượng)",
     "accountNumber": "1821004654",
     "accountName": "NGUYEN NGOC CAM VAN",
-    "qrImage": "tai-nguyen/qr-vpbank.png",
+    "qrImage": "/tai-nguyen/qr-vpbank.webp",
     "paypalUrl": "https://www.paypal.com/paypalme/emmeoVN",
     "paypalUser": "emmeoVN"
   },
@@ -91,7 +91,7 @@
     "titleHighlight": "Đồng Giá Chỉ 10K",
     "description": "Khám phá thế giới bánh ngọt tươi ngon tại <strong>Kitten Cake</strong> giữa lòng Quận 7. Bánh tươi mềm xốp nướng mới mỗi sáng, ngập tràn vị ngọt ngào chỉ từ <strong>10.000đ/chiếc</strong>!",
     "badgeText": "Donut Signature 10K",
-    "image": "tai-nguyen/donut-collection-1791974653397.jpg",
+    "image": "/tai-nguyen/donut-collection.webp",
     "btnPrimaryText": "Khám Phá Menu Bánh",
     "btnPrimaryLink": "products.html",
     "btnOutlineText": "Chỉ đường tới tiệm",
@@ -99,7 +99,7 @@
   },
   "brandStrip": {
     "enabled": true,
-    "image": "tai-nguyen/cover-banner.png",
+    "image": "/tai-nguyen/cover-banner.webp",
     "alt": "Kitten Cake - Bánh ngọt cho những khoảnh khắc thêm đáng yêu"
   },
   "menu": {
@@ -120,26 +120,26 @@
         "isFeatured": true,
         "badge": "Best Seller • Món Chính",
         "description": "Món bánh chủ đạo nướng tươi mỗi ngày, ruột mềm xốp phủ socola Bỉ, cốm cầu vồng, dâu tây hoặc matcha ngọt dịu.",
-        "image": "tai-nguyen/donut-collection-1791974653397.jpg",
+        "image": "/tai-nguyen/donut-collection.webp",
         "orderLink": "cart.html",
         "status": "active",
         "inStock": true,
         "flavors": [
           {
             "name": "Vị Choco",
-            "image": "tai-nguyen/donut-choco.jpg"
+            "image": "/tai-nguyen/donut-choco.webp"
           },
           {
             "name": "Vị Vani",
-            "image": "tai-nguyen/donut-vani.jpg"
+            "image": "/tai-nguyen/donut-vani.webp"
           },
           {
             "name": "Vị Matcha",
-            "image": "tai-nguyen/donut-matcha.jpg"
+            "image": "/tai-nguyen/donut-matcha.webp"
           },
           {
             "name": "Vị Dâu",
-            "image": "tai-nguyen/donut-dau.jpg"
+            "image": "/tai-nguyen/donut-dau.webp"
           }
         ],
         "details": {
@@ -160,14 +160,14 @@
         "isFeatured": true,
         "badge": "Vỏ Ngàn Lớp",
         "description": "Lớp vỏ ngàn lớp giòn tan rụm kết hợp cùng nhân kem trứng sữa nướng xém mặt thơm lừng béo ngậy chuẩn vị Hồng Kông.",
-        "image": "tai-nguyen/tart-trung.jpg",
+        "image": "/tai-nguyen/tart-trung.webp",
         "orderLink": "cart.html",
         "status": "active",
         "inStock": true,
         "flavors": [
           {
             "name": "Tart Trứng Truyền Thống",
-            "image": "tai-nguyen/tart-trung.jpg"
+            "image": "/tai-nguyen/tart-trung.webp"
           }
         ],
         "details": {
@@ -188,14 +188,14 @@
         "isFeatured": true,
         "badge": "Yêu Thích",
         "description": "Sự kết hợp hoàn hảo giữa cream cheese béo ngậy chua dịu và vụn bánh quy Oreo giòn rụm, đóng hũ sạch sẽ tiện lợi.",
-        "image": "tai-nguyen/oreo-cheesecake.jpg",
+        "image": "/tai-nguyen/oreo-cheesecake.webp",
         "orderLink": "cart.html",
         "status": "active",
         "inStock": true,
         "flavors": [
           {
             "name": "Oreo Vụn Giòn",
-            "image": "tai-nguyen/oreo-cheesecake.jpg"
+            "image": "/tai-nguyen/oreo-cheesecake.webp"
           }
         ],
         "details": {
@@ -216,22 +216,22 @@
         "isFeatured": false,
         "badge": "Thanh Mát",
         "description": "Món tráng miệng thanh mát từ nước Ý, pudding sữa mềm mịn tan ngay trên đầu lưỡi cùng sốt mứt trái cây chua ngọt.",
-        "image": "tai-nguyen/panna-cotta.jpg",
+        "image": "/tai-nguyen/panna-cotta.webp",
         "orderLink": "cart.html",
         "status": "active",
         "inStock": true,
         "flavors": [
           {
             "name": "Sốt Dâu Tây Tươi",
-            "image": "tai-nguyen/panna-cotta.jpg"
+            "image": "/tai-nguyen/panna-cotta.webp"
           },
           {
             "name": "Sốt Chanh Dây Chua Ngọt",
-            "image": "tai-nguyen/panna-cotta.jpg"
+            "image": "/tai-nguyen/panna-cotta.webp"
           },
           {
             "name": "Sốt Kiwi Xanh",
-            "image": "tai-nguyen/panna-cotta.jpg"
+            "image": "/tai-nguyen/panna-cotta.webp"
           }
         ],
         "details": {
@@ -252,14 +252,14 @@
         "isFeatured": true,
         "badge": "Mua 5 Tặng 1",
         "description": "Hộp quà tặng mèo Kitten Cake siêu cưng gồm 6 chiếc Donut đủ vị (Choco, Vani, Dâu tây, Matcha, Hạnh nhân). Tặng kèm thiệp nhỏ!",
-        "image": "tai-nguyen/donut-box.jpg",
+        "image": "/tai-nguyen/donut-box.webp",
         "orderLink": "cart.html",
         "status": "active",
         "inStock": true,
         "flavors": [
           {
             "name": "Set Mix 6 Vị Đầy Đủ",
-            "image": "tai-nguyen/donut-box.jpg"
+            "image": "/tai-nguyen/donut-box.webp"
           }
         ],
         "details": {
@@ -280,14 +280,14 @@
         "isFeatured": false,
         "badge": "Tiết Kiệm",
         "description": "Set 4 chiếc Tart trứng nướng nóng hổi đóng hộp sang trọng, giòn tan ngàn lớp cho bữa xế văn phòng ấm áp.",
-        "image": "tai-nguyen/tart-trung.jpg",
+        "image": "/tai-nguyen/tart-trung.webp",
         "orderLink": "cart.html",
         "status": "active",
         "inStock": true,
         "flavors": [
           {
             "name": "Hộp 4 Chiếc Tiêu Chuẩn",
-            "image": "tai-nguyen/tart-trung.jpg"
+            "image": "/tai-nguyen/tart-trung.webp"
           }
         ],
         "details": {
@@ -330,7 +330,7 @@
       "title": "Bí Quyết Thưởng Thức Donut 10K Giòn Xốp Chuẩn Vị Giới Trẻ Quận 7",
       "categoryId": "bcat_tips",
       "categoryName": "Mẹo Bánh & Thưởng Thức",
-      "coverImage": "tai-nguyen/donut-collection-1791974653397.jpg",
+      "coverImage": "/tai-nguyen/donut-collection.webp",
       "author": "Bếp Trưởng Kitten Cake",
       "publishDate": "2026-10-18",
       "readTime": "3 phút đọc",
@@ -351,7 +351,7 @@
       "title": "Tart Trứng Ngàn Lớp: Vì Sao Ai Đến Kitten Cake Cũng Phải Gọi Thử?",
       "categoryId": "bcat_stories",
       "categoryName": "Chuyện Bếp Kitten Cake",
-      "coverImage": "tai-nguyen/tart-trung.jpg",
+      "coverImage": "/tai-nguyen/tart-trung.webp",
       "author": "Kitten Baker",
       "publishDate": "2026-10-16",
       "readTime": "4 phút đọc",
@@ -371,7 +371,7 @@
       "title": "Hướng Dẫn Bảo Quản Bánh Lạnh Hũ: Oreo Cheesecake & Panna Cotta Đúng Cách",
       "categoryId": "bcat_storage",
       "categoryName": "Bảo Quản & Đặt Tiệc",
-      "coverImage": "tai-nguyen/oreo-cheesecake.jpg",
+      "coverImage": "/tai-nguyen/oreo-cheesecake.webp",
       "author": "Kitten Cake Team",
       "publishDate": "2026-10-14",
       "readTime": "3 phút đọc",
@@ -392,7 +392,7 @@
       "title": "Ưu Đãi Đặc Biệt Cho Học Sinh - Sinh Viên: Mua Combo 5 Donut Tặng Ngay 1",
       "categoryId": "bcat_promos",
       "categoryName": "Khuyến Mãi & Ưu Đãi",
-      "coverImage": "tai-nguyen/donut-box.jpg",
+      "coverImage": "/tai-nguyen/donut-box.webp",
       "author": "Kitten Cake Marketing",
       "publishDate": "2026-10-12",
       "readTime": "2 phút đọc",
@@ -412,7 +412,7 @@
     "enabled": true,
     "title": "🍩 Ưu Đãi Độc Quyền Cho Học Sinh - Sinh Viên",
     "description": "Mua Combo 5 Donut tặng ngay 1 Donut (chỉ 50.000đ được 6 bánh) đóng hộp mèo Kitten Cake xinh xắn mang về!",
-    "image": "tai-nguyen/donut-box.jpg",
+    "image": "/tai-nguyen/donut-box.webp",
     "btnText": "Đặt Hộp Combo Ngay",
     "btnLink": "products.html"
   },
@@ -423,22 +423,22 @@
     "items": [
       {
         "id": "gal_2",
-        "image": "tai-nguyen/donut-box.jpg",
+        "image": "/tai-nguyen/donut-box.webp",
         "overlay": "Hộp quà tặng Donut 6 vị xinh xắn"
       },
       {
         "id": "gal_3",
-        "image": "tai-nguyen/tart-trung.jpg",
+        "image": "/tai-nguyen/tart-trung.webp",
         "overlay": "Tart trứng ngàn lớp nóng giòn"
       },
       {
         "id": "gal_4",
-        "image": "tai-nguyen/oreo-cheesecake.jpg",
+        "image": "/tai-nguyen/oreo-cheesecake.webp",
         "overlay": "Oreo Cheesecake hũ tiện lợi"
       },
       {
         "id": "gal_5",
-        "image": "tai-nguyen/panna-cotta.jpg",
+        "image": "/tai-nguyen/panna-cotta.webp",
         "overlay": "Panna Cotta trái cây tươi mát"
       }
     ]
@@ -446,7 +446,7 @@
   "about": {
     "sectionTitlePart1": "Về",
     "sectionTitleHighlight": "Kitten Cake",
-    "image": "tai-nguyen/about-poster.jpg",
+    "image": "/tai-nguyen/about-poster.webp",
     "paragraph1": "Nằm ẩn mình trong một góc nhỏ yên bình của Quận 7, Kitten Cake mang đến một không gian thơm lừng mùi bơ sữa và sự ngọt ngào đúng điệu cho giới trẻ Sài Thành.",
     "paragraph2": "Chúng mình đặc biệt nổi tiếng với dòng bánh Donut 10K nướng mới mỗi ngày, mềm xốp và đa dạng hương vị. Với biểu tượng chú mèo lười đáng yêu, Kitten Cake hy vọng mỗi chiếc bánh trao tay đều mang lại niềm vui ngọt ngào, vừa túi tiền cho các bạn học sinh - sinh viên.",
     "features": [
@@ -510,7 +510,7 @@
           "flavor": "Vị Choco",
           "price": 10000,
           "quantity": 5,
-          "image": "tai-nguyen/donut-collection-1791974653397.jpg"
+          "image": "/tai-nguyen/donut-collection.webp"
         },
         {
           "id": "menu_2",
@@ -518,7 +518,7 @@
           "flavor": "Tart Trứng Truyền Thống",
           "price": 18000,
           "quantity": 2,
-          "image": "tai-nguyen/tart-trung.jpg"
+          "image": "/tai-nguyen/tart-trung.webp"
         }
       ],
       "subtotal": 86000,
@@ -546,7 +546,7 @@
           "flavor": "Set Mix 6 Vị Đầy Đủ",
           "price": 50000,
           "quantity": 2,
-          "image": "tai-nguyen/donut-box.jpg"
+          "image": "/tai-nguyen/donut-box.webp"
         }
       ],
       "subtotal": 100000,

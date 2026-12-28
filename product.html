@@ -20,12 +20,18 @@
     <meta name="twitter:description" content="Đặt bánh ngọt tươi ngon nướng mới mỗi ngày tại Kitten Cake Quận 7.">
     <meta name="twitter:image" content="https://www.kittencake.click/tai-nguyen/cover-banner.png">
     <!-- SEO_SCHEMA_JSONLD -->
-    <link rel="stylesheet" href="/style.css">
+    <!-- SSR_PRELOAD_IMAGE -->
+    <link rel="stylesheet" href="/style.min.css?v=20261228">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="/i18n.js"></script>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    </noscript>
+    <script src="/i18n.min.js?v=20261228" defer></script>
 </head>
 <body class="pdp-page">
 
@@ -33,10 +39,10 @@
     <header class="header">
         <div class="container header-container">
             <a href="/" class="logo" style="text-decoration:none;">
-                <img src="/tai-nguyen/logo.jpg" alt="Kitten Cake Logo">
+                <img src="/tai-nguyen/logo-96.webp" alt="Kitten Cake Logo" width="42" height="42" decoding="async">
                 <span>Kitten Cake</span>
             </a>
-            <nav class="nav">
+            <nav class="nav" aria-label="Menu chính">
                 <ul class="nav-list">
                     <li><a href="/"><span data-i18n="nav_home">Trang chủ</span></a></li>
                     <li><a href="/products.html" class="active"><span data-i18n="nav_menu">Thực đơn</span></a></li>
@@ -46,8 +52,13 @@
                 </ul>
             </nav>
             <div class="header-right-actions">
-                <div class="lang-switcher-wrap"></div>
-                <button class="cart-trigger-btn" id="openMiniCartBtn" title="Xem giỏ hàng">
+                <div class="lang-switcher-wrap">
+                    <div class="lang-switcher" title="Chọn ngôn ngữ / Select Language">
+                        <button type="button" class="btn-lang-toggle active" data-lang="vi" aria-label="Tiếng Việt"><span class="flag-icon">🇻🇳</span> <span class="lang-text">VI</span></button>
+                        <button type="button" class="btn-lang-toggle" data-lang="en" aria-label="English"><span class="flag-icon">🇬🇧</span> <span class="lang-text">EN</span></button>
+                    </div>
+                </div>
+                <button type="button" class="cart-trigger-btn" id="openMiniCartBtn" title="Xem giỏ hàng" aria-label="Xem giỏ hàng bánh">
                     <i class="fas fa-shopping-bag"></i>
                     <span class="cart-count-badge" id="cartCountBadge" style="display:none;">0</span>
                 </button>
@@ -55,7 +66,7 @@
                     <i class="fas fa-credit-card"></i> <span data-i18n="nav_checkout">Thanh toán</span>
                 </a>
             </div>
-            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            <button type="button" class="mobile-menu-btn" aria-label="Mở menu điều hướng" aria-expanded="false"><i class="fas fa-bars"></i></button>
         </div>
     </header>
 
@@ -73,6 +84,7 @@
     </div>
 
     <!-- Product Detail Section -->
+    <main id="main-content">
     <section class="pdp-section">
         <div class="container">
             <div class="pdp-container">
@@ -81,7 +93,7 @@
                 <div class="pdp-gallery-wrap">
                     <div class="pdp-main-image-box">
                         <span class="pdp-badge" id="pdpBadge">Best Seller</span>
-                        <img id="pdpMainImg" src="/tai-nguyen/donut-signature.jpg" alt="Bánh ngọt Kitten Cake">
+                        <img id="pdpMainImg" src="/tai-nguyen/donut-collection.webp" alt="Bánh ngọt Kitten Cake" width="600" height="600" fetchpriority="high" decoding="async">
                     </div>
                     <div class="pdp-thumbnails" id="pdpThumbnails">
                         <!-- Dynamic Thumbnails -->
@@ -173,12 +185,12 @@
 
                     <!-- Quantity & Subtotal -->
                     <div class="pdp-option-group">
-                        <label class="option-label"><i class="fas fa-sort-numeric-up-alt"></i> <span data-i18n="pdp_lbl_qty">Số lượng:</span></label>
+                        <label class="option-label" for="pdpQtyInput"><i class="fas fa-sort-numeric-up-alt"></i> <span data-i18n="pdp_lbl_qty">Số lượng:</span></label>
                         <div class="pdp-qty-row">
                             <div class="pdp-qty-ctrl">
-                                <button type="button" id="btnPdpQtyMinus" class="btn-qty-pdp"><i class="fas fa-minus"></i></button>
-                                <input type="number" id="pdpQtyInput" value="1" min="1" max="99">
-                                <button type="button" id="btnPdpQtyPlus" class="btn-qty-pdp"><i class="fas fa-plus"></i></button>
+                                <button type="button" id="btnPdpQtyMinus" class="btn-qty-pdp" aria-label="Giảm số lượng"><i class="fas fa-minus"></i></button>
+                                <input type="number" id="pdpQtyInput" value="1" min="1" max="99" aria-label="Số lượng bánh">
+                                <button type="button" id="btnPdpQtyPlus" class="btn-qty-pdp" aria-label="Tăng số lượng"><i class="fas fa-plus"></i></button>
                             </div>
                             <div class="pdp-subtotal-preview">
                                 <span data-i18n="pdp_subtotal">Tạm tính:</span>
@@ -224,7 +236,7 @@
 
                 <div class="pdp-tab-content active" id="tab-ingredients">
                     <div class="tab-card">
-                        <h3 data-i18n="pdp_tab1_title">Nguyên liệu làm bánh chất lượng</h3>
+                        <h2 data-i18n="pdp_tab1_title">Nguyên liệu làm bánh chất lượng</h2>
                         <p id="pdpDetailIngredients">Bột mì Nhật cao cấp, Bơ lạt New Zealand, Men tự nhiên, Trứng gà tươi, Socola Bỉ nguyên chất.</p>
                         <ul class="tab-list">
                             <li data-i18n="pdp_tab1_li1"><i class="fas fa-check"></i> Không chất bảo quản nhân tạo hay phẩm màu độc hại.</li>
@@ -236,7 +248,7 @@
 
                 <div class="pdp-tab-content" id="tab-preservation">
                     <div class="tab-card">
-                        <h3 data-i18n="pdp_tab2_title">Thời gian sử dụng & Bảo quản tốt nhất</h3>
+                        <h2 data-i18n="pdp_tab2_title">Thời gian sử dụng & Bảo quản tốt nhất</h2>
                         <p id="pdpDetailShelfLife">Ngon nhất trong ngày, bảo quản mát 2-3 ngày trong ngăn mát tủ lạnh.</p>
                         <div class="tips-box">
                             <strong data-i18n="pdp_tab2_tips_head"><i class="fas fa-lightbulb"></i> Mẹo nhỏ khi thưởng thức:</strong>
@@ -247,7 +259,7 @@
 
                 <div class="pdp-tab-content" id="tab-shipping">
                     <div class="tab-card">
-                        <h3 data-i18n="pdp_tab3_title">Chính sách giao hàng Kitten Cake</h3>
+                        <h2 data-i18n="pdp_tab3_title">Chính sách giao hàng Kitten Cake</h2>
                         <div class="shipping-info-grid">
                             <div class="shipping-item">
                                 <i class="fas fa-map-marker-alt"></i>
@@ -288,13 +300,14 @@
 
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container footer-container">
             <div class="footer-brand">
                 <div class="logo">
-                    <img src="/tai-nguyen/logo.jpg" alt="Kitten Cake Logo">
+                    <img src="/tai-nguyen/logo-96.webp" alt="Kitten Cake Logo" width="42" height="42" loading="lazy" decoding="async">
                     <span class="text-white">Kitten Cake</span>
                 </div>
                 <p data-i18n="footer_tagline">Tiệm bánh ngọt nhỏ xinh tại Quận 7 - Nơi gửi gắm yêu thương qua từng vị ngọt.</p>
@@ -333,7 +346,7 @@
                 <i class="fas fa-shopping-bag"></i>
                 <span data-i18n="mini_cart_title">Giỏ Hàng Của Bạn</span>
             </div>
-            <button class="mini-cart-close" id="closeMiniCartBtn">&times;</button>
+            <button type="button" class="mini-cart-close" id="closeMiniCartBtn" aria-label="Đóng giỏ hàng">&times;</button>
         </div>
 
         <div class="mini-cart-body">
@@ -367,9 +380,10 @@
         </div>
     </aside>
 
+    <!-- SSR_INITIAL_DATA -->
     <!-- Scripts -->
-    <script src="/cart.js"></script>
-    <script src="/product.js"></script>
-    <script src="/chat-widget.js"></script>
+    <script src="/cart.min.js?v=20261228" defer></script>
+    <script src="/product.min.js?v=20261228" defer></script>
+    <script src="/chat-widget.min.js?v=20261228" defer></script>
 </body>
 </html>

@@ -6,12 +6,17 @@
     <meta name="robots" content="noindex, follow">
     <title>Giỏ Hàng & Thanh Toán - Kitten Cake Quận 7</title>
     <link rel="icon" type="image/jpeg" href="/tai-nguyen/logo.jpg">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.min.css?v=20261228">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="i18n.js"></script>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    </noscript>
+    <script src="/i18n.min.js?v=20261228" defer></script>
 </head>
 <body class="cart-page">
 
@@ -19,10 +24,10 @@
     <header class="header">
         <div class="container header-container">
             <a href="index.html" class="logo" style="text-decoration:none;">
-                <img src="tai-nguyen/logo.jpg" alt="Kitten Cake Logo">
+                <img src="/tai-nguyen/logo-96.webp" alt="Kitten Cake Logo" width="42" height="42" decoding="async">
                 <span>Kitten Cake</span>
             </a>
-            <nav class="nav">
+            <nav class="nav" aria-label="Menu chính">
                 <ul class="nav-list">
                     <li><a href="index.html"><span data-i18n="nav_home">Trang chủ</span></a></li>
                     <li><a href="products.html"><span data-i18n="nav_menu">Thực đơn</span></a></li>
@@ -32,12 +37,17 @@
                 </ul>
             </nav>
             <div class="header-right-actions">
-                <div class="lang-switcher-wrap"></div>
+                <div class="lang-switcher-wrap">
+                    <div class="lang-switcher" title="Chọn ngôn ngữ / Select Language">
+                        <button type="button" class="btn-lang-toggle active" data-lang="vi" aria-label="Tiếng Việt"><span class="flag-icon">🇻🇳</span> <span class="lang-text">VI</span></button>
+                        <button type="button" class="btn-lang-toggle" data-lang="en" aria-label="English"><span class="flag-icon">🇬🇧</span> <span class="lang-text">EN</span></button>
+                    </div>
+                </div>
                 <a href="index.html#menu" class="btn btn-outline" style="padding:8px 16px; font-size:0.9rem;">
                     <i class="fas fa-plus"></i> <span data-i18n="nav_add_more">Chọn thêm bánh</span>
                 </a>
             </div>
-            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            <button type="button" class="mobile-menu-btn" aria-label="Mở menu điều hướng" aria-expanded="false"><i class="fas fa-bars"></i></button>
         </div>
     </header>
 
@@ -55,6 +65,7 @@
     </div>
 
     <!-- Main Checkout Section -->
+    <main id="main-content">
     <section class="checkout-section">
         <div class="container">
             <div class="section-title text-left" style="text-align:left; margin-bottom:30px;">
@@ -273,7 +284,7 @@
                                 </div>
                                 <div class="qr-box-inner">
                                     <div class="qr-box-img-wrap">
-                                        <img src="tai-nguyen/qr-vpbank.png" alt="Mã VietQR Kitten Cake" id="checkoutQrImage" class="checkout-qr-img">
+                                        <img src="/tai-nguyen/qr-vpbank.webp" alt="Mã VietQR Kitten Cake" id="checkoutQrImage" class="checkout-qr-img">
                                         <span class="qr-scan-tag"><i class="fas fa-camera"></i> <span data-i18n="vietqr_scan_tag">Quét trên App Ngân Hàng</span></span>
                                     </div>
                                     <div class="qr-box-details">
@@ -364,6 +375,7 @@
             </form>
         </div>
     </section>
+    </main>
 
     <!-- Modal Đặt Hàng Thành Công -->
     <div class="order-success-modal" id="orderSuccessModal" style="display:none;">
@@ -422,7 +434,7 @@
                 </div>
 
                 <div class="success-qr-img-wrapper" style="text-align:center; margin:14px 0;">
-                    <img src="tai-nguyen/qr-vpbank.png" id="successQrImg" alt="Mã VietQR Kitten Cake" style="max-width:230px; width:100%; border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,0.12); border:1px solid #ffd8e0;">
+                    <img src="/tai-nguyen/qr-vpbank.webp" id="successQrImg" alt="Mã VietQR Kitten Cake" style="max-width:230px; width:100%; border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,0.12); border:1px solid #ffd8e0;">
                 </div>
                 <div class="success-guide-banner">
                     <i class="fas fa-check-circle" style="color:#ff4757;"></i> <span data-i18n="vietqr_guide">Vui lòng quét mã trên app ngân hàng để chuyển khoản chính xác nhất.</span>
@@ -482,7 +494,7 @@
         <div class="container footer-container">
             <div class="footer-brand">
                 <div class="logo">
-                    <img src="tai-nguyen/logo.jpg" alt="Kitten Cake Logo">
+                    <img src="/tai-nguyen/logo-96.webp" alt="Kitten Cake Logo" width="42" height="42" loading="lazy" decoding="async">
                     <span class="text-white">Kitten Cake</span>
                 </div>
                 <p data-i18n="footer_tagline">Tiệm bánh ngọt nhỏ xinh tại Quận 7 - Nơi gửi gắm yêu thương qua từng vị ngọt.</p>
@@ -509,7 +521,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="cart.js"></script>
+    <script src="/cart.min.js?v=20261228" defer></script>
     <script>
         // Controller chuyên biệt cho Trang Giỏ hàng & Thanh toán Kitten Cake
         let siteSettings = {
@@ -518,7 +530,7 @@
                 bankName: 'VPBank (Ngân hàng TMCP Việt Nam Thịnh Vượng)',
                 accountNumber: '1821004654',
                 accountName: 'NGUYEN NGOC CAM VAN',
-                qrImage: 'tai-nguyen/qr-vpbank.png'
+                qrImage: '/tai-nguyen/qr-vpbank.webp'
             },
             shippingConfig: {
                 district7Fee: 15000,
@@ -1243,7 +1255,7 @@
                     bankName: 'VPBank (Ngân hàng TMCP Việt Nam Thịnh Vượng)',
                     accountNumber: '1821004654',
                     accountName: 'NGUYEN NGOC CAM VAN',
-                    qrImage: 'tai-nguyen/qr-vpbank.png'
+                    qrImage: '/tai-nguyen/qr-vpbank.webp'
                 };
 
                 const bName = document.getElementById('modalBankName');
@@ -1268,7 +1280,7 @@
                     const dynamicQr = `https://img.vietqr.io/image/${bankConfig.bankId || 'VPB'}-${bankConfig.accountNumber || '1821004654'}-compact2.png?amount=${order.total || 0}&addInfo=${encodeURIComponent(order.id || '')}&accountName=${encodeURIComponent(bankConfig.accountName || 'NGUYEN NGOC CAM VAN')}`;
                     successQr.src = dynamicQr;
                     successQr.onerror = () => {
-                        successQr.src = bankConfig.qrImage || 'tai-nguyen/qr-vpbank.png';
+                        successQr.src = bankConfig.qrImage || '/tai-nguyen/qr-vpbank.webp';
                     };
                 }
 
@@ -1298,6 +1310,6 @@
             modal.style.display = 'flex';
         }
     </script>
-    <script src="chat-widget.js"></script>
+    <script src="/chat-widget.min.js?v=20261228" defer></script>
 </body>
 </html>
