@@ -19,8 +19,11 @@ app.use((req, res, next) => {
   next();
 });
 
-// Static serving for local development
-app.use('/tai-nguyen', express.static(path.join(__dirname, 'tai-nguyen')));
+// Static serving with long-term cache for immutable assets
+app.use('/tai-nguyen', express.static(path.join(__dirname, 'tai-nguyen'), {
+  maxAge: '365d',
+  immutable: true
+}));
 app.use('/admin', express.static(path.join(__dirname, 'admin')));
 
 // Admin routes & assets fallback
@@ -107,6 +110,31 @@ app.get('/order-tracking.js', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
   res.sendFile(path.join(__dirname, 'order-tracking.js'));
+});
+
+// Serve minified storefront CSS/JS explicitly (required on Vercel Express runtime)
+app.get('/style.min.css', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+  res.setHeader('Content-Type', 'text/css; charset=UTF-8');
+  res.sendFile(path.join(__dirname, 'style.min.css'));
+});
+
+[
+  'app.min.js',
+  'product.min.js',
+  'cart.min.js',
+  'products.min.js',
+  'i18n.min.js',
+  'chat-widget.min.js',
+  'blog.min.js',
+  'post.min.js',
+  'order-tracking.min.js'
+].forEach((minFile) => {
+  app.get('/' + minFile, (req, res) => {
+    res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+    res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
+    res.sendFile(path.join(__dirname, minFile));
+  });
 });
 
 app.get('/robots.txt', (req, res) => {
