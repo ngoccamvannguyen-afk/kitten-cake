@@ -77,11 +77,15 @@ function applyFooterContactData(g) {
     }
 }
 
-function getThumbFlavorImg(url) {
+function getThumbFlavorImg(url, size) {
     const normalized = normImg(url);
     const prodMatch = normalized.match(/^\/tai-nguyen\/products\/((?:coquette|nova|seashell|twin|velvet)-\d+)\.webp$/i);
-    if (prodMatch) return `/tai-nguyen/products/${prodMatch[1]}-80.webp`;
+    if (prodMatch) return `/tai-nguyen/products/${prodMatch[1]}-${size || 80}.webp`;
     return normalized;
+}
+
+function toVariantImg(url, size) {
+    return getThumbFlavorImg(url, size);
 }
 
 async function initProductPage() {
@@ -255,16 +259,30 @@ function renderProductDetails(rawProduct) {
         });
     }
 
+    const pdpContainer = document.querySelector('.pdp-container');
+    const canHydrateSsr = Boolean(
+        isInitialProductRender && !isEn && pdpContainer &&
+        pdpContainer.getAttribute('data-ssr-slug') === (rawProduct.slug || rawProduct.id) &&
+        pdpContainer.getAttribute('data-ssr-lang') === 'vi'
+    );
+
     if (thumbsContainer) {
-        thumbsContainer.innerHTML = '';
-        gallery.forEach((imgUrl, index) => {
-            const thumb = document.createElement('div');
-            thumb.className = `pdp-thumb-item ${index === 0 ? 'active' : ''}`;
-            thumb.setAttribute('data-img', imgUrl);
-            thumb.innerHTML = `<img src="${normImg(imgUrl)}" alt="" width="76" height="76" loading="lazy" decoding="async">`;
-            thumb.addEventListener('click', () => selectMainImage(imgUrl));
-            thumbsContainer.appendChild(thumb);
-        });
+        if (canHydrateSsr && thumbsContainer.children.length === gallery.length) {
+            thumbsContainer.querySelectorAll('.pdp-thumb-item').forEach(thumb => {
+                const imgUrl = thumb.getAttribute('data-img');
+                if (imgUrl) thumb.addEventListener('click', () => selectMainImage(imgUrl));
+            });
+        } else {
+            thumbsContainer.innerHTML = '';
+            gallery.forEach((imgUrl, index) => {
+                const thumb = document.createElement('div');
+                thumb.className = `pdp-thumb-item ${index === 0 ? 'active' : ''}`;
+                thumb.setAttribute('data-img', imgUrl);
+                thumb.innerHTML = `<img src="${toVariantImg(imgUrl, 160)}" alt="" width="76" height="76" decoding="async">`;
+                thumb.addEventListener('click', () => selectMainImage(imgUrl));
+                thumbsContainer.appendChild(thumb);
+            });
+        }
     }
 
     const flavorContainer = document.getElementById('flavorSelector');
@@ -309,7 +327,7 @@ function renderProductDetails(rawProduct) {
         }
     }
 
-    function renderLetterGrid(fObj) {
+    function renderLetterGrid(fObj, hydrateOnly) {
         const gridEl = document.getElementById('pdpLetterGrid');
         if (!gridEl) return;
         const inv = getNormalizedLetterInventory(fObj, rawProduct);
@@ -317,12 +335,27 @@ function renderProductDetails(rawProduct) {
         let targetLetter = (selectedLetter && inv[selectedLetter] && inv[selectedLetter] !== 'out_of_stock')
             ? selectedLetter
             : (ALPHABET_AZ.find(l => inv[l] !== 'out_of_stock') || 'A');
+        if (hydrateOnly && gridEl.children.length === ALPHABET_AZ.length) {
+            gridEl.querySelectorAll('.letter-tile').forEach(btn => {
+                const l = btn.getAttribute('data-letter') || btn.textContent.trim();
+                const st = inv[l] || 'pre_order';
+                btn.onclick = () => {
+                    if (st === 'out_of_stock') return;
+                    gridEl.querySelectorAll('.letter-tile').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    updateLetterUI(l, st);
+                };
+            });
+            updateLetterUI(targetLetter, inv[targetLetter] || 'pre_order');
+            return;
+        }
         gridEl.innerHTML = '';
         ALPHABET_AZ.forEach(l => {
             const st = inv[l] || 'pre_order';
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = `letter-tile status-${st} ${l === targetLetter ? 'active' : ''}`;
+            btn.setAttribute('data-letter', l);
             btn.textContent = l;
             btn.disabled = st === 'out_of_stock';
             const stText = isEn
@@ -340,34 +373,51 @@ function renderProductDetails(rawProduct) {
         updateLetterUI(targetLetter, inv[targetLetter] || 'pre_order');
     }
 
-    renderLetterGrid(selectedFlavorObj);
+    renderLetterGrid(selectedFlavorObj, canHydrateSsr);
 
     if (flavorContainer) {
-        flavorContainer.innerHTML = '';
-        flavors.forEach((flavorObj, index) => {
-            const pill = document.createElement('button');
-            pill.type = 'button';
-            const lowerName = String(flavorObj.name || '').toLowerCase();
-            const isSilver = lowerName.includes('silver') || lowerName.includes('bạc');
-            const swatchCls = isSilver ? 'swatch-silver' : 'swatch-gold';
-            pill.className = `flavor-pill color-pill ${index === 0 ? 'active' : ''}`;
-            pill.innerHTML = `
-                <span class="color-swatch-dot ${swatchCls}"></span>
-                <span>${flavorObj.name}</span>
-                <i class="fas fa-check checkmark"></i>
-            `;
-            pill.addEventListener('click', () => {
-                document.querySelectorAll('.flavor-pill').forEach(p => p.classList.remove('active'));
-                pill.classList.add('active');
-                selectedFlavorObj = flavorObj;
-                selectedFlavor = flavorObj.name;
-                selectedFlavorImage = flavorObj.image;
-                if (flavorDisplay) flavorDisplay.textContent = flavorObj.name;
-                selectMainImage(flavorObj.image);
-                renderLetterGrid(flavorObj);
+        if (canHydrateSsr && flavorContainer.children.length === flavors.length) {
+            flavorContainer.querySelectorAll('.flavor-pill').forEach((pill, index) => {
+                const flavorObj = flavors[index];
+                if (!flavorObj) return;
+                pill.onclick = () => {
+                    document.querySelectorAll('.flavor-pill').forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    selectedFlavorObj = flavorObj;
+                    selectedFlavor = flavorObj.name;
+                    selectedFlavorImage = flavorObj.image;
+                    if (flavorDisplay) flavorDisplay.textContent = flavorObj.name;
+                    selectMainImage(flavorObj.image);
+                    renderLetterGrid(flavorObj, false);
+                };
             });
-            flavorContainer.appendChild(pill);
-        });
+        } else {
+            flavorContainer.innerHTML = '';
+            flavors.forEach((flavorObj, index) => {
+                const pill = document.createElement('button');
+                pill.type = 'button';
+                const lowerName = String(flavorObj.name || '').toLowerCase();
+                const isSilver = lowerName.includes('silver') || lowerName.includes('bạc');
+                const swatchCls = isSilver ? 'swatch-silver' : 'swatch-gold';
+                pill.className = `flavor-pill color-pill ${index === 0 ? 'active' : ''}`;
+                pill.innerHTML = `
+                    <span class="color-swatch-dot ${swatchCls}"></span>
+                    <span>${flavorObj.name}</span>
+                    <i class="fas fa-check checkmark"></i>
+                `;
+                pill.addEventListener('click', () => {
+                    document.querySelectorAll('.flavor-pill').forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    selectedFlavorObj = flavorObj;
+                    selectedFlavor = flavorObj.name;
+                    selectedFlavorImage = flavorObj.image;
+                    if (flavorDisplay) flavorDisplay.textContent = flavorObj.name;
+                    selectMainImage(flavorObj.image);
+                    renderLetterGrid(flavorObj, false);
+                });
+                flavorContainer.appendChild(pill);
+            });
+        }
     }
 
     selectedAddons = [];
@@ -405,7 +455,7 @@ function renderProductDetails(rawProduct) {
     if (shelfEl) shelfEl.textContent = details.shelfLife || '';
 
     updateSubtotalPreview();
-    if (window.KittenI18n && window.KittenI18n.applyTranslations) window.KittenI18n.applyTranslations();
+    if (window.KittenI18n && window.KittenI18n.applyTranslations && (isEn || !canHydrateSsr)) window.KittenI18n.applyTranslations();
 }
 
 function getAddonTotal() {
@@ -510,13 +560,16 @@ function renderRelatedProducts(products) {
 
     products.forEach(rawItem => {
         const item = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedProduct(rawItem) : rawItem;
+        const imgNorm = normImg(item.image);
+        const img400 = toVariantImg(imgNorm, 400);
+        const srcsetAttr = img400 !== imgNorm ? `srcset="${img400} 400w, ${imgNorm} 720w" sizes="(max-width: 600px) 92vw, (max-width: 1024px) 46vw, 340px"` : '';
         const card = document.createElement('div');
         card.className = `menu-item ${item.isFeatured ? 'featured' : ''}`;
         card.innerHTML = `
             ${item.badge ? `<span class="hot-badge"><i class="fas fa-crown"></i> ${item.badge}</span>` : ''}
             <div class="menu-img">
                 <a href="/san-pham/${rawItem.slug || rawItem.id}" aria-hidden="true" tabindex="-1">
-                    <img src="${normImg(item.image)}" alt="" width="720" height="720" loading="lazy" decoding="async">
+                    <img src="${imgNorm}" ${srcsetAttr} alt="" width="720" height="720" loading="lazy" decoding="async">
                 </a>
             </div>
             <div class="menu-info">
@@ -529,7 +582,7 @@ function renderRelatedProducts(products) {
                         <span class="menu-price-subtext">${item.unitSubtext || 'S925 • 18K'}</span>
                     </div>
                     <div class="menu-card-actions">
-                        <a href="/san-pham/${rawItem.slug || rawItem.id}" class="menu-order-btn btn-view-detail"><i class="fas fa-eye"></i> ${isEn ? 'Details' : 'Chi tiết'}</a>
+                        <a href="/san-pham/${rawItem.slug || rawItem.id}" class="menu-order-btn btn-view-detail" aria-label="${isEn ? 'View details' : 'Xem chi tiết'} ${item.name.replace(/"/g, '&quot;')}"><i class="fas fa-eye"></i> ${isEn ? 'Details' : 'Chi tiết'}</a>
                         <button type="button" class="menu-order-btn btn-quick-add-cart" data-item-id="${rawItem.id}"><i class="fas fa-shopping-bag"></i> ${isEn ? 'Add' : 'Thêm giỏ'}</button>
                     </div>
                 </div>

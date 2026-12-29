@@ -195,7 +195,7 @@ function toRootPath(p) {
 
 // GET /sitemap.xml & /api/sitemap.xml (Dynamic SEO Sitemap)
 app.get(['/sitemap.xml', '/api/sitemap.xml'], (req, res) => {
-  const baseUrl = 'https://kittencharm.vercel.app';
+  const baseUrl = 'https://kitten-charm.vercel.app';
   const escapeXml = (str) => String(str || '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -250,7 +250,38 @@ app.get(['/sitemap.xml', '/api/sitemap.xml'], (req, res) => {
 });
 
 // ---------------- SSR SEO HELPERS ----------------
-const SITE_BASE_URL = 'https://kittencharm.vercel.app';
+const SITE_BASE_URL = 'https://kitten-charm.vercel.app';
+
+function toVariantImg(url, size) {
+  const normalized = toRootPath(url);
+  if (!normalized) return '';
+  if (/^\/tai-nguyen\/products\/((?:coquette|nova|seashell|twin|velvet)-\d+)\.webp$/i.test(normalized)) {
+    return normalized.replace(/\.webp$/i, `-${size}.webp`);
+  }
+  return normalized;
+}
+
+function fmtVnd(amount) {
+  if (isNaN(amount)) return '0đ';
+  return Number(amount).toLocaleString('vi-VN') + 'đ';
+}
+
+const SSR_ALPHABET_AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+function getNormalizedLetterInvSsr(flavorObj, productObj) {
+  const fallbackStatus = (productObj?.inStock === false || productObj?.stockStatus === 'out_of_stock')
+    ? 'out_of_stock'
+    : ((productObj?.stockStatus === 'in_stock' || productObj?.inStock === true) ? 'in_stock' : 'pre_order');
+  const raw = (flavorObj && typeof flavorObj === 'object' && flavorObj.letterInventory && typeof flavorObj.letterInventory === 'object')
+    ? flavorObj.letterInventory
+    : {};
+  const out = {};
+  SSR_ALPHABET_AZ.forEach(l => {
+    const val = raw[l];
+    out[l] = (val === 'in_stock' || val === 'pre_order' || val === 'out_of_stock') ? val : fallbackStatus;
+  });
+  return out;
+}
 
 function escapeHtmlAttr(str) {
   return String(str || '')
@@ -311,7 +342,48 @@ function renderProductHtml(req, res) {
       const desc = rawDesc.length > 160 ? rawDesc.slice(0, 157).trim() + '...' : rawDesc;
       const primaryImgRel = (Array.isArray(product.gallery) && product.gallery[0]) || product.image || '/tai-nguyen/products/coquette-1.webp';
       const primaryImgRoot = toRootPath(primaryImgRel);
+      const primaryImg400 = toVariantImg(primaryImgRoot, 400);
       const primaryImgAbs = toAbsoluteUrl(primaryImgRel);
+      const gallery = ((Array.isArray(product.gallery) && product.gallery.length > 0) ? product.gallery : [primaryImgRel]).map(toRootPath);
+      const defaultFlavors = [
+        { name: 'Gold', image: gallery[0] },
+        { name: 'Silver', image: gallery[0] }
+      ];
+      const flavors = ((Array.isArray(product.flavors) && product.flavors.length > 0) ? product.flavors : defaultFlavors).map(f =>
+        typeof f === 'string' ? { name: f, image: gallery[0] } : { ...f, image: toRootPath(f.image || gallery[0]) }
+      );
+      const firstFlavor = flavors[0];
+      const inv = getNormalizedLetterInvSsr(firstFlavor, product);
+      const activeLetter = SSR_ALPHABET_AZ.find(l => inv[l] !== 'out_of_stock') || 'A';
+      const activeLetterStatus = inv[activeLetter] || 'pre_order';
+      const letterLabelVi = activeLetterStatus === 'in_stock' ? 'Có sẵn' : (activeLetterStatus === 'out_of_stock' ? 'Tạm hết' : 'Pre-order (10–15 ngày)');
+      const statusBadgeHtml = activeLetterStatus === 'out_of_stock'
+        ? `<div class="pdp-stock-status out-of-stock" id="pdpStockStatus"><i class="fas fa-times-circle"></i> Chữ ${activeLetter} tạm hết hàng</div>`
+        : (activeLetterStatus === 'pre_order'
+          ? `<div class="pdp-stock-status pre-order" id="pdpStockStatus"><i class="fas fa-calendar-check"></i> Chữ ${activeLetter} • Pre-order (10–15 ngày)</div>`
+          : `<div class="pdp-stock-status in-stock" id="pdpStockStatus"><i class="fas fa-check-circle"></i> Chữ ${activeLetter} • Sẵn hàng tại boutique</div>`);
+      const thumbsHtml = gallery.map((imgUrl, idx) => {
+        const t160 = toVariantImg(imgUrl, 160);
+        return `<div class="pdp-thumb-item ${idx === 0 ? 'active' : ''}" data-img="${escapeHtmlAttr(imgUrl)}"><img src="${escapeHtmlAttr(t160)}" alt="" width="76" height="76" decoding="async"></div>`;
+      }).join('');
+      const flavorsHtml = flavors.map((fObj, idx) => {
+        const lowerName = String(fObj.name || '').toLowerCase();
+        const isSilver = lowerName.includes('silver') || lowerName.includes('bạc');
+        const swatchCls = isSilver ? 'swatch-silver' : 'swatch-gold';
+        return `<button type="button" class="flavor-pill color-pill ${idx === 0 ? 'active' : ''}" data-flavor-idx="${idx}"><span class="color-swatch-dot ${swatchCls}"></span><span>${escapeHtmlText(fObj.name)}</span><i class="fas fa-check checkmark"></i></button>`;
+      }).join('');
+      const lettersHtml = SSR_ALPHABET_AZ.map(l => {
+        const st = inv[l] || 'pre_order';
+        const stText = st === 'in_stock' ? 'Có sẵn' : (st === 'out_of_stock' ? 'Tạm hết' : 'Pre-order');
+        return `<button type="button" class="letter-tile status-${st} ${l === activeLetter ? 'active' : ''}" data-letter="${l}" title="Chữ ${l} — ${stText}"${st === 'out_of_stock' ? ' disabled' : ''}>${l}</button>`;
+      }).join('');
+      const priceText = fmtVnd(product.price);
+      const imgSrcsetAttr = primaryImg400 !== primaryImgRoot
+        ? ` srcset="${escapeHtmlAttr(primaryImg400)} 400w, ${escapeHtmlAttr(primaryImgRoot)} 720w" sizes="(max-width: 768px) 92vw, 520px"`
+        : '';
+      const preloadLinkHtml = primaryImg400 !== primaryImgRoot
+        ? `<link rel="preload" as="image" href="${escapeHtmlAttr(primaryImgRoot)}" imagesrcset="${escapeHtmlAttr(primaryImg400)} 400w, ${escapeHtmlAttr(primaryImgRoot)} 720w" imagesizes="(max-width: 768px) 92vw, 520px" fetchpriority="high">`
+        : `<link rel="preload" as="image" href="${escapeHtmlAttr(primaryImgRoot)}" fetchpriority="high">`;
       const relatedProducts = items.filter(i => i && i.id !== product.id && i.status !== 'inactive').slice(0, 3);
       const ssrPayload = {
         product,
@@ -375,11 +447,23 @@ function renderProductHtml(req, res) {
         .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:description" content="${escapeHtmlAttr(desc)}">`)
         .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:image" content="${escapeHtmlAttr(primaryImgAbs)}">`)
         .replace('<!-- SEO_SCHEMA_JSONLD -->', () => `<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>`)
-        .replace('<!-- SSR_PRELOAD_IMAGE -->', () => `<link rel="preload" as="image" href="${escapeHtmlAttr(primaryImgRoot)}" fetchpriority="high">`)
+        .replace('<!-- SSR_PRELOAD_IMAGE -->', () => preloadLinkHtml)
         .replace('<!-- SSR_INITIAL_DATA -->', () => `<script id="ssrInitialData" type="application/json">${safeJsonLd(ssrPayload)}</script>`)
+        .replace(/<div class="pdp-container">/i, () => `<div class="pdp-container" data-ssr-slug="${escapeHtmlAttr(canonicalSlug)}" data-ssr-lang="vi">`)
         .replace(/<li id="breadcrumbCurrentItem" class="active">[\s\S]*?<\/li>/i, () => `<li id="breadcrumbCurrentItem" class="active">${escapeHtmlText(product.name)}</li>`)
-        .replace(/<h1 class="pdp-title" id="pdpTitle">[\s\S]*?<\/h1>/i, () => `<h1 class="pdp-title" id="pdpTitle">${escapeHtmlText(product.name)}</h1>`)
-        .replace(/<img id="pdpMainImg"[^>]*>/i, () => `<img id="pdpMainImg" src="${escapeHtmlAttr(primaryImgRoot)}" alt="${escapeHtmlAttr(product.name)}" width="600" height="600" fetchpriority="high" decoding="async">`);
+        .replace(/<span class="pdp-badge" id="pdpBadge">[\s\S]*?<\/span>/i, () => product.badge ? `<span class="pdp-badge" id="pdpBadge">${escapeHtmlText(product.badge)}</span>` : `<span class="pdp-badge" id="pdpBadge" style="display:none;"></span>`)
+        .replace(/<div class="pdp-tag" id="pdpTag">[\s\S]*?<\/div>/i, () => `<div class="pdp-tag" id="pdpTag">${escapeHtmlText(product.tag || '💎 Trang Sức')}</div>`)
+        .replace(/<h1[^>]*\bid="pdpTitle"[^>]*>[\s\S]*?<\/h1>/i, () => `<h1 class="pdp-title" id="pdpTitle">${escapeHtmlText(product.name)}</h1>`)
+        .replace(/<div class="pdp-price" id="pdpPrice">[\s\S]*?<\/div>/i, () => `<div class="pdp-price" id="pdpPrice">${escapeHtmlText(priceText)}</div>`)
+        .replace(/<strong id="pdpSubtotalDisplay">[\s\S]*?<\/strong>/i, () => `<strong id="pdpSubtotalDisplay">${escapeHtmlText(priceText)}</strong>`)
+        .replace(/<div class="pdp-stock-status[^"]*" id="pdpStockStatus">[\s\S]*?<\/div>/i, () => statusBadgeHtml)
+        .replace(/<p class="pdp-desc" id="pdpDesc">[\s\S]*?<\/p>/i, () => `<p class="pdp-desc" id="pdpDesc">${escapeHtmlText(rawDesc)}</p>`)
+        .replace(/<img id="pdpMainImg"[^>]*>/i, () => `<img id="pdpMainImg" src="${escapeHtmlAttr(primaryImgRoot)}"${imgSrcsetAttr} alt="${escapeHtmlAttr(product.name)}" width="600" height="600" fetchpriority="high" decoding="async">`)
+        .replace(/<div class="pdp-thumbnails" id="pdpThumbnails"><\/div>/i, () => `<div class="pdp-thumbnails" id="pdpThumbnails">${thumbsHtml}</div>`)
+        .replace(/<span class="selected-flavor-name" id="selectedFlavorName">[\s\S]*?<\/span>/i, () => `<span class="selected-flavor-name" id="selectedFlavorName">${escapeHtmlText(firstFlavor.name)}</span>`)
+        .replace(/<div class="flavor-selector" id="flavorSelector"><\/div>/i, () => `<div class="flavor-selector" id="flavorSelector">${flavorsHtml}</div>`)
+        .replace(/<span class="selected-flavor-name" id="selectedLetterDisplay">[\s\S]*?<\/span>/i, () => `<span class="selected-flavor-name" id="selectedLetterDisplay">Chữ ${activeLetter} • ${letterLabelVi}</span>`)
+        .replace(/<div class="letter-grid-az" id="pdpLetterGrid"><\/div>/i, () => `<div class="letter-grid-az" id="pdpLetterGrid">${lettersHtml}</div>`);
     }
 
     res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
@@ -415,12 +499,27 @@ function renderPostHtml(req, res) {
       const desc = rawDesc.length > 160 ? rawDesc.slice(0, 157).trim() + '...' : rawDesc;
       const coverRel = article.coverImage || '/tai-nguyen/products/coquette-1.webp';
       const coverRoot = toRootPath(coverRel);
+      const cover400 = toVariantImg(coverRoot, 400);
       const coverAbs = toAbsoluteUrl(coverRel);
+      const coverSrcset = cover400 !== coverRoot
+        ? ` srcset="${escapeHtmlAttr(cover400)} 400w, ${escapeHtmlAttr(coverRoot)} 720w" sizes="(max-width: 768px) 92vw, 720px"`
+        : '';
+      const postPreloadHtml = cover400 !== coverRoot
+        ? `<link rel="preload" as="image" href="${escapeHtmlAttr(coverRoot)}" imagesrcset="${escapeHtmlAttr(cover400)} 400w, ${escapeHtmlAttr(coverRoot)} 720w" imagesizes="(max-width: 768px) 92vw, 720px" fetchpriority="high">`
+        : `<link rel="preload" as="image" href="${escapeHtmlAttr(coverRoot)}" fetchpriority="high">`;
       const authorName = article.author || 'Kitten Charm';
       const publishDate = (typeof article.publishDate === 'string' && article.publishDate.trim()) ? article.publishDate.trim() : '';
       const menuItems = Array.isArray(data?.menu?.items) ? data.menu.items : [];
       const featuredProduct = article.featuredProductId ? (menuItems.find(p => p && p.id === article.featuredProductId) || null) : null;
       const relatedArticles = articles.filter(a => a && a.id !== article.id).slice(0, 3);
+      const tagsHtml = Array.isArray(article.tags)
+        ? article.tags.map(t => `<span style="background:#fde4ef; color:#9e1058; padding:4px 10px; border-radius:12px; font-size:0.8rem; font-weight:700;">#${escapeHtmlText(t)}</span>`).join('')
+        : '';
+      const relatedHtml = relatedArticles.map(r => {
+        const rSlug = getArticleSlug(r);
+        const rImg160 = toVariantImg(r.coverImage || '/tai-nguyen/products/coquette-1.webp', 160);
+        return `<div style="display:flex; gap:12px; align-items:center;"><img src="${escapeHtmlAttr(rImg160)}" alt="" width="70" height="70" loading="lazy" decoding="async" style="width:70px; height:70px; object-fit:cover; border-radius:10px; flex-shrink:0;"><div><h3 style="font-size:0.92rem; margin:0 0 4px 0; line-height:1.4; font-weight:700;"><a href="/blog/${encodeURIComponent(rSlug)}" style="color:#23141c; text-decoration:none;">${escapeHtmlText(r.title)}</a></h3><span style="font-size:0.75rem; color:#5d4850;"><i class="fas fa-calendar-alt"></i> ${escapeHtmlText(r.publishDate || '')}</span></div></div>`;
+      }).join('');
       const ssrPostPayload = {
         article,
         featuredProduct,
@@ -483,17 +582,30 @@ function renderPostHtml(req, res) {
         .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:description" content="${escapeHtmlAttr(desc)}">`)
         .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:image" content="${escapeHtmlAttr(coverAbs)}">`)
         .replace('<!-- SEO_SCHEMA_JSONLD -->', () => `<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>`)
-        .replace('<!-- SSR_PRELOAD_IMAGE -->', () => `<link rel="preload" as="image" href="${escapeHtmlAttr(coverRoot)}" fetchpriority="high">`)
+        .replace('<!-- SSR_PRELOAD_IMAGE -->', () => postPreloadHtml)
         .replace('<!-- SSR_INITIAL_DATA -->', () => `<script id="ssrInitialData" type="application/json">${safeJsonLd(ssrPostPayload)}</script>`)
-        .replace(/<li id="postBreadcrumbTitle" class="active">[\s\S]*?<\/li>/i, () => `<li id="postBreadcrumbTitle" class="active">${escapeHtmlText(article.title)}</li>`)
-        .replace(/<span class="post-header-badge" id="postCategoryBadge">[\s\S]*?<\/span>/i, () => `<span class="post-header-badge" id="postCategoryBadge">${escapeHtmlText(article.categoryName || 'Mẹo Bánh')}</span>`)
-        .replace(/<h1 class="post-main-title" id="postTitle">[\s\S]*?<\/h1>/i, () => `<h1 class="post-main-title" id="postTitle">${escapeHtmlText(article.title)}</h1>`)
-        .replace(/<span id="postPublishDate">[\s\S]*?<\/span>/i, () => `<span id="postPublishDate">${escapeHtmlText(publishDate)}</span>`)
-        .replace(/<span id="postAuthor">[\s\S]*?<\/span>/i, () => `<span id="postAuthor">${escapeHtmlText(authorName)}</span>`)
-        .replace(/<span id="postReadTime">[\s\S]*?<\/span>/i, () => `<span id="postReadTime">${escapeHtmlText(article.readTime || '3 phút đọc')}</span>`)
-        .replace(/<span id="postViews">[\s\S]*?<\/span>/i, () => `<span id="postViews">${escapeHtmlText(article.views || 250)}</span>`)
-        .replace(/<img id="postCoverImg"[^>]*>/i, () => `<img id="postCoverImg" src="${escapeHtmlAttr(coverRoot)}" alt="${escapeHtmlAttr(article.title)}" width="800" height="450" fetchpriority="high" decoding="async">`)
-        .replace(/<div class="post-body-text" id="postContentBody">[\s\S]*?<\/div>/i, () => `<div class="post-body-text" id="postContentBody">\n${article.content || ''}\n                </div>`);
+        .replace(/<article class="post-main-content">/i, () => `<article class="post-main-content" data-ssr-slug="${escapeHtmlAttr(canonicalSlug)}" data-ssr-lang="vi">`)
+        .replace(/<li[^>]*\bid="postBreadcrumbTitle"[^>]*>[\s\S]*?<\/li>/i, () => `<li id="postBreadcrumbTitle" class="active">${escapeHtmlText(article.title)}</li>`)
+        .replace(/<span[^>]*\bid="postCategoryBadge"[^>]*>[\s\S]*?<\/span>/i, () => `<span class="post-header-badge" id="postCategoryBadge">${escapeHtmlText(article.categoryName || 'Phối Đồ Tiểu Thư')}</span>`)
+        .replace(/<h1[^>]*\bid="postTitle"[^>]*>[\s\S]*?<\/h1>/i, () => `<h1 class="post-main-title" id="postTitle" style="font-family:var(--font-display);">${escapeHtmlText(article.title)}</h1>`)
+        .replace(/<span[^>]*\bid="postPublishDate"[^>]*>[\s\S]*?<\/span>/i, () => `<span id="postPublishDate">${escapeHtmlText(publishDate)}</span>`)
+        .replace(/<span[^>]*\bid="postAuthor"[^>]*>[\s\S]*?<\/span>/i, () => `<span id="postAuthor">${escapeHtmlText(authorName)}</span>`)
+        .replace(/<span[^>]*\bid="postReadTime"[^>]*>[\s\S]*?<\/span>/i, () => `<span id="postReadTime">${escapeHtmlText(article.readTime || '3 phút đọc')}</span>`)
+        .replace(/<span[^>]*\bid="postViews"[^>]*>[\s\S]*?<\/span>/i, () => `<span id="postViews">${escapeHtmlText(article.views || 250)}</span>`)
+        .replace(/<img id="postCoverImg"[^>]*>/i, () => `<img id="postCoverImg" src="${escapeHtmlAttr(coverRoot)}"${coverSrcset} alt="${escapeHtmlAttr(article.title)}" width="720" height="450" fetchpriority="high" decoding="async">`)
+        .replace(/<div class="post-body-text" id="postContentBody">[\s\S]*?<\/div>/i, () => `<div class="post-body-text" id="postContentBody">\n${article.content || ''}\n                </div>`)
+        .replace(/<div id="postTagsList"[^>]*><\/div>/i, () => `<div id="postTagsList" style="display:flex; gap:8px; flex-wrap:wrap;">${tagsHtml}</div>`)
+        .replace(/<div id="relatedArticlesList"[^>]*><\/div>/i, () => `<div id="relatedArticlesList" style="display:flex; flex-direction:column; gap:16px;">${relatedHtml}</div>`);
+      if (featuredProduct) {
+        const fpSlug = getProductSlug(featuredProduct);
+        const fpImg160 = toVariantImg(featuredProduct.image || '/tai-nguyen/products/coquette-1.webp', 160);
+        html = html
+          .replace(/<div class="post-shoppable-box" id="postShoppableBox" style="display:none;">/i, () => `<div class="post-shoppable-box" id="postShoppableBox" style="display:flex;">`)
+          .replace(/<img id="shoppableImg"[^>]*>/i, () => `<img id="shoppableImg" src="${escapeHtmlAttr(fpImg160)}" alt="${escapeHtmlAttr(featuredProduct.name)}" width="120" height="120" loading="lazy" decoding="async">`)
+          .replace(/<(?:h2|h4)[^>]*\bid="shoppableName"[^>]*>[\s\S]*?<\/(?:h2|h4)>/i, () => `<h2 id="shoppableName" class="shoppable-title">${escapeHtmlText(featuredProduct.name)}</h2>`)
+          .replace(/<div class="post-shoppable-price" id="shoppablePrice">[\s\S]*?<\/div>/i, () => `<div class="post-shoppable-price" id="shoppablePrice">${escapeHtmlText(fmtVnd(featuredProduct.price))}</div>`)
+          .replace(/<a id="shoppableDetailLink" href="[^"]*"/i, () => `<a id="shoppableDetailLink" href="/san-pham/${encodeURIComponent(fpSlug)}"`);
+      }
     }
 
     res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');

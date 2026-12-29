@@ -7,16 +7,17 @@ const PRODUCTS_DIR = path.join(ASSETS_DIR, 'products');
 
 const JOBS = [
   // Kitten Charm Logo (JPEG for favicon/OG, WebP for header/footer/widget)
-  { src: 'kc-logo.png', out: 'logo.jpg', width: 256, height: 256, fit: 'cover', format: 'jpeg', quality: 92 },
-  { src: 'kc-logo.png', out: 'logo-96.webp', width: 96, height: 96, fit: 'cover', quality: 92 },
+  { src: 'kc-logo.png', out: 'logo.jpg', width: 256, height: 256, fit: 'cover', format: 'jpeg', quality: 90 },
+  { src: 'kc-logo.png', out: 'logo-96.webp', width: 96, height: 96, fit: 'cover', quality: 88 },
   // Wide cover banner (luxury pink & gold 4-photo collage)
-  { src: 'kc-cover-banner.jpg', out: 'cover-banner.webp', width: 1200, height: 450, fit: 'cover', quality: 88 },
-  { src: 'kc-cover-banner.jpg', out: 'cover-banner-640.webp', width: 640, height: 240, fit: 'cover', quality: 84 },
+  { src: 'kc-cover-banner.jpg', out: 'cover-banner.webp', width: 1200, height: 450, fit: 'cover', quality: 78 },
+  { src: 'kc-cover-banner.jpg', out: 'cover-banner-640.webp', width: 640, height: 240, fit: 'cover', quality: 76 },
   // Hero LCP editorial image (real Velvet Heart Letter in pink starburst gift box!)
-  { src: 'products/velvet-1.jpg', out: 'kc-hero.webp', width: 828, quality: 86 },
-  { src: 'products/velvet-1.jpg', out: 'kc-hero-480.webp', width: 480, quality: 82 },
+  { src: 'products/velvet-1.jpg', out: 'kc-hero.webp', width: 828, height: 828, fit: 'cover', quality: 76 },
+  { src: 'products/velvet-1.jpg', out: 'kc-hero-640.webp', width: 640, height: 640, fit: 'cover', quality: 76 },
+  { src: 'products/velvet-1.jpg', out: 'kc-hero-480.webp', width: 480, height: 480, fit: 'cover', quality: 74 },
   // Boutique About poster (real Coquette Letter Edit photo)
-  { src: 'products/coquette-1.jpg', out: 'about-poster.webp', width: 720, quality: 85 },
+  { src: 'products/coquette-1.jpg', out: 'about-poster.webp', width: 720, quality: 76 },
   // Keep QR code (high clarity)
   { src: 'qr-vpbank.png', out: 'qr-vpbank.webp', width: 310, height: 310, lossless: true }
 ];
@@ -35,7 +36,23 @@ if (fs.existsSync(PRODUCTS_DIR)) {
       width: 720,
       height: 720,
       fit: 'cover',
-      quality: 85
+      quality: 76
+    });
+    JOBS.push({
+      src: `products/${file}`,
+      out: `products/${base}-400.webp`,
+      width: 400,
+      height: 400,
+      fit: 'cover',
+      quality: 75
+    });
+    JOBS.push({
+      src: `products/${file}`,
+      out: `products/${base}-160.webp`,
+      width: 160,
+      height: 160,
+      fit: 'cover',
+      quality: 74
     });
     JOBS.push({
       src: `products/${file}`,
@@ -43,7 +60,7 @@ if (fs.existsSync(PRODUCTS_DIR)) {
       width: 80,
       height: 80,
       fit: 'cover',
-      quality: 82
+      quality: 74
     });
   }
 }
@@ -75,7 +92,7 @@ async function run() {
     } else if (job.lossless) {
       pipeline = pipeline.webp({ lossless: true, effort: 6 });
     } else {
-      pipeline = pipeline.webp({ quality: job.quality || 84, effort: 5 });
+      pipeline = pipeline.webp({ quality: job.quality || 76, effort: 6, smartSubsample: true });
     }
 
     const info = await pipeline.toFile(outPath);

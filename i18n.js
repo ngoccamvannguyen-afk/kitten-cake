@@ -664,7 +664,9 @@
                 }
             });
 
-            this.applyTranslations();
+            if (currentLang !== 'vi') {
+                this.applyTranslations();
+            }
         }
     };
 

@@ -3,6 +3,14 @@ function normImg(url) {
     return /^(https?:\/\/|data:|\/)/i.test(url) ? url : '/' + String(url).replace(/^\/+/, '');
 }
 
+function toVariantImg(url, size) {
+    const normalized = normImg(url);
+    if (/^\/tai-nguyen\/products\/((?:coquette|nova|seashell|twin|velvet)-\d+)\.webp$/i.test(normalized)) {
+        return normalized.replace(/\.webp$/i, `-${size}.webp`);
+    }
+    return normalized;
+}
+
 // Kitten Charm - Products Catalog Controller
 // Displays ALL categories & products dynamically from API / content.json (NO hardcoded whitelist filter!)
 const FALLBACK_CATALOG_DATA = {
@@ -213,6 +221,32 @@ function renderCategoryChips() {
         countAllEl.textContent = allProducts.filter(p => p.status !== 'inactive').length;
     }
 
+    const isEnChip = window.KittenI18n?.getLang() === 'en';
+    const curLang = isEnChip ? 'en' : 'vi';
+    const catSig = allCategories.map(c => c.id).join(',');
+
+    const allChip = container.querySelector('[data-category="all"]');
+    if (container.getAttribute('data-lang') === curLang && container.getAttribute('data-prerendered-cats') === catSig) {
+        container.querySelectorAll('.category-chip:not([data-category="all"])').forEach(chip => {
+            const cid = chip.getAttribute('data-category');
+            const count = allProducts.filter(p => p.categoryId === cid && p.status !== 'inactive').length;
+            const badge = chip.querySelector('.chip-count');
+            if (badge) {
+                badge.textContent = count === 0 ? (isEnChip ? 'Soon' : 'Sắp ra mắt') : count;
+                badge.classList.toggle('chip-soon', count === 0);
+            }
+            chip.classList.toggle('active', activeCategory === cid);
+            chip.onclick = () => selectCategory(cid);
+        });
+        if (allChip) {
+            allChip.classList.toggle('active', activeCategory === 'all');
+            allChip.onclick = () => selectCategory('all');
+        }
+        return;
+    }
+
+    container.setAttribute('data-lang', curLang);
+    container.setAttribute('data-prerendered-cats', catSig);
     container.querySelectorAll('.category-chip:not([data-category="all"])').forEach(el => el.remove());
 
     allCategories.forEach(rawCat => {
@@ -221,7 +255,6 @@ function renderCategoryChips() {
         const chip = document.createElement('button');
         chip.className = `category-chip ${activeCategory === rawCat.id ? 'active' : ''}`;
         chip.setAttribute('data-category', rawCat.id);
-        const isEnChip = window.KittenI18n?.getLang() === 'en';
         const countBadge = count === 0
             ? `<span class="chip-count chip-soon">${isEnChip ? 'Soon' : 'Sắp ra mắt'}</span>`
             : `<span class="chip-count">${count}</span>`;
@@ -230,7 +263,6 @@ function renderCategoryChips() {
         container.appendChild(chip);
     });
 
-    const allChip = container.querySelector('[data-category="all"]');
     if (allChip) {
         allChip.classList.toggle('active', activeCategory === 'all');
         allChip.onclick = () => selectCategory('all');
@@ -328,13 +360,35 @@ function renderProductsGrid(items) {
     }
 
     if (emptyState) emptyState.style.display = 'none';
+    const curLang = isEn ? 'en' : 'vi';
+    const sig = items.map(i => `${i.id}:${i.price}`).join('|');
+
+    if (grid.getAttribute('data-prerendered-lang') === curLang && grid.getAttribute('data-prerendered-sig') === sig && grid.children.length === items.length) {
+        grid.querySelectorAll('.btn-quick-add-cart').forEach(btn => {
+            const id = btn.getAttribute('data-id');
+            const rawItem = items.find(p => p.id === id);
+            if (rawItem && !btn.disabled) {
+                btn.onclick = (e) => {
+                    e.preventDefault();
+                    openQuickAdd(rawItem);
+                };
+            }
+        });
+        return;
+    }
+
+    grid.setAttribute('data-prerendered-lang', curLang);
+    grid.setAttribute('data-prerendered-sig', sig);
     grid.innerHTML = '';
 
     items.forEach((rawItem, idx) => {
         const item = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedProduct(rawItem) : rawItem;
         const card = document.createElement('div');
         card.className = `menu-item ${item.isFeatured ? 'featured' : ''}`;
-        const imgLoadingAttr = idx < 2 ? (idx === 0 ? 'fetchpriority="high"' : '') : 'loading="lazy"';
+        const imgLoadingAttr = idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"';
+        const imgNorm = normImg(item.image);
+        const img400 = toVariantImg(imgNorm, 400);
+        const srcsetAttr = img400 !== imgNorm ? `srcset="${img400} 400w, ${imgNorm} 720w" sizes="(max-width: 600px) 92vw, (max-width: 1024px) 46vw, 340px"` : '';
         const ratingVal = Number(item.rating) || 5;
         const reviewsCount = Number(item.reviewsCount) || 50;
         const isPreOrder = item.stockStatus === 'pre_order' || item.inStock === 'pre_order' || item.isPreOrder === true;
@@ -351,7 +405,7 @@ function renderProductsGrid(items) {
             ${item.badge ? `<span class="hot-badge"><i class="fas fa-crown"></i> ${item.badge}</span>` : ''}
             <div class="menu-img">
                 <a href="/san-pham/${rawItem.slug || rawItem.id}" aria-hidden="true" tabindex="-1">
-                    <img src="${normImg(item.image)}" alt="" width="720" height="720" decoding="async" ${imgLoadingAttr}>
+                    <img src="${imgNorm}" ${srcsetAttr} alt="" width="720" height="720" decoding="async" ${imgLoadingAttr}>
                 </a>
             </div>
             <div class="menu-info">
@@ -371,7 +425,7 @@ function renderProductsGrid(items) {
                         ${item.originalPrice && Number(item.originalPrice) > Number(item.price) ? `<span class="menu-price-original">${window.KittenI18n ? window.KittenI18n.formatMoney(item.originalPrice) : formatCurrency(item.originalPrice)}</span>` : ''}
                     </div>
                     <div class="menu-card-actions">
-                        <a href="/san-pham/${rawItem.slug || rawItem.id}" class="menu-order-btn btn-view-detail"><i class="fas fa-eye"></i> <span>${isEn ? 'Details' : 'Chi tiết'}</span></a>
+                        <a href="/san-pham/${rawItem.slug || rawItem.id}" class="menu-order-btn btn-view-detail" aria-label="${isEn ? 'View details' : 'Xem chi tiết'} ${item.name.replace(/"/g, '&quot;')}"><i class="fas fa-eye"></i> <span>${isEn ? 'Details' : 'Chi tiết'}</span></a>
                         ${isOutOfStock
                             ? `<button type="button" class="menu-order-btn btn-quick-add-cart disabled" disabled style="opacity:0.6;"><i class="fas fa-ban"></i> <span>${isEn ? 'Sold Out' : 'Tạm hết'}</span></button>`
                             : `<button type="button" class="menu-order-btn btn-quick-add-cart" data-id="${rawItem.id}"><i class="fas ${isPreOrder ? 'fa-calendar-plus' : 'fa-shopping-bag'}"></i> <span>${isPreOrder ? (isEn ? 'Pre-order' : 'Đặt trước') : (isEn ? 'Add to Bag' : 'Thêm giỏ')}</span></button>`}

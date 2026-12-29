@@ -10,13 +10,21 @@ function normImg(url) {
     return /^(https?:\/\/|data:|\/)/i.test(url) ? url : '/' + String(url).replace(/^\/+/, '');
 }
 
+function toVariantImg(url, size) {
+    const normalized = normImg(url);
+    if (/^\/tai-nguyen\/products\/((?:coquette|nova|seashell|twin|velvet)-\d+)\.webp$/i.test(normalized)) {
+        return normalized.replace(/\.webp$/i, `-${size}.webp`);
+    }
+    return normalized;
+}
+
 function setImgSrcIfChanged(img, newSrc) {
     if (!img || !newSrc) return;
     const normalized = normImg(newSrc);
     try {
         const curUrl = new URL(img.getAttribute('src') || '', window.location.origin);
         const nextUrl = new URL(normalized, window.location.origin);
-        if (curUrl.pathname === nextUrl.pathname && curUrl.search === nextUrl.search) return;
+        if (curUrl.pathname === nextUrl.pathname) return;
     } catch (e) {}
     img.src = normalized;
 }
@@ -210,45 +218,55 @@ function applyContentToDOM(data) {
         const menuGrid = document.querySelector('.menu-grid');
         if (menuGrid && Array.isArray(m.items) && m.items.length > 0) {
             const activeItems = m.items.filter(rawItem => rawItem.status !== 'inactive').slice(0, 6);
-            menuGrid.setAttribute('data-lang', isEn ? 'en' : 'vi');
-            menuGrid.innerHTML = '';
-            activeItems.forEach(rawItem => {
-                const item = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedProduct(rawItem) : rawItem;
-                const isPreOrder = rawItem.stockStatus === 'pre_order' || rawItem.inStock === 'pre_order' || rawItem.isPreOrder === true;
-                const isOutOfStock = rawItem.inStock === false || rawItem.stockStatus === 'out_of_stock';
-                const card = document.createElement('div');
-                card.className = `menu-item ${item.isFeatured ? 'featured' : ''}`;
-                card.innerHTML = `
-                    ${item.badge ? `<span class="hot-badge"><i class="fas fa-crown"></i> ${item.badge}</span>` : ''}
-                    <div class="menu-img">
-                        <a href="/san-pham/${rawItem.slug || rawItem.id}" aria-hidden="true" tabindex="-1">
-                            <img src="${normImg(item.image)}" alt="" width="720" height="720" loading="lazy" decoding="async">
-                        </a>
-                    </div>
-                    <div class="menu-info">
-                        <div class="card-meta-badges">
-                            <span class="item-tag">${item.tag || (isEn ? '💎 Jewelry' : '💎 Trang Sức')}</span>
-                            ${isPreOrder ? `<span class="stock-pill pre-order"><i class="fas fa-calendar-alt"></i> <span>${isEn ? 'Pre-order 10–15d' : 'Pre-order 10–15 ngày'}</span></span>` : (isOutOfStock ? `<span class="stock-pill out-of-stock"><i class="fas fa-times-circle"></i> <span>${isEn ? 'Sold Out' : 'Tạm hết'}</span></span>` : '')}
+            const curLang = isEn ? 'en' : 'vi';
+            const sig = activeItems.map(i => `${i.id}:${i.price}`).join('|');
+            if (menuGrid.getAttribute('data-lang') === curLang && menuGrid.getAttribute('data-sig') === sig && menuGrid.children.length === activeItems.length) {
+                // Keep pre-rendered DOM intact to prevent CLS
+            } else {
+                menuGrid.setAttribute('data-lang', curLang);
+                menuGrid.setAttribute('data-sig', sig);
+                menuGrid.innerHTML = '';
+                activeItems.forEach(rawItem => {
+                    const item = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedProduct(rawItem) : rawItem;
+                    const isPreOrder = rawItem.stockStatus === 'pre_order' || rawItem.inStock === 'pre_order' || rawItem.isPreOrder === true;
+                    const isOutOfStock = rawItem.inStock === false || rawItem.stockStatus === 'out_of_stock';
+                    const imgNorm = normImg(item.image);
+                    const img400 = toVariantImg(imgNorm, 400);
+                    const srcsetAttr = img400 !== imgNorm ? `srcset="${img400} 400w, ${imgNorm} 720w" sizes="(max-width: 600px) 92vw, (max-width: 1024px) 46vw, 340px"` : '';
+                    const card = document.createElement('div');
+                    card.className = `menu-item ${item.isFeatured ? 'featured' : ''}`;
+                    card.innerHTML = `
+                        ${item.badge ? `<span class="hot-badge"><i class="fas fa-crown"></i> ${item.badge}</span>` : ''}
+                        <div class="menu-img">
+                            <a href="/san-pham/${rawItem.slug || rawItem.id}" aria-hidden="true" tabindex="-1">
+                                <img src="${imgNorm}" ${srcsetAttr} alt="" width="720" height="720" loading="lazy" decoding="async">
+                            </a>
                         </div>
-                        <h3><a href="/san-pham/${rawItem.slug || rawItem.id}" style="color:inherit; text-decoration:none;">${item.name}</a></h3>
-                        <p>${item.description || ''}</p>
-                        <div class="menu-card-bottom">
-                            <div class="menu-price-row">
-                                <div class="menu-price">${window.KittenI18n ? window.KittenI18n.formatMoney(item.price) : formatCurrency(item.price)}</div>
-                                <span class="menu-price-subtext">${item.unitSubtext || (isEn ? 'S925 • 18K' : 'Bạc S925 • 18K')}</span>
+                        <div class="menu-info">
+                            <div class="card-meta-badges">
+                                <span class="item-tag">${item.tag || (isEn ? '💎 Jewelry' : '💎 Trang Sức')}</span>
+                                ${isPreOrder ? `<span class="stock-pill pre-order"><i class="fas fa-calendar-alt"></i> <span>${isEn ? 'Pre-order 10–15d' : 'Pre-order 10–15 ngày'}</span></span>` : (isOutOfStock ? `<span class="stock-pill out-of-stock"><i class="fas fa-times-circle"></i> <span>${isEn ? 'Sold Out' : 'Tạm hết'}</span></span>` : '')}
                             </div>
-                            <div class="menu-card-actions">
-                                <a href="/san-pham/${rawItem.slug || rawItem.id}" class="menu-order-btn btn-view-detail">
-                                    <i class="fas fa-eye"></i> <span>${isEn ? 'Details' : 'Chi tiết'}</span>
-                                </a>
-                                ${isOutOfStock ? `<button type="button" class="menu-order-btn btn-quick-add-cart disabled" disabled style="opacity:0.6;"><i class="fas fa-ban"></i> <span>${isEn ? 'Sold Out' : 'Tạm hết'}</span></button>`
-                                : `<button type="button" class="menu-order-btn btn-quick-add-cart" data-item-id="${rawItem.id}"><i class="fas ${isPreOrder ? 'fa-calendar-plus' : 'fa-shopping-bag'}"></i> <span>${isPreOrder ? (isEn ? 'Pre-order' : 'Đặt trước') : (isEn ? 'Add to Bag' : 'Thêm giỏ')}</span></button>`}
+                            <h3><a href="/san-pham/${rawItem.slug || rawItem.id}" style="color:inherit; text-decoration:none;">${item.name}</a></h3>
+                            <p>${item.description || ''}</p>
+                            <div class="menu-card-bottom">
+                                <div class="menu-price-row">
+                                    <div class="menu-price">${window.KittenI18n ? window.KittenI18n.formatMoney(item.price) : formatCurrency(item.price)}</div>
+                                    <span class="menu-price-subtext">${item.unitSubtext || (isEn ? 'S925 • 18K' : 'Bạc S925 • 18K')}</span>
+                                </div>
+                                <div class="menu-card-actions">
+                                    <a href="/san-pham/${rawItem.slug || rawItem.id}" class="menu-order-btn btn-view-detail" aria-label="${isEn ? 'View details' : 'Xem chi tiết'} ${item.name.replace(/"/g, '&quot;')}">
+                                        <i class="fas fa-eye"></i> <span>${isEn ? 'Details' : 'Chi tiết'}</span>
+                                    </a>
+                                    ${isOutOfStock ? `<button type="button" class="menu-order-btn btn-quick-add-cart disabled" disabled style="opacity:0.6;"><i class="fas fa-ban"></i> <span>${isEn ? 'Sold Out' : 'Tạm hết'}</span></button>`
+                                    : `<button type="button" class="menu-order-btn btn-quick-add-cart" data-item-id="${rawItem.id}"><i class="fas ${isPreOrder ? 'fa-calendar-plus' : 'fa-shopping-bag'}"></i> <span>${isPreOrder ? (isEn ? 'Pre-order' : 'Đặt trước') : (isEn ? 'Add to Bag' : 'Thêm giỏ')}</span></button>`}
+                                </div>
                             </div>
                         </div>
-                    </div>
-                `;
-                menuGrid.appendChild(card);
-            });
+                    `;
+                    menuGrid.appendChild(card);
+                });
+            }
         }
     }
 
@@ -287,16 +305,25 @@ function applyContentToDOM(data) {
         }
         const galleryGrid = document.querySelector('.gallery-grid');
         if (galleryGrid && Array.isArray(g.items) && g.items.length > 0) {
-            galleryGrid.innerHTML = '';
-            g.items.forEach(item => {
-                const itemDiv = document.createElement('div');
-                itemDiv.className = 'gallery-item';
-                itemDiv.innerHTML = `
-                    <img src="${normImg(item.image)}" alt="${item.overlay || 'Kitten Charm Lookbook'}" width="720" height="720" loading="lazy" decoding="async">
-                    <div class="gallery-overlay">${item.overlay || 'Kitten Charm'}</div>
-                `;
-                galleryGrid.appendChild(itemDiv);
-            });
+            const gSig = g.items.map(i => normImg(i.image)).join('|');
+            if (galleryGrid.getAttribute('data-sig') === gSig && galleryGrid.children.length === g.items.length) {
+                // Keep pre-rendered gallery DOM intact to avoid CLS
+            } else {
+                galleryGrid.setAttribute('data-sig', gSig);
+                galleryGrid.innerHTML = '';
+                g.items.forEach(item => {
+                    const imgNorm = normImg(item.image);
+                    const img400 = toVariantImg(imgNorm, 400);
+                    const srcsetAttr = img400 !== imgNorm ? `srcset="${img400} 400w, ${imgNorm} 720w" sizes="(max-width: 600px) 92vw, (max-width: 1024px) 46vw, 360px"` : '';
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'gallery-item';
+                    itemDiv.innerHTML = `
+                        <img src="${imgNorm}" ${srcsetAttr} alt="${item.overlay || 'Kitten Charm Lookbook'}" width="720" height="720" loading="lazy" decoding="async">
+                        <div class="gallery-overlay">${item.overlay || 'Kitten Charm'}</div>
+                    `;
+                    galleryGrid.appendChild(itemDiv);
+                });
+            }
         }
     }
 

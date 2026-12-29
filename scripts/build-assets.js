@@ -5,6 +5,7 @@ const esbuild = require('esbuild');
 const ROOT = path.join(__dirname, '..');
 
 const JS_FILES = [
+  'kc-icons.js',
   'i18n.js',
   'app.js',
   'products.js',
@@ -12,6 +13,7 @@ const JS_FILES = [
   'blog.js',
   'post.js',
   'cart.js',
+  'cart-page.js',
   'order-tracking.js',
   'chat-widget.js'
 ];

@@ -2,7 +2,7 @@
   "general": {
     "siteTitle": "Kitten Charm - Trang Sức Charm Tiểu Thư Lấp Lánh Quận 7",
     "brandName": "Kitten Charm",
-    "logo": "/tai-nguyen/logo-96.webp?v=20261233",
+    "logo": "/tai-nguyen/logo-96.webp",
     "brandTagline": "Trang sức charm chữ cái, xà cừ ánh ngọc & pha lê hồng lấp lánh dành cho những cô nàng tiểu thư ngọt ngào, kiêu kỳ.",
     "hotline": "0898575717",
     "address": "Quận 7, TP. Hồ Chí Minh",
@@ -99,7 +99,7 @@
   },
   "brandStrip": {
     "enabled": true,
-    "image": "/tai-nguyen/cover-banner.webp?v=20261233",
+    "image": "/tai-nguyen/cover-banner.webp",
     "alt": "Kitten Charm - Dây chuyền charm chữ cái, xà cừ ánh ngọc và pha lê hồng lấp lánh"
   },
   "menu": {

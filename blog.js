@@ -26,6 +26,14 @@ function normImg(url) {
     return /^(https?:\/\/|data:|\/)/i.test(url) ? url : '/' + String(url).replace(/^\/+/, '');
 }
 
+function toVariantImg(url, size) {
+    const normalized = normImg(url);
+    if (/^\/tai-nguyen\/products\/((?:coquette|nova|seashell|twin|velvet)-\d+)\.webp$/i.test(normalized)) {
+        return normalized.replace(/\.webp$/i, `-${size}.webp`);
+    }
+    return normalized;
+}
+
 async function initBlog() {
     let data = null;
     let localTime = 0;
@@ -35,11 +43,14 @@ async function initBlog() {
     } catch (e) {}
 
     try {
-        const res = await fetch('/api/content');
-        if (res.ok) {
-            const json = await res.json();
-            if (json && json.data && (!data || (json.updatedAt || 0) >= localTime)) data = json.data;
+        if (!window.__KC_CONTENT_PROMISE__) {
+            window.__KC_CONTENT_PROMISE__ = fetch('/api/content')
+                .then(r => (r.ok ? r.json() : null))
+                .then(j => { if (j && j.data) window.__KC_SITE_CONTENT__ = j.data; return j; })
+                .catch(() => null);
         }
+        const json = await window.__KC_CONTENT_PROMISE__;
+        if (json && json.data && (!data || (json.updatedAt || 0) >= localTime)) data = json.data;
     } catch (e) {}
 
     if (!data) {
@@ -59,6 +70,26 @@ async function initBlog() {
 function renderBlogCategories() {
     const container = document.getElementById('blogCategoryChips');
     if (!container) return;
+    const isEn = window.KittenI18n?.getLang() === 'en';
+    const curLang = isEn ? 'en' : 'vi';
+    const catSig = allBlogCategories.map(c => c.id).join(',');
+    const allChip = container.querySelector('[data-category="all"]');
+
+    if (container.getAttribute('data-lang') === curLang && container.getAttribute('data-cats') === catSig) {
+        container.querySelectorAll('.category-chip:not([data-category="all"])').forEach(chip => {
+            const cid = chip.getAttribute('data-category');
+            chip.classList.toggle('active', activeBlogCategory === cid);
+            chip.onclick = () => selectBlogCategory(cid);
+        });
+        if (allChip) {
+            allChip.classList.toggle('active', activeBlogCategory === 'all');
+            allChip.onclick = () => selectBlogCategory('all');
+        }
+        return;
+    }
+
+    container.setAttribute('data-lang', curLang);
+    container.setAttribute('data-cats', catSig);
     container.querySelectorAll('.category-chip:not([data-category="all"])').forEach(el => el.remove());
 
     allBlogCategories.forEach(rawCat => {
@@ -72,7 +103,6 @@ function renderBlogCategories() {
         container.appendChild(chip);
     });
 
-    const allChip = container.querySelector('[data-category="all"]');
     if (allChip) {
         allChip.classList.toggle('active', activeBlogCategory === 'all');
         allChip.onclick = () => selectBlogCategory('all');
@@ -123,14 +153,24 @@ function renderFeaturedBanner(articles) {
         return;
     }
     const isEn = window.KittenI18n?.getLang() === 'en';
+    const curLang = isEn ? 'en' : 'vi';
     const raw = articles[0];
     const featured = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedArticle(raw) : raw;
     const slug = raw.slug || raw.id;
     banner.style.display = 'block';
+    // Keep pre-rendered banner intact when slug & language match (prevents CLS 0.55)
+    if (banner.getAttribute('data-slug') === slug && banner.getAttribute('data-lang') === curLang && banner.children.length > 0) {
+        return;
+    }
+    banner.setAttribute('data-slug', slug);
+    banner.setAttribute('data-lang', curLang);
+    const imgNorm = normImg(featured.coverImage);
+    const img400 = toVariantImg(imgNorm, 400);
+    const srcsetAttr = img400 !== imgNorm ? `srcset="${img400} 400w, ${imgNorm} 720w" sizes="(max-width: 768px) 92vw, 560px"` : '';
     banner.innerHTML = `
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items:center;">
             <div style="height:320px; overflow:hidden;">
-                <img src="${normImg(featured.coverImage)}" alt="${featured.title}" width="720" height="720" style="width:100%; height:100%; object-fit:cover;">
+                <img src="${imgNorm}" ${srcsetAttr} alt="${featured.title}" width="720" height="720" style="width:100%; height:100%; object-fit:cover;">
             </div>
             <div style="padding: 35px 30px;">
                 <span class="post-header-badge"><i class="fas fa-crown"></i> ${isEn ? 'Featured Story' : 'Bài Viết Nổi Bật'}</span>
@@ -159,19 +199,31 @@ function renderBlogGrid(articles) {
         return;
     }
     const isEn = window.KittenI18n?.getLang() === 'en';
+    const curLang = isEn ? 'en' : 'vi';
     const isShowingBanner = activeBlogCategory === 'all' && !currentSearchQuery.trim() && articles.length > 1;
     const list = isShowingBanner ? articles.slice(1) : articles;
     if (emptyState) emptyState.style.display = 'none';
+
+    const listSig = list.map(a => a.slug || a.id).join('|');
+    if (grid.getAttribute('data-lang') === curLang && grid.getAttribute('data-sig') === listSig && grid.children.length === list.length) {
+        return;
+    }
+    grid.setAttribute('data-lang', curLang);
+    grid.setAttribute('data-sig', listSig);
     grid.innerHTML = '';
 
     list.forEach(rawArt => {
         const art = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedArticle(rawArt) : rawArt;
         const slug = rawArt.slug || rawArt.id;
+        const imgNorm = normImg(art.coverImage);
+        const img400 = toVariantImg(imgNorm, 400);
+        const srcsetAttr = img400 !== imgNorm ? `srcset="${img400} 400w, ${imgNorm} 720w" sizes="(max-width: 600px) 92vw, (max-width: 1024px) 46vw, 360px"` : '';
         const card = document.createElement('div');
         card.className = 'blog-card';
+        card.setAttribute('data-slug', slug);
         card.innerHTML = `
             <div class="blog-card-img">
-                <a href="/blog/${slug}" aria-hidden="true" tabindex="-1"><img src="${normImg(art.coverImage)}" alt="" width="720" height="720" loading="lazy"></a>
+                <a href="/blog/${slug}" aria-hidden="true" tabindex="-1"><img src="${imgNorm}" ${srcsetAttr} alt="" width="720" height="720" loading="lazy"></a>
                 <span class="blog-card-category">${art.categoryName || 'Kitten Charm'}</span>
             </div>
             <div class="blog-card-body">
@@ -182,8 +234,8 @@ function renderBlogGrid(articles) {
                 <h3 class="blog-card-title"><a href="/blog/${slug}">${art.title}</a></h3>
                 <p class="blog-card-excerpt">${art.excerpt || ''}</p>
                 <div class="blog-card-footer">
-                    <span style="font-size:0.8rem; color:#6b535f;"><i class="fas fa-eye"></i> ${art.views || 100} ${isEn ? 'views' : 'lượt xem'}</span>
-                    <a href="/blog/${slug}" class="btn-read-more">${isEn ? 'Read More' : 'Đọc chi tiết'} <i class="fas fa-arrow-right"></i></a>
+                    <span style="font-size:0.8rem; color:#5d4850;"><i class="fas fa-eye"></i> ${art.views || 100} ${isEn ? 'views' : 'lượt xem'}</span>
+                    <a href="/blog/${slug}" class="btn-read-more" aria-label="${isEn ? 'Read more:' : 'Đọc chi tiết:'} ${art.title.replace(/"/g, '&quot;')}">${isEn ? 'Read More' : 'Đọc chi tiết'} <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
         `;

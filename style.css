@@ -9,6 +9,26 @@
 }
 
 @font-face {
+    font-family: 'Cormorant Garamond Fallback';
+    src: local('Georgia'), local('Times New Roman');
+    font-style: normal;
+    size-adjust: 94%;
+    ascent-override: 97%;
+    descent-override: 27%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Cormorant Garamond Fallback';
+    src: local('Georgia Italic'), local('Georgia'), local('Times New Roman');
+    font-style: italic;
+    size-adjust: 94%;
+    ascent-override: 97%;
+    descent-override: 27%;
+    line-gap-override: 0%;
+}
+
+@font-face {
     font-family: 'Playfair Display Fallback';
     src: local('Georgia Italic'), local('Georgia'), local('Times New Roman');
     font-style: italic;
@@ -28,7 +48,7 @@
     --coq-rose-deep: #b55779;
     --coq-gold-light: #ead29c;
     --coq-gold: #c8a055;
-    --coq-gold-text: #8c631c;
+    --coq-gold-text: #6e4a0d;
     --coq-ink: #523741;
     --coq-muted: #7a5c67;
 
@@ -36,7 +56,7 @@
     --primary-btn-bg: #c96c8d;
     --primary-btn-hover: #b25577;
     --secondary-color: #fce7f0;
-    --accent-color: #966d22;
+    --accent-color: #754e0f;
     --gold-accent: #c8a055;
     --gold-bright: #ead29c;
     --gold-sparkle: #d9b673;
@@ -56,7 +76,7 @@
     --border-radius: 20px;
     --box-shadow: 0 14px 36px rgba(201, 118, 149, 0.14);
     --font-main: 'Be Vietnam Pro', 'Be Vietnam Pro Fallback', sans-serif;
-    --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    --font-display: 'Cormorant Garamond', 'Cormorant Garamond Fallback', Georgia, serif;
 }
 
 .sr-only {
@@ -75,6 +95,32 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+/* Inline SVG icon wrapper — reserves 1em x 1em to prevent CLS before kc-icons.min.js runs */
+i[class*="fa-"] {
+    font-style: normal;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+    line-height: 1;
+}
+i[class*="fa-"] > svg.kc-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.fa-spin {
+    animation: kcSpin 1s linear infinite;
+}
+@keyframes kcSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
 
 html {
@@ -362,7 +408,7 @@ h1, h2, h3 {
     max-width: 500px;
     margin-left: auto;
     height: auto;
-    aspect-ratio: 828 / 1000;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     display: block;
     border-radius: 28px;
@@ -1559,8 +1605,12 @@ h1, h2, h3 {
 
 /* --- 3. Breadcrumb Bar & Page Body Offsets --- */
 body.pdp-page,
-body.cart-page {
-    padding-top: 80px;
+body.cart-page,
+body.products-catalog-page,
+body.blog-list-page,
+body.post-detail-page,
+body.order-tracking-page {
+    padding-top: 74px;
 }
 
 .breadcrumb-bar {
@@ -1570,6 +1620,7 @@ body.cart-page {
 }
 .breadcrumb-list {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     list-style: none;
@@ -1646,6 +1697,7 @@ body.cart-page {
     margin-top: 16px;
     overflow-x: auto;
     padding-bottom: 6px;
+    min-height: 84px;
 }
 .pdp-thumb-item {
     width: 76px;
@@ -3581,14 +3633,16 @@ body.cart-page {
     border-bottom: 1px solid #f5e4e8;
     margin-bottom: 24px;
     font-size: 0.88rem;
-    color: #777;
+    color: #5d4850;
 }
 .post-cover-wrap {
     width: 100%;
-    max-height: 420px;
+    aspect-ratio: 16 / 10;
+    max-height: 450px;
     border-radius: 14px;
     overflow: hidden;
     margin-bottom: 26px;
+    background: #fff5f9;
 }
 .post-cover-wrap img {
     width: 100%;
@@ -3646,15 +3700,17 @@ body.cart-page {
 .post-shoppable-info {
     flex: 1;
 }
-.post-shoppable-info h4 {
+.post-shoppable-info h4,
+.post-shoppable-info .shoppable-title {
     font-size: 1.15rem;
+    font-weight: 700;
     color: #222;
     margin-bottom: 4px;
 }
 .post-shoppable-price {
     font-size: 1.1rem;
     font-weight: 800;
-    color: var(--accent-color);
+    color: #754e0f;
     margin-bottom: 8px;
 }
 
@@ -3803,11 +3859,6 @@ body.cart-page {
     50% { transform: translateY(-6px) rotate(-0.4deg); }
 }
 
-@keyframes coqShimmer {
-    0% { background-position: -180% center; }
-    100% { background-position: 180% center; }
-}
-
 /* Global Whisper Milk-Pink Silk Canvas with Subtle Lace Micro-Dots */
 body {
     background-color: #fff6f9 !important;
@@ -3875,17 +3926,20 @@ h1, h2, h3, h4 {
     margin: 12px 0 0;
 }
 
+.section-title.text-left p {
+    margin-left: 0;
+    margin-right: 0;
+}
+
 .highlight {
     font-family: var(--font-display) !important;
     font-style: italic !important;
     font-weight: 700 !important;
-    background: linear-gradient(120deg, #b85d7e 0%, #c89b49 48%, #d47c9b 100%) !important;
-    background-size: 200% auto !important;
+    background: linear-gradient(120deg, #a64a6c 0%, #9b701d 50%, #a64a6c 100%) !important;
     -webkit-background-clip: text !important;
     background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
-    color: #b85d7e !important;
-    animation: coqShimmer 6.5s linear infinite;
+    color: #a64a6c !important;
 }
 
 /* Pearl-Blush Translucent Header */
@@ -4008,12 +4062,12 @@ h1, h2, h3, h4 {
 }
 
 .btn-lang-toggle {
-    color: #7a5c67 !important;
+    color: #5c3f49 !important;
 }
 
 .btn-lang-toggle.active {
     background: #fce7f0 !important;
-    color: #8f651d !important;
+    color: #6b480e !important;
 }
 
 .mobile-menu-btn {
@@ -4288,7 +4342,7 @@ h1, h2, h3, h4 {
 
 .hot-badge {
     background: #fce7f0 !important;
-    color: #8f651d !important;
+    color: #6b480e !important;
     border: 1px solid #d9b673 !important;
     box-shadow: 0 5px 14px rgba(201, 118, 149, 0.2) !important;
     font-weight: 700 !important;
@@ -4320,7 +4374,7 @@ h1, h2, h3, h4 {
 
 .menu-price-subtext,
 .menu-price-original {
-    color: #9a7c87 !important;
+    color: #6d515b !important;
 }
 
 .item-tag {
@@ -4494,7 +4548,7 @@ h1, h2, h3, h4 {
 }
 
 .btn-read-more {
-    color: #966d22 !important;
+    color: #754e0f !important;
     font-weight: 700 !important;
 }
 
@@ -4521,7 +4575,7 @@ h1, h2, h3, h4 {
 .breadcrumb-list .active,
 .breadcrumb-list li.active,
 .breadcrumb-bar .current {
-    color: #966d22 !important;
+    color: #754e0f !important;
     font-weight: 700 !important;
 }
 
@@ -4902,6 +4956,7 @@ h1, h2, h3, h4 {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
     gap: 7px;
+    min-height: 134px;
 }
 
 .letter-grid-az.compact {
@@ -5128,7 +5183,7 @@ h1, h2, h3, h4 {
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #966d22;
+    color: #6f4d10;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -5208,6 +5263,69 @@ h1, h2, h3, h4 {
     font-size: 0.84rem;
     font-weight: 600;
     line-height: 1.4;
+}
+
+/* Mobile Header Overflow Fix (375px-576px) — overrides Coquette !important desktop rules */
+@media (max-width: 576px) {
+    .header .container,
+    .header-container {
+        padding: 0 10px !important;
+        gap: 6px !important;
+    }
+    .header .logo {
+        font-size: 1.24rem !important;
+        gap: 6px !important;
+        white-space: nowrap !important;
+        min-width: 0 !important;
+        flex-shrink: 1 !important;
+    }
+    .header .logo img {
+        width: 34px !important;
+        height: 34px !important;
+        flex-shrink: 0 !important;
+    }
+    .header-btn,
+    .header-right-actions {
+        gap: 6px !important;
+        flex-shrink: 0 !important;
+    }
+    .header-btn > .btn-primary,
+    .header-right-actions > .btn {
+        display: none !important;
+    }
+    .lang-switcher-wrap {
+        min-width: auto !important;
+        min-height: 30px !important;
+    }
+    .btn-lang-toggle {
+        padding: 4px 6px !important;
+        font-size: 0.7rem !important;
+        gap: 2px !important;
+    }
+    .btn-lang-toggle .flag-icon {
+        font-size: 0.76rem !important;
+    }
+    .cart-trigger-btn {
+        width: 34px !important;
+        height: 34px !important;
+        flex-shrink: 0 !important;
+    }
+    .mobile-menu-btn {
+        width: 36px !important;
+        height: 36px !important;
+        flex-shrink: 0 !important;
+    }
+    .kc-chat-widget-wrapper {
+        bottom: 14px !important;
+        right: 12px !important;
+    }
+    .kc-chat-trigger-btn {
+        padding: 9px 14px !important;
+        gap: 7px !important;
+    }
+    .kc-chat-btn-text {
+        font-size: 12.5px !important;
+    }
 }
 .preorder-leadtime-note i {
     color: #c8a055;

@@ -1,6 +1,7 @@
 // Kitten Charm - Article Detail Controller
 let currentArticle = null;
 let currentFeaturedProduct = null;
+let isInitialPostRender = true;
 
 document.addEventListener('DOMContentLoaded', () => {
     initPostDetail();
@@ -38,6 +39,14 @@ function updateCartBadge() {
 function normImg(url) {
     if (!url) return '';
     return /^(https?:\/\/|data:|\/)/i.test(url) ? url : '/' + url.replace(/^\/+/, '');
+}
+
+function toThumb160(url) {
+    const normalized = normImg(url);
+    if (/^\/tai-nguyen\/products\/((?:coquette|nova|seashell|twin|velvet)-\d+)\.webp$/i.test(normalized)) {
+        return normalized.replace(/\.webp$/i, '-160.webp');
+    }
+    return normalized;
 }
 
 async function initPostDetail() {
@@ -97,49 +106,66 @@ function renderArticle(rawArt, related) {
     window._currentRelatedArticles = related;
     const isEn = window.KittenI18n && window.KittenI18n.getLang() === 'en';
     const art = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedArticle(rawArt) : rawArt;
+    const articleEl = document.querySelector('article.post-main-content');
+    const canHydrateSsr = Boolean(
+        isInitialPostRender && !isEn && articleEl &&
+        articleEl.getAttribute('data-ssr-slug') === (rawArt.slug || rawArt.id) &&
+        articleEl.getAttribute('data-ssr-lang') === 'vi'
+    );
+    isInitialPostRender = false;
 
-    document.title = `${art.title} - Kitten Charm`;
-    const bc = document.getElementById('postBreadcrumbTitle'); if (bc) bc.textContent = art.title;
-    const cat = document.getElementById('postCategoryBadge'); if (cat) cat.textContent = art.categoryName || 'Kitten Charm';
-    const tEl = document.getElementById('postTitle'); if (tEl) tEl.textContent = art.title;
-    const dEl = document.getElementById('postPublishDate'); if (dEl) dEl.textContent = art.publishDate || '';
-    const aEl = document.getElementById('postAuthor'); if (aEl) aEl.textContent = art.author || 'Kitten Charm';
-    const rEl = document.getElementById('postReadTime'); if (rEl) rEl.textContent = art.readTime || '3 phút đọc';
-    const vEl = document.getElementById('postViews'); if (vEl) vEl.textContent = art.views || 250;
-    const coverImg = document.getElementById('postCoverImg');
-    if (coverImg && art.coverImage) {
-        const norm = normImg(art.coverImage);
-        if (coverImg.getAttribute('src') !== norm) coverImg.src = norm;
-        coverImg.alt = art.title;
+    if (!canHydrateSsr) {
+        document.title = `${art.title} - Kitten Charm`;
+        const bc = document.getElementById('postBreadcrumbTitle'); if (bc) bc.textContent = art.title;
+        const cat = document.getElementById('postCategoryBadge'); if (cat) cat.textContent = art.categoryName || 'Kitten Charm';
+        const tEl = document.getElementById('postTitle'); if (tEl) tEl.textContent = art.title;
+        const dEl = document.getElementById('postPublishDate'); if (dEl) dEl.textContent = art.publishDate || '';
+        const aEl = document.getElementById('postAuthor'); if (aEl) aEl.textContent = art.author || 'Kitten Charm';
+        const rEl = document.getElementById('postReadTime'); if (rEl) rEl.textContent = art.readTime || '3 phút đọc';
+        const vEl = document.getElementById('postViews'); if (vEl) vEl.textContent = art.views || 250;
+        const coverImg = document.getElementById('postCoverImg');
+        if (coverImg && art.coverImage) {
+            const norm = normImg(art.coverImage);
+            if (coverImg.getAttribute('src') !== norm) coverImg.src = norm;
+            coverImg.alt = art.title;
+        }
+        const body = document.getElementById('postContentBody');
+        if (body) body.innerHTML = art.content || '';
     }
-    const body = document.getElementById('postContentBody');
-    if (body) body.innerHTML = art.content || '';
 
     const shopBox = document.getElementById('postShoppableBox');
     if (shopBox && currentFeaturedProduct) {
-        shopBox.style.display = 'flex';
         const tProd = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedProduct(currentFeaturedProduct) : currentFeaturedProduct;
-        document.getElementById('shoppableImg').src = normImg(currentFeaturedProduct.image);
-        document.getElementById('shoppableName').textContent = tProd.name;
-        document.getElementById('shoppablePrice').textContent = formatCurrency(currentFeaturedProduct.price);
-        const link = document.getElementById('shoppableDetailLink');
-        link.href = `/san-pham/${currentFeaturedProduct.slug || currentFeaturedProduct.id}`;
-        link.textContent = isEn ? 'View Piece' : 'Xem chi tiết';
+        if (!canHydrateSsr) {
+            shopBox.style.display = 'flex';
+            document.getElementById('shoppableImg').src = toThumb160(currentFeaturedProduct.image);
+            document.getElementById('shoppableName').textContent = tProd.name;
+            document.getElementById('shoppablePrice').textContent = formatCurrency(currentFeaturedProduct.price);
+            const link = document.getElementById('shoppableDetailLink');
+            link.href = `/san-pham/${currentFeaturedProduct.slug || currentFeaturedProduct.id}`;
+            link.textContent = isEn ? 'View Piece' : 'Xem chi tiết';
+        }
         const addBtn = document.getElementById('shoppableAddCartBtn');
-        addBtn.innerHTML = `<i class="fas fa-shopping-bag"></i> <span>${isEn ? 'Add to Bag' : 'Thêm vào túi'}</span>`;
-        addBtn.onclick = () => {
-            addToCartQuick(currentFeaturedProduct);
-            showToast(isEn ? `Added ${tProd.name} to bag!` : `Đã thêm ${currentFeaturedProduct.name} vào túi đồ!`);
-            updateCartBadge();
-        };
+        if (addBtn) {
+            if (!canHydrateSsr) {
+                addBtn.innerHTML = `<i class="fas fa-shopping-bag"></i> <span>${isEn ? 'Add to Bag' : 'Thêm vào túi'}</span>`;
+            }
+            addBtn.onclick = () => {
+                addToCartQuick(currentFeaturedProduct);
+                showToast(isEn ? `Added ${tProd.name} to bag!` : `Đã thêm ${currentFeaturedProduct.name} vào túi đồ!`);
+                updateCartBadge();
+            };
+        }
     }
+
+    if (canHydrateSsr) return;
 
     const tagsEl = document.getElementById('postTagsList');
     if (tagsEl && Array.isArray(art.tags)) {
         tagsEl.innerHTML = '';
         art.tags.forEach(t => {
             const span = document.createElement('span');
-            span.style.cssText = 'background:#fde4ef; color:#c2186e; padding:4px 10px; border-radius:12px; font-size:0.8rem; font-weight:700;';
+            span.style.cssText = 'background:#fde4ef; color:#9e1058; padding:4px 10px; border-radius:12px; font-size:0.8rem; font-weight:700;';
             span.textContent = `#${t}`;
             tagsEl.appendChild(span);
         });
@@ -153,12 +179,12 @@ function renderArticle(rawArt, related) {
             const item = document.createElement('div');
             item.style.cssText = 'display:flex; gap:12px; align-items:center;';
             item.innerHTML = `
-                <img src="${normImg(r.coverImage)}" alt="" width="70" height="70" loading="lazy" style="width:70px; height:70px; object-fit:cover; border-radius:10px; flex-shrink:0;">
+                <img src="${toThumb160(r.coverImage)}" alt="" width="70" height="70" loading="lazy" decoding="async" style="width:70px; height:70px; object-fit:cover; border-radius:10px; flex-shrink:0;">
                 <div>
-                    <h4 style="font-size:0.92rem; margin:0 0 4px 0; line-height:1.4;">
+                    <h3 style="font-size:0.92rem; margin:0 0 4px 0; line-height:1.4; font-weight:700;">
                         <a href="/blog/${rawR.slug || rawR.id}" style="color:#23141c; text-decoration:none;">${r.title}</a>
-                    </h4>
-                    <span style="font-size:0.75rem; color:#6b535f;"><i class="fas fa-calendar-alt"></i> ${r.publishDate}</span>
+                    </h3>
+                    <span style="font-size:0.75rem; color:#5d4850;"><i class="fas fa-calendar-alt"></i> ${r.publishDate}</span>
                 </div>
             `;
             relEl.appendChild(item);
