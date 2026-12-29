@@ -139,7 +139,7 @@ function updateCartBadge() {
 function parseUrlParams() {
     const params = new URLSearchParams(window.location.search);
     const cat = params.get('category');
-    const q = params.get('search');
+    const q = params.get('q') || params.get('search');
     if (cat) activeCategory = cat;
     if (q) {
         currentSearchTerm = q;

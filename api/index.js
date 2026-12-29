@@ -18,7 +18,8 @@ app.use((req, res, next) => {
     '/upload', '/backup', '/restore', '/categories', '/articles', '/blog-categories'
   ];
   const isHtmlOrStatic = req.url.includes('.html') || req.url.includes('.js') || req.url.includes('.css');
-  if (!isHtmlOrStatic && apiEndpoints.some(ep => req.url === ep || req.url.startsWith(ep + '/') || req.url.startsWith(ep + '?'))) {
+  const isCatalogHtmlPage = req.method === 'GET' && /^\/products(?:\?|$)/i.test(req.url);
+  if (!isHtmlOrStatic && !isCatalogHtmlPage && apiEndpoints.some(ep => req.url === ep || req.url.startsWith(ep + '/') || req.url.startsWith(ep + '?'))) {
     req.url = '/api' + req.url;
   }
   next();
@@ -204,10 +205,18 @@ app.get(['/sitemap.xml', '/api/sitemap.xml'], (req, res) => {
     .replace(/'/g, '&apos;');
 
   const data = readContent() || {};
+  const globalLastmod = (() => {
+    const ts = Number(data.updatedAt);
+    if (!Number.isNaN(ts) && ts > 0) {
+      try { return new Date(ts).toISOString().slice(0, 10); } catch (e) {}
+    }
+    return '2026-12-29';
+  })();
+
   const urls = [
-    { loc: `${baseUrl}/`, changefreq: 'daily', priority: '1.0' },
-    { loc: `${baseUrl}/products.html`, changefreq: 'daily', priority: '0.9' },
-    { loc: `${baseUrl}/blog.html`, changefreq: 'weekly', priority: '0.8' }
+    { loc: `${baseUrl}/`, lastmod: globalLastmod, changefreq: 'daily', priority: '1.0' },
+    { loc: `${baseUrl}/products`, lastmod: globalLastmod, changefreq: 'daily', priority: '0.9' },
+    { loc: `${baseUrl}/blog`, lastmod: globalLastmod, changefreq: 'weekly', priority: '0.8' }
   ];
 
   const items = Array.isArray(data?.menu?.items) ? data.menu.items : [];
@@ -216,6 +225,7 @@ app.get(['/sitemap.xml', '/api/sitemap.xml'], (req, res) => {
       const slug = getProductSlug(item);
       urls.push({
         loc: `${baseUrl}/san-pham/${encodeURIComponent(slug)}`,
+        lastmod: globalLastmod,
         changefreq: 'weekly',
         priority: '0.8'
       });
@@ -233,7 +243,7 @@ app.get(['/sitemap.xml', '/api/sitemap.xml'], (req, res) => {
       };
       const lmDate = (typeof article.updatedDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(article.updatedDate.trim()))
         ? article.updatedDate.trim()
-        : (typeof article.publishDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(article.publishDate.trim()) ? article.publishDate.trim() : '');
+        : (typeof article.publishDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(article.publishDate.trim()) ? article.publishDate.trim() : globalLastmod);
       if (lmDate) {
         entry.lastmod = lmDate;
       }
@@ -319,6 +329,81 @@ function safeJsonLd(obj) {
   return JSON.stringify(obj).replace(/</g, '\\u003c');
 }
 
+function sendNotFoundPage(res) {
+  try {
+    const notFoundPath = path.join(__dirname, '..', '404.html');
+    const html404 = fs.readFileSync(notFoundPath, 'utf8');
+    res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    return res.status(404).send(html404);
+  } catch (e) {
+    res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+    return res.status(404).send('<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow"><title>404 - Không tìm thấy trang | Kitten Charm</title></head><body><h1>404 - Không tìm thấy trang</h1><p><a href="/">Về Trang chủ</a> | <a href="/products">Xem Bộ sưu tập</a></p></body></html>');
+  }
+}
+
+function buildTocAndInjectHeadingIds(rawHtml) {
+  const html = String(rawHtml || '');
+  const usedIds = new Map();
+  const headings = [];
+
+  const updatedHtml = html.replace(/<(h[23])([^>]*)>([\s\S]*?)<\/\1>/gi, (full, tag, attrs, inner) => {
+    const level = tag.toLowerCase() === 'h2' ? 2 : 3;
+    const text = stripHtmlTags(inner);
+    if (!text) return full;
+
+    let idMatch = attrs.match(/\bid\s*=\s*["']([^"']+)["']/i);
+    let finalId = idMatch ? idMatch[1].trim() : '';
+    let newAttrs = attrs;
+    if (!finalId) {
+      const baseSlug = slugifyVi(text) || `muc-${headings.length + 1}`;
+      const count = (usedIds.get(baseSlug) || 0) + 1;
+      usedIds.set(baseSlug, count);
+      finalId = count === 1 ? baseSlug : `${baseSlug}-${count}`;
+      newAttrs = `${attrs} id="${escapeHtmlAttr(finalId)}"`;
+    } else {
+      usedIds.set(finalId, (usedIds.get(finalId) || 0) + 1);
+    }
+
+    headings.push({ level, id: finalId, text });
+    return `<${tag}${newAttrs}>${inner}</${tag}>`;
+  });
+
+  let tocHtml = '';
+  if (headings.length >= 2) {
+    const itemsHtml = headings.map((h) => {
+      const cls = h.level === 3 ? ' class="toc-subitem"' : '';
+      return `<li${cls}><a href="#${escapeHtmlAttr(h.id)}">${escapeHtmlText(h.text)}</a></li>`;
+    }).join('\n          ');
+    tocHtml = `<nav class="post-toc" id="postToc" aria-label="Mục lục bài viết">
+        <div class="post-toc-header">
+          <span class="post-toc-title"><i class="fas fa-list-ul"></i> Mục lục bài viết</span>
+          <button type="button" class="post-toc-toggle" id="postTocToggle" aria-expanded="true" aria-controls="postTocList">Thu gọn</button>
+        </div>
+        <ol class="post-toc-list" id="postTocList">
+          ${itemsHtml}
+        </ol>
+      </nav>`;
+  }
+
+  return { contentHtml: updatedHtml, tocHtml };
+}
+
+const PRODUCT_DEFAULT_FAQS = [
+  {
+    q: 'Đặt trước (Pre-order) dây chuyền charm chữ cái mất bao lâu?',
+    a: 'Các thiết kế Pre-order tại Kitten Charm có thời gian chuẩn bị từ 10–15 ngày kể từ khi xác nhận đơn. Ngay khi hàng về boutique Quận 7, shop sẽ kiểm định kỹ và đóng hộp giao hỏa tốc cho nàng.'
+  },
+  {
+    q: 'Dây chuyền mạ vàng 18K có an toàn cho da nhạy cảm không?',
+    a: 'Sản phẩm sử dụng dây thép titan hoặc đồng thân thiện môi trường mạ vàng thật, không chứa niken hay chì nên dịu nhẹ với da nhạy cảm. Để giữ màu bền đẹp, nàng nên tháo ra khi tắm hoặc tiếp xúc trực tiếp với nước hoa.'
+  },
+  {
+    q: 'Mỗi đơn hàng có tặng kèm hộp quà và bảo hành không?',
+    a: 'Mỗi đơn hàng đều tặng kèm hộp trang sức, hộp bảo vệ và túi chống oxy hóa. Kitten Charm hỗ trợ đổi trả trong 7 ngày, đổi mới miễn phí trong 3 tháng nếu lỗi chất lượng và bảo hành kỹ thuật 6 tháng.'
+  }
+];
+
 function renderProductHtml(req, res) {
   try {
     const templatePath = path.join(__dirname, '..', 'product.html');
@@ -337,7 +422,7 @@ function renderProductHtml(req, res) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Sản phẩm đã ngừng kinh doanh (410) - Kitten Charm</title>
-  <link rel="stylesheet" href="/style.min.css?v=20261241">
+  <link rel="stylesheet" href="/style.min.css?v=20261242">
 </head>
 <body style="background:#fff6fa; color:#23141c; font-family:'Be Vietnam Pro',sans-serif; margin:0; padding:60px 20px; text-align:center;">
   <main style="max-width:560px; margin:0 auto; background:#fff; border:1px solid rgba(201,162,75,0.35); border-radius:20px; padding:40px 28px; box-shadow:0 12px 32px rgba(194,24,110,0.08);">
@@ -345,16 +430,19 @@ function renderProductHtml(req, res) {
     <h1 style="font-family:'Cormorant Garamond',serif; font-size:2rem; margin:0 0 14px;">Sản phẩm cũ đã ngừng kinh doanh</h1>
     <p style="line-height:1.65; color:#5d4850; margin:0 0 26px;">Đường dẫn này thuộc danh mục cũ không còn hoạt động. Hiện tại <strong>Kitten Charm</strong> chuyên thiết kế <strong>dây chuyền charm chữ cái A–Z, xà cừ ánh ngọc &amp; pha lê hồng mạ vàng 18K</strong> phong cách Coquette tiểu thư.</p>
     <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-      <a href="/products.html" class="btn btn-primary" style="text-decoration:none; padding:12px 22px; border-radius:999px;">Khám phá Bộ Sưu Tập</a>
+      <a href="/products" class="btn btn-primary" style="text-decoration:none; padding:12px 22px; border-radius:999px;">Khám phá Bộ Sưu Tập</a>
       <a href="/" class="btn btn-outline" style="text-decoration:none; padding:12px 22px; border-radius:999px;">Về Trang Chủ</a>
     </div>
   </main>
 </body>
 </html>`);
     }
+    if (requestedKey && !exactProduct) {
+      return sendNotFoundPage(res);
+    }
     const product =
       exactProduct ||
-      items.find(i => i && i.id === 'prod_1') ||
+      items.find(i => i && i.id === 'kc_1') ||
       items[0] ||
       null;
 
@@ -393,7 +481,8 @@ function renderProductHtml(req, res) {
           : `<div class="pdp-stock-status in-stock" id="pdpStockStatus"><i class="fas fa-check-circle"></i> Chữ ${activeLetter} • Sẵn hàng tại boutique</div>`);
       const thumbsHtml = gallery.map((imgUrl, idx) => {
         const t160 = toVariantImg(imgUrl, 160);
-        return `<div class="pdp-thumb-item ${idx === 0 ? 'active' : ''}" data-img="${escapeHtmlAttr(imgUrl)}"><img src="${escapeHtmlAttr(t160)}" alt="" width="76" height="76" decoding="async"></div>`;
+        const thumbAlt = `${product.name} - góc chụp ${idx + 1} Kitten Charm`;
+        return `<div class="pdp-thumb-item ${idx === 0 ? 'active' : ''}" data-img="${escapeHtmlAttr(imgUrl)}"><img src="${escapeHtmlAttr(t160)}" alt="${escapeHtmlAttr(thumbAlt)}" width="76" height="76" decoding="async"></div>`;
       }).join('');
       const flavorsHtml = flavors.map((fObj, idx) => {
         const lowerName = String(fObj.name || '').toLowerCase();
@@ -428,15 +517,29 @@ function renderProductHtml(req, res) {
           ? 'https://schema.org/PreOrder'
           : 'https://schema.org/InStock';
 
+      const productMaterial = (product.details && product.details.material)
+        ? String(product.details.material)
+        : 'Thép titan / Đồng thân thiện môi trường mạ vàng 18K';
+      const productLength = (product.details && product.details.length)
+        ? String(product.details.length)
+        : '40 + 5cm (có thể điều chỉnh)';
+      const productSize = (product.details && product.details.size)
+        ? String(product.details.size)
+        : 'Đo thủ công có thể sai số nhỏ';
+      const productColors = flavors.map(f => String(f.name || '').trim()).filter(Boolean);
+
       const jsonLd = {
         '@context': 'https://schema.org',
         '@graph': [
           {
             '@type': 'Product',
+            '@id': `${canonicalUrl}#product`,
             name: product.name,
             description: rawDesc,
-            image: [primaryImgAbs],
+            image: gallery.map(toAbsoluteUrl),
             sku: canonicalId,
+            material: productMaterial,
+            color: productColors.length > 0 ? productColors : ['Gold', 'Silver'],
             brand: {
               '@type': 'Brand',
               name: 'Kitten Charm'
@@ -446,10 +549,78 @@ function renderProductHtml(req, res) {
               url: canonicalUrl,
               priceCurrency: 'VND',
               price: Number(product.price) || 0,
+              priceValidUntil: '2027-12-31',
               availability,
+              itemCondition: 'https://schema.org/NewCondition',
               seller: {
+                '@id': `${SITE_BASE_URL}/#jewelrystore`,
                 '@type': 'Organization',
                 name: 'Kitten Charm'
+              },
+              shippingDetails: [
+                {
+                  '@type': 'OfferShippingDetails',
+                  shippingRate: {
+                    '@type': 'MonetaryAmount',
+                    value: 20000,
+                    currency: 'VND'
+                  },
+                  shippingDestination: {
+                    '@type': 'DefinedRegion',
+                    addressCountry: 'VN',
+                    addressRegion: 'TP. Hồ Chí Minh'
+                  },
+                  deliveryTime: {
+                    '@type': 'ShippingDeliveryTime',
+                    handlingTime: {
+                      '@type': 'QuantitativeValue',
+                      minValue: 10,
+                      maxValue: 15,
+                      unitCode: 'DAY'
+                    },
+                    transitTime: {
+                      '@type': 'QuantitativeValue',
+                      minValue: 0,
+                      maxValue: 1,
+                      unitCode: 'DAY'
+                    }
+                  }
+                },
+                {
+                  '@type': 'OfferShippingDetails',
+                  shippingRate: {
+                    '@type': 'MonetaryAmount',
+                    value: 30000,
+                    currency: 'VND'
+                  },
+                  shippingDestination: {
+                    '@type': 'DefinedRegion',
+                    addressCountry: 'VN'
+                  },
+                  deliveryTime: {
+                    '@type': 'ShippingDeliveryTime',
+                    handlingTime: {
+                      '@type': 'QuantitativeValue',
+                      minValue: 10,
+                      maxValue: 15,
+                      unitCode: 'DAY'
+                    },
+                    transitTime: {
+                      '@type': 'QuantitativeValue',
+                      minValue: 2,
+                      maxValue: 4,
+                      unitCode: 'DAY'
+                    }
+                  }
+                }
+              ],
+              hasMerchantReturnPolicy: {
+                '@type': 'MerchantReturnPolicy',
+                applicableCountry: 'VN',
+                returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                merchantReturnDays: 7,
+                returnMethod: 'https://schema.org/ReturnByMail',
+                returnFees: 'https://schema.org/ReturnShippingFees'
               }
             }
           },
@@ -457,9 +628,21 @@ function renderProductHtml(req, res) {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${SITE_BASE_URL}/` },
-              { '@type': 'ListItem', position: 2, name: 'Bộ sưu tập', item: `${SITE_BASE_URL}/products.html` },
+              { '@type': 'ListItem', position: 2, name: 'Bộ sưu tập', item: `${SITE_BASE_URL}/products` },
               { '@type': 'ListItem', position: 3, name: product.name, item: canonicalUrl }
             ]
+          },
+          {
+            '@type': 'FAQPage',
+            '@id': `${canonicalUrl}#faq`,
+            mainEntity: PRODUCT_DEFAULT_FAQS.map(f => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: f.a
+              }
+            }))
           }
         ]
       };
@@ -492,7 +675,10 @@ function renderProductHtml(req, res) {
         .replace(/<span class="selected-flavor-name" id="selectedFlavorName">[\s\S]*?<\/span>/i, () => `<span class="selected-flavor-name" id="selectedFlavorName">${escapeHtmlText(firstFlavor.name)}</span>`)
         .replace(/<div class="flavor-selector" id="flavorSelector"><\/div>/i, () => `<div class="flavor-selector" id="flavorSelector">${flavorsHtml}</div>`)
         .replace(/<span class="selected-flavor-name" id="selectedLetterDisplay">[\s\S]*?<\/span>/i, () => `<span class="selected-flavor-name" id="selectedLetterDisplay">Chữ ${activeLetter} • ${letterLabelVi}</span>`)
-        .replace(/<div class="letter-grid-az" id="pdpLetterGrid"><\/div>/i, () => `<div class="letter-grid-az" id="pdpLetterGrid">${lettersHtml}</div>`);
+        .replace(/<div class="letter-grid-az" id="pdpLetterGrid"><\/div>/i, () => `<div class="letter-grid-az" id="pdpLetterGrid">${lettersHtml}</div>`)
+        .replace(/<span class="pdp-spec-value" id="pdpSpecLength">[\s\S]*?<\/span>/i, () => `<span class="pdp-spec-value" id="pdpSpecLength">${escapeHtmlText(productLength)}</span>`)
+        .replace(/<span class="pdp-spec-value" id="pdpSpecMaterial">[\s\S]*?<\/span>/i, () => `<span class="pdp-spec-value" id="pdpSpecMaterial">${escapeHtmlText(productMaterial)}</span>`)
+        .replace(/<span class="pdp-spec-value" id="pdpSpecSize">[\s\S]*?<\/span>/i, () => `<span class="pdp-spec-value" id="pdpSpecSize">${escapeHtmlText(productSize)}</span>`);
     }
 
     res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
@@ -511,10 +697,11 @@ function renderPostHtml(req, res) {
     const data = readContent() || {};
     const articles = Array.isArray(data?.articles) ? data.articles : [];
     const requestedKey = String(req.params?.slug || req.query?.id || req.query?.slug || '').trim();
-    const article =
-      articles.find(a => a && (a.id === requestedKey || getArticleSlug(a) === requestedKey)) ||
-      articles[0] ||
-      null;
+    const exactArticle = articles.find(a => a && (a.id === requestedKey || getArticleSlug(a) === requestedKey));
+    if (requestedKey && !exactArticle) {
+      return sendNotFoundPage(res);
+    }
+    const article = exactArticle || articles[0] || null;
 
     if (article) {
       const canonicalSlug = getArticleSlug(article);
@@ -547,8 +734,12 @@ function renderPostHtml(req, res) {
       const relatedHtml = relatedArticles.map(r => {
         const rSlug = getArticleSlug(r);
         const rImg160 = toVariantImg(r.coverImage || '/tai-nguyen/products/coquette-1.webp', 160);
-        return `<div style="display:flex; gap:12px; align-items:center;"><img src="${escapeHtmlAttr(rImg160)}" alt="" width="70" height="70" loading="lazy" decoding="async" style="width:70px; height:70px; object-fit:cover; border-radius:10px; flex-shrink:0;"><div><h3 style="font-size:0.92rem; margin:0 0 4px 0; line-height:1.4; font-weight:700;"><a href="/blog/${encodeURIComponent(rSlug)}" style="color:#23141c; text-decoration:none;">${escapeHtmlText(r.title)}</a></h3><span style="font-size:0.75rem; color:#5d4850;"><i class="fas fa-calendar-alt"></i> ${escapeHtmlText(r.publishDate || '')}</span></div></div>`;
+        return `<div style="display:flex; gap:12px; align-items:center;"><img src="${escapeHtmlAttr(rImg160)}" alt="${escapeHtmlAttr(r.title)}" width="70" height="70" loading="lazy" decoding="async" style="width:70px; height:70px; object-fit:cover; border-radius:10px; flex-shrink:0;"><div><h3 style="font-size:0.92rem; margin:0 0 4px 0; line-height:1.4; font-weight:700;"><a href="/blog/${encodeURIComponent(rSlug)}" style="color:#23141c; text-decoration:none;">${escapeHtmlText(r.title)}</a></h3><span style="font-size:0.75rem; color:#5d4850;"><i class="fas fa-calendar-alt"></i> ${escapeHtmlText(r.publishDate || '')}</span></div></div>`;
       }).join('');
+      const { contentHtml: contentWithIds, tocHtml } = buildTocAndInjectHeadingIds(article.content || '');
+      const updatedDate = (typeof article.updatedDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(article.updatedDate.trim()))
+        ? article.updatedDate.trim()
+        : publishDate;
       const ssrPostPayload = {
         article,
         featuredProduct,
@@ -559,6 +750,7 @@ function renderPostHtml(req, res) {
 
       const blogPosting = {
         '@type': 'BlogPosting',
+        '@id': `${canonicalUrl}#article`,
         headline: article.title,
         description: desc,
         image: [coverAbs],
@@ -569,11 +761,17 @@ function renderPostHtml(req, res) {
           '@id': canonicalUrl
         },
         author: {
-          '@type': 'Organization',
-          name: authorName
+          '@type': 'Person',
+          name: authorName,
+          jobTitle: 'Chuyên gia Styling & Trang sức Coquette',
+          url: `${SITE_BASE_URL}/#about`,
+          worksFor: {
+            '@id': `${SITE_BASE_URL}/#jewelrystore`
+          }
         },
         publisher: {
           '@type': 'Organization',
+          '@id': `${SITE_BASE_URL}/#jewelrystore`,
           name: 'Kitten Charm',
           logo: {
             '@type': 'ImageObject',
@@ -584,9 +782,6 @@ function renderPostHtml(req, res) {
       if (Array.isArray(article.tags) && article.tags.length > 0) {
         blogPosting.keywords = article.tags.join(', ');
       }
-      const updatedDate = (typeof article.updatedDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(article.updatedDate.trim()))
-        ? article.updatedDate.trim()
-        : '';
       if (/^\d{4}-\d{2}-\d{2}$/.test(publishDate)) {
         blogPosting.datePublished = publishDate;
         blogPosting.dateModified = updatedDate || publishDate;
@@ -600,7 +795,7 @@ function renderPostHtml(req, res) {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${SITE_BASE_URL}/` },
-            { '@type': 'ListItem', position: 2, name: 'Bài viết', item: `${SITE_BASE_URL}/blog.html` },
+            { '@type': 'ListItem', position: 2, name: 'Tạp chí', item: `${SITE_BASE_URL}/blog` },
             { '@type': 'ListItem', position: 3, name: article.title, item: canonicalUrl }
           ]
         }
@@ -653,7 +848,10 @@ function renderPostHtml(req, res) {
         .replace(/<span[^>]*\bid="postReadTime"[^>]*>[\s\S]*?<\/span>/i, () => `<span id="postReadTime">${escapeHtmlText(article.readTime || '3 phút đọc')}</span>`)
         .replace(/<span[^>]*\bid="postViews"[^>]*>[\s\S]*?<\/span>/i, () => `<span id="postViews">${escapeHtmlText(article.views || 250)}</span>`)
         .replace(/<img id="postCoverImg"[^>]*>/i, () => `<img id="postCoverImg" src="${escapeHtmlAttr(coverRoot)}"${coverSrcset} alt="${escapeHtmlAttr(article.title)}" width="720" height="450" fetchpriority="high" decoding="async">`)
-        .replace(/<div class="post-body-text" id="postContentBody">[\s\S]*?<\/div>/i, () => `<div class="post-body-text" id="postContentBody">\n${article.content || ''}\n                </div>`)
+        .replace('<!-- SSR_POST_TOC -->', () => tocHtml)
+        .replace(/<div class="post-body-text" id="postContentBody">[\s\S]*?<\/div>/i, () => `<div class="post-body-text" id="postContentBody">\n${contentWithIds}\n                </div>`)
+        .replace(/<strong id="postAuthorBioName">[\s\S]*?<\/strong>/i, () => `<strong id="postAuthorBioName">${escapeHtmlText(authorName)}</strong>`)
+        .replace(/<span id="postAuthorUpdatedDate">[\s\S]*?<\/span>/i, () => `<span id="postAuthorUpdatedDate">${escapeHtmlText(updatedDate || publishDate || '2026-12-29')}</span>`)
         .replace(/<div id="postTagsList"[^>]*><\/div>/i, () => `<div id="postTagsList" style="display:flex; gap:8px; flex-wrap:wrap;">${tagsHtml}</div>`)
         .replace(/<div id="relatedArticlesList"[^>]*><\/div>/i, () => `<div id="relatedArticlesList" style="display:flex; flex-direction:column; gap:16px;">${relatedHtml}</div>`);
       if (featuredProduct) {

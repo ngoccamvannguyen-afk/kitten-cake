@@ -1,3 +1,13 @@
+let hasTrackedViewItem = false;
+
+function trackGaEvent(eventName, params) {
+    try {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, params || {});
+        }
+    } catch (e) {}
+}
+
 function normImg(url) {
     if (!url) return '';
     return /^(https?:\/\/|data:|\/)/i.test(url) ? url : '/' + url.replace(/^\/+/, '');
@@ -204,6 +214,21 @@ function renderProductDetails(rawProduct) {
     const isEn = window.KittenI18n && window.KittenI18n.getLang() === 'en';
     const product = isEn && window.KittenI18n ? window.KittenI18n.getTranslatedProduct(rawProduct) : rawProduct;
 
+    if (!hasTrackedViewItem && rawProduct && rawProduct.id) {
+        hasTrackedViewItem = true;
+        trackGaEvent('view_item', {
+            currency: 'VND',
+            value: Number(rawProduct.price) || 0,
+            items: [{
+                item_id: rawProduct.id || rawProduct.slug,
+                item_name: rawProduct.name,
+                item_category: rawProduct.tag || 'Dây Chuyền Charm',
+                price: Number(rawProduct.price) || 0,
+                quantity: 1
+            }]
+        });
+    }
+
     document.title = `${product.name} - Kitten Charm ${isEn ? 'Jewelry' : 'Quận 7'}`;
     const bc = document.getElementById('breadcrumbCurrentItem');
     if (bc) bc.textContent = product.name;
@@ -278,7 +303,7 @@ function renderProductDetails(rawProduct) {
                 const thumb = document.createElement('div');
                 thumb.className = `pdp-thumb-item ${index === 0 ? 'active' : ''}`;
                 thumb.setAttribute('data-img', imgUrl);
-                thumb.innerHTML = `<img src="${toVariantImg(imgUrl, 160)}" alt="" width="76" height="76" decoding="async">`;
+                thumb.innerHTML = `<img src="${toVariantImg(imgUrl, 160)}" alt="${product.name} - góc chụp ${index + 1} Kitten Charm" width="76" height="76" decoding="async">`;
                 thumb.addEventListener('click', () => selectMainImage(imgUrl));
                 thumbsContainer.appendChild(thumb);
             });
@@ -344,6 +369,12 @@ function renderProductDetails(rawProduct) {
                     gridEl.querySelectorAll('.letter-tile').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     updateLetterUI(l, st);
+                    trackGaEvent('select_letter', {
+                        item_id: rawProduct.id || rawProduct.slug || '',
+                        item_name: rawProduct.name || '',
+                        letter: l,
+                        stock_status: st
+                    });
                 };
             });
             updateLetterUI(targetLetter, inv[targetLetter] || 'pre_order');
@@ -367,6 +398,12 @@ function renderProductDetails(rawProduct) {
                 gridEl.querySelectorAll('.letter-tile').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 updateLetterUI(l, st);
+                trackGaEvent('select_letter', {
+                    item_id: rawProduct.id || rawProduct.slug || '',
+                    item_name: rawProduct.name || '',
+                    letter: l,
+                    stock_status: st
+                });
             });
             gridEl.appendChild(btn);
         });
@@ -529,7 +566,7 @@ function setupEvents() {
     if (btnBuy) btnBuy.onclick = () => {
         if (!currentProduct || currentProduct.inStock === false || selectedLetterStatus === 'out_of_stock') return;
         window.KittenCart.addItem(buildCartPayload(), false);
-        window.location.href = '/cart.html';
+        window.location.href = '/cart';
     };
 }
 

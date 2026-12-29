@@ -75,6 +75,21 @@
             }
 
             this.saveItems(items);
+            try {
+                if (typeof window.gtag === 'function') {
+                    window.gtag('event', 'add_to_cart', {
+                        currency: 'VND',
+                        value: (Number(item.price) || 0) * quantity,
+                        items: [{
+                            item_id: item.id || '',
+                            item_name: item.name || '',
+                            item_variant: `${flavor} - ${letter}`,
+                            price: Number(item.price) || 0,
+                            quantity: quantity
+                        }]
+                    });
+                }
+            } catch (e) {}
             const statusText = letterStatus === 'in_stock' ? 'Có sẵn' : 'Pre-order';
             const addonText = toppings.length > 0 ? ` (+${toppings.map(t => t.name).join(', ')})` : '';
             this.showToast(`Đã thêm <b>${item.name}</b> (${flavor} • Chữ ${letter} - ${statusText}${addonText}) vào túi đồ!`);

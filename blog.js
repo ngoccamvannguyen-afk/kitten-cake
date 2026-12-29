@@ -253,6 +253,6 @@ function setupBlogEvents() {
         });
     }
     const openMiniCartBtn = document.getElementById('openMiniCartBtn');
-    if (openMiniCartBtn) openMiniCartBtn.onclick = () => window.location.href = '/cart.html';
+    if (openMiniCartBtn) openMiniCartBtn.onclick = () => window.location.href = '/cart';
     window.addEventListener('languageChanged', () => { renderBlogCategories(); applyBlogFilters(); });
 }

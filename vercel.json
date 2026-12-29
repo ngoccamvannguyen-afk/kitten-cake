@@ -2,10 +2,31 @@
   "version": 2,
   "functions": {
     "api/index.js": {
-      "includeFiles": "{data/**,product.html,post.html}"
+      "includeFiles": "{data/**,product.html,post.html,404.html}"
     }
   },
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
     {
       "source": "/tai-nguyen/(.*)",
       "headers": [
@@ -39,11 +60,49 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/products.html",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/cart.html",
+      "destination": "/cart",
+      "permanent": true
+    },
+    {
+      "source": "/order-tracking.html",
+      "destination": "/order-tracking",
+      "permanent": true
+    },
+    {
+      "source": "/tracking",
+      "destination": "/order-tracking",
+      "permanent": true
+    },
+    {
+      "source": "/tracking.html",
+      "destination": "/order-tracking",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
       "source": "/data/(.*)",
+      "destination": "/api/forbidden"
+    },
+    {
+      "source": "/docs/(.*)",
+      "destination": "/api/forbidden"
+    },
+    {
+      "source": "/scripts/(.*)",
       "destination": "/api/forbidden"
     },
     {

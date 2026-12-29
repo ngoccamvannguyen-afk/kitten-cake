@@ -3,9 +3,21 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 Disallow: /data/
-Disallow: /cart
-Disallow: /cart.html
-Disallow: /order-tracking
-Disallow: /order-tracking.html
+
+# Cho phép các AI Bot thu thập dữ liệu phục vụ GEO
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
 
 Sitemap: https://kitten-charm.vercel.app/sitemap.xml

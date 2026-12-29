@@ -5,8 +5,8 @@
     let siteContact = {
         hotline: '0898575717',
         hotlineFormatted: '0898 575 717',
-        facebook: 'https://www.facebook.com/profile.php?id=61594490844705',
-        messenger: 'https://m.me/61594490844705',
+        facebook: 'https://www.facebook.com/kittencharmvn/',
+        messenger: 'https://m.me/kittencharmvn',
         zalo: 'https://zalo.me/0898575717',
         logo: '/tai-nguyen/logo-96.webp'
     };
@@ -21,8 +21,15 @@
         }
         if (g.socialLinks?.facebook) {
             siteContact.facebook = g.socialLinks.facebook;
-            const match = g.socialLinks.facebook.match(/id=(\d+)/);
-            if (match) siteContact.messenger = `https://m.me/${match[1]}`;
+            const idMatch = g.socialLinks.facebook.match(/id=(\d+)/);
+            if (idMatch) {
+                siteContact.messenger = `https://m.me/${idMatch[1]}`;
+            } else {
+                const slugMatch = g.socialLinks.facebook.match(/facebook\.com\/([^/?#]+)/i);
+                if (slugMatch && slugMatch[1] && slugMatch[1].toLowerCase() !== 'profile.php') {
+                    siteContact.messenger = `https://m.me/${slugMatch[1]}`;
+                }
+            }
         }
         if (g.logo) siteContact.logo = /^(\/|https?:\/\/|data:)/i.test(g.logo) ? g.logo : '/' + g.logo.replace(/^\/+/, '');
         const z = document.getElementById('kcLinkZalo'); if (z) z.href = siteContact.zalo;
@@ -132,7 +139,21 @@
         });
         closeBtn.addEventListener('click', () => { popover.classList.remove('active'); popover.setAttribute('aria-hidden', 'true'); });
         document.addEventListener('click', (e) => { if (!container.contains(e.target)) popover.classList.remove('active'); });
-        const send = () => { window.open(siteContact.zalo, '_blank'); inputField.value = ''; popover.classList.remove('active'); };
+        const trackContact = (channel) => {
+            try {
+                if (typeof window.gtag === 'function') {
+                    window.gtag('event', 'click_contact_channel', { channel });
+                }
+            } catch (e) {}
+        };
+        const zLink = document.getElementById('kcLinkZalo');
+        const mLink = document.getElementById('kcLinkMessenger');
+        const pLink = document.getElementById('kcLinkPhone');
+        if (zLink) zLink.addEventListener('click', () => trackContact('zalo'));
+        if (mLink) mLink.addEventListener('click', () => trackContact('messenger'));
+        if (pLink) pLink.addEventListener('click', () => trackContact('phone'));
+
+        const send = () => { trackContact('zalo_quick_message'); window.open(siteContact.zalo, '_blank'); inputField.value = ''; popover.classList.remove('active'); };
         sendBtn.addEventListener('click', send);
         inputField.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); send(); } });
     }

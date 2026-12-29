@@ -49,10 +49,41 @@ function fallbackCopy(cleanText, msg) {
     }
 }
 
+let hasTrackedBeginCheckout = false;
+
+function trackGaEvent(eventName, params) {
+    try {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, params || {});
+        }
+    } catch (e) {}
+}
+
+function buildGaItems(items) {
+    return (Array.isArray(items) ? items : []).map(it => ({
+        item_id: it.id || '',
+        item_name: it.name || '',
+        item_variant: `${it.flavor || 'Gold'}${it.letter ? ' - ' + it.letter : ''}`,
+        price: Number(it.price) || 0,
+        quantity: Number(it.quantity) || 1
+    }));
+}
+
 async function initCartPage() {
     try {
         renderCartTable();
         setupCheckoutEvents();
+        if (!hasTrackedBeginCheckout && window.KittenCart) {
+            const initItems = window.KittenCart.getItems();
+            if (initItems.length > 0) {
+                hasTrackedBeginCheckout = true;
+                trackGaEvent('begin_checkout', {
+                    currency: 'VND',
+                    value: window.KittenCart.getSubtotal(),
+                    items: buildGaItems(initItems)
+                });
+            }
+        }
     } catch (errRender) {
         console.error('Lỗi khởi tạo giao diện giỏ hàng:', errRender);
     }
@@ -661,8 +692,17 @@ function setupCheckoutEvents() {
                 });
                 const resJson = await res.json();
                 if (res.ok && resJson.success) {
+                    const finalOrder = resJson.order || Object.assign({ id: resJson.orderId }, orderPayload);
+                    trackGaEvent('purchase', {
+                        transaction_id: finalOrder.id || resJson.orderId || ('KC-' + Date.now()),
+                        currency: 'VND',
+                        value: Number(finalOrder.total) || total,
+                        shipping: Number(finalOrder.shippingFee) || shippingFee,
+                        coupon: finalOrder.voucherCode || '',
+                        items: buildGaItems(items)
+                    });
                     window.KittenCart.clearCart();
-                    showOrderSuccessModal(resJson.order || Object.assign({ id: resJson.orderId }, orderPayload));
+                    showOrderSuccessModal(finalOrder);
                     return;
                 } else {
                     throw new Error(resJson.error || 'Máy chủ phản hồi lỗi khi tạo đơn');
@@ -708,7 +748,7 @@ function showOrderSuccessModal(order) {
 
     const trackBtn = document.getElementById('btnSuccessTrackOrder');
     if (trackBtn && order.id) {
-        trackBtn.href = `order-tracking.html?query=${encodeURIComponent(order.id)}`;
+        trackBtn.href = `/order-tracking?query=${encodeURIComponent(order.id)}`;
     }
 
     const qrBox = document.getElementById('successQrBox');

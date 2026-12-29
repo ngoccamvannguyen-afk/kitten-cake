@@ -11,6 +11,10 @@ app.use((req, res, next) => {
   const isBlocked =
     blockedExact.includes(reqPath) ||
     reqPath.startsWith('/data/') ||
+    reqPath === '/docs' ||
+    reqPath.startsWith('/docs/') ||
+    reqPath === '/scripts' ||
+    reqPath.startsWith('/scripts/') ||
     reqPath === '/.git' ||
     reqPath.startsWith('/.git/');
   if (isBlocked) {
@@ -203,7 +207,22 @@ app.get('/robots.txt', (req, res) => {
   res.sendFile(path.join(__dirname, 'robots.txt'));
 });
 
-app.get(['/products', '/products.html'], (req, res) => {
+app.get('/llms.txt', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.setHeader('Content-Type', 'text/plain; charset=UTF-8');
+  res.sendFile(path.join(__dirname, 'llms.txt'));
+});
+
+function redirectKeepQuery(targetPath) {
+  return (req, res) => {
+    const qIdx = req.originalUrl.indexOf('?');
+    const qs = qIdx >= 0 ? req.originalUrl.slice(qIdx) : '';
+    return res.redirect(301, targetPath + qs);
+  };
+}
+
+app.get('/products.html', redirectKeepQuery('/products'));
+app.get('/products', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.setHeader('Content-Type', 'text/html; charset=UTF-8');
   res.sendFile(path.join(__dirname, 'products.html'));
@@ -217,13 +236,15 @@ app.get(['/product', '/product.html'], (req, res) => {
   return app.renderProductHtml(req, res);
 });
 
-app.get(['/cart', '/cart.html'], (req, res) => {
+app.get('/cart.html', redirectKeepQuery('/cart'));
+app.get('/cart', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.setHeader('Content-Type', 'text/html; charset=UTF-8');
   res.sendFile(path.join(__dirname, 'cart.html'));
 });
 
-app.get(['/blog', '/blog.html'], (req, res) => {
+app.get('/blog.html', redirectKeepQuery('/blog'));
+app.get('/blog', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.setHeader('Content-Type', 'text/html; charset=UTF-8');
   res.sendFile(path.join(__dirname, 'blog.html'));
@@ -237,15 +258,14 @@ app.get(['/post', '/post.html'], (req, res) => {
   return app.renderPostHtml(req, res);
 });
 
-app.get(['/order-tracking', '/order-tracking.html', '/tracking', '/tracking.html'], (req, res) => {
+app.get(['/order-tracking.html', '/tracking', '/tracking.html'], redirectKeepQuery('/order-tracking'));
+app.get('/order-tracking', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.setHeader('Content-Type', 'text/html; charset=UTF-8');
   res.sendFile(path.join(__dirname, 'order-tracking.html'));
 });
 
-app.get('/index.html', (req, res) => {
-  res.redirect(301, '/');
-});
+app.get('/index.html', redirectKeepQuery('/'));
 
 app.use(express.static(__dirname));
 
