@@ -154,28 +154,12 @@
       "destination": "/api/ssr/product"
     },
     {
-      "source": "/cart",
-      "destination": "/cart.html"
-    },
-    {
-      "source": "/products",
-      "destination": "/products.html"
-    },
-    {
-      "source": "/blog",
-      "destination": "/blog.html"
-    },
-    {
       "source": "/post",
       "destination": "/api/ssr/post"
     },
     {
       "source": "/post.html",
       "destination": "/api/ssr/post"
-    },
-    {
-      "source": "/order-tracking",
-      "destination": "/order-tracking.html"
     },
     {
       "source": "/api/(.*)",
