@@ -60,8 +60,8 @@
   - 02 ảnh sản phẩm WebP thực tế kèm `<figcaption>` & Alt Text AI Vision.
   - 01–02 **External Link uy tín** (`Wikipedia` — Coquette, Cubic zirconia, Nacre, Gold plating, Titanium, Jewellery).
   - Chuẩn hóa toàn bộ internal links sang Clean URLs và cập nhật `updatedDate: 2026-12-29`.
-- [ ] **3.4.** Sản xuất và xuất bản đợt bài Content 90 ngày theo `docs/SEO_KEYWORD_AND_90DAY_CONTENT_PLAN.md`:
-  - Tháng 1 (P0): Quà sinh nhật/lễ Tết/Valentine 14/2/8/3 dưới 400k + Dây chuyền chữ cái A–Z + Pre-order 10–15 ngày.
+- [ ] **3.4.** Sản xuất và xuất bản đợt bài Content 90 ngày theo `docs/SEO_KEYWORD_AND_90DAY_CONTENT_PLAN.md` *(tiến độ: **8/90 bài** — đã xong Đợt 1 gồm 4 bài P0: Ngày 1 `day-chuyen-chu-cai-a-z-chuan-tieu-thu`, Ngày 2 `qua-sinh-nhat-cho-ban-gai-duoi-400k`, Ngày 3 `qua-sinh-nhat-cho-ban-than-nu`, Ngày 18 `qua-valentine-14-2-cho-ban-gai-phong-cach-tieu-thu`)*:
+  - Tháng 1 (P0): Đã xong Ngày 1, 2, 3, 18; tiếp theo Đợt 2 gồm Ngày 4, 9, 10, 19 (8/3), 20 (40+5cm), 22–24 (A–Z) và nhóm quà lễ Tết/Pre-order 10–15 ngày.
   - Tháng 2: Cụm Coquette, phối theo cổ áo, chất liệu mạ vàng 18K / thép titan / xà cừ tự nhiên.
   - Tháng 3: BOFU review so sánh 5 SKU, Local Quận 7/TP.HCM & đón trước danh mục Vòng tay / Khuyên tai / Khuyên rốn.
 

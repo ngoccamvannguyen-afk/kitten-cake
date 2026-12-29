@@ -127,7 +127,7 @@ function parseJsonLds(html) {
     const sm = await req('/sitemap.xml');
     const urlCount = (sm.body.match(/<url>/g) || []).length;
     const lastmodCount = (sm.body.match(/<lastmod>/g) || []).length;
-    assert(!/\.html</.test(sm.body) && urlCount >= 12 && urlCount === lastmodCount, `sitemap.xml clean URLs + ${urlCount}/${lastmodCount} lastmod`);
+    assert(!/\.html</.test(sm.body) && urlCount >= 16 && urlCount === lastmodCount, `sitemap.xml clean URLs + ${urlCount}/${lastmodCount} lastmod`);
 
     // 6. SSR Blog AEO/GEO & Schema
     const blogPost = await req('/blog/bi-quyet-phoi-layer-day-chuyen-charm-chu-cai');
@@ -148,6 +148,43 @@ function parseJsonLds(html) {
         blogGraph.some((x) => x['@type'] === 'BreadcrumbList'),
       'Blog JSON-LD valid @graph (BlogPosting Person + FAQPage + BreadcrumbList)'
     );
+
+    // 6b. SSR verification for the 4 new P0 blog articles
+    const p0Slugs = [
+      'day-chuyen-chu-cai-a-z-chuan-tieu-thu',
+      'qua-sinh-nhat-cho-ban-gai-duoi-400k',
+      'qua-valentine-14-2-cho-ban-gai-phong-cach-tieu-thu',
+      'qua-sinh-nhat-cho-ban-than-nu'
+    ];
+    for (const slug of p0Slugs) {
+      const r = await req(`/blog/${slug}`);
+      const g = parseJsonLds(r.body)[0]?.['@graph'] || [];
+      const bodyMatch = r.body.match(/<div class="post-body-text" id="postContentBody">([\s\S]*?)<\/div>\s*<!--\s*Author/i)
+        || r.body.match(/<div class="post-body-text" id="postContentBody">([\s\S]*?)<div class="post-author-bio"/i);
+      const articleBody = bodyMatch ? bodyMatch[1] : r.body;
+      const qaMatch = articleBody.match(/class="post-quick-answer"[\s\S]*?<p>([\s\S]*?)<\/p>/i);
+      const qaWords = qaMatch
+        ? qaMatch[1].replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').trim().split(/\s+/).filter(Boolean).length
+        : 0;
+      const figs = Array.from(articleBody.matchAll(/<figure class="post-inline-figure">[\s\S]*?<img\b([^>]+)>/gi));
+      const figsHaveDims = figs.length >= 2 && figs.every((m) => /\bwidth=/.test(m[1]) && /\bheight=/.test(m[1]));
+      const noHtmlLinks = !/href="\/[^"]*\.html/i.test(articleBody);
+      assert(
+        r.status === 200 &&
+          r.body.includes('<nav class="post-toc"') &&
+          /<h2[^>]*id="/i.test(articleBody) &&
+          qaWords >= 42 &&
+          qaWords <= 55 &&
+          figsHaveDims &&
+          articleBody.includes('wikipedia.org') &&
+          r.body.includes('class="post-author-bio"') &&
+          noHtmlLinks &&
+          g.find((x) => x['@type'] === 'BlogPosting')?.author?.['@type'] === 'Person' &&
+          g.some((x) => x['@type'] === 'FAQPage') &&
+          g.some((x) => x['@type'] === 'BreadcrumbList'),
+        `P0 Blog SSR & Schema /blog/${slug} (status=${r.status}, qaWords=${qaWords}, figs=${figs.length}, dims=${figsHaveDims}, noHtml=${noHtmlLinks})`
+      );
+    }
 
     // 7. SSR Product FAQ & Schema
     const prod = await req('/san-pham/coquette-letter-edit');
