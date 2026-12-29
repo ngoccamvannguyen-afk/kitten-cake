@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, follow">
     <title>Túi Đồ &amp; Thanh Toán - Kitten Charm</title>
-    <link rel="icon" type="image/jpeg" href="/tai-nguyen/logo.jpg?v=20261238">
-    <link rel="stylesheet" href="/style.min.css?v=20261238">
+    <link rel="icon" type="image/jpeg" href="/tai-nguyen/logo.jpg?v=20261239">
+    <link rel="stylesheet" href="/style.min.css?v=20261239">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -16,7 +16,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     </noscript>
-    <script src="/i18n.min.js?v=20261238" defer></script>
+    <script src="/i18n.min.js?v=20261239" defer></script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-P8GQHZB1XP"></script>
     <script>
@@ -32,7 +32,7 @@
     <header class="header">
         <div class="container header-container">
             <a href="index.html" class="logo" style="text-decoration:none;">
-                <img src="/tai-nguyen/logo-96.webp?v=20261238" alt="Kitten Charm Logo" width="42" height="42" decoding="async">
+                <img src="/tai-nguyen/logo-96.webp?v=20261239" alt="Kitten Charm Logo" width="42" height="42" decoding="async">
                 <span>Kitten Charm</span>
             </a>
             <nav class="nav" aria-label="Menu chính">
@@ -106,6 +106,7 @@
                         </div>
                         <div class="card-body" style="padding:0;">
                             <div class="cart-promo-banner" id="cartComboAlert" style="display:none;"></div>
+                            <div id="cartPreOrderNotice" style="display:none; margin:12px 18px 0; padding:10px 14px; background:#fff6e2; border:1px dashed #d4af6a; border-radius:12px; color:#7c5210; font-size:0.86rem; font-weight:600;"></div>
                             
                             <div class="cart-items-table-wrap">
                                 <table class="cart-items-table">
@@ -492,7 +493,7 @@
         <div class="container footer-container">
             <div class="footer-brand">
                 <div class="logo">
-                    <img src="/tai-nguyen/logo-96.webp?v=20261238" alt="Kitten Charm Logo" width="42" height="42" loading="lazy" decoding="async">
+                    <img src="/tai-nguyen/logo-96.webp?v=20261239" alt="Kitten Charm Logo" width="42" height="42" loading="lazy" decoding="async">
                     <span class="text-white">Kitten Charm</span>
                 </div>
                 <p data-i18n="footer_tagline">Trang sức bạc S925, mạ vàng hồng 18K &amp; ngọc trai dành cho những cô nàng kiêu kỳ mang khí chất tiểu thư hiện đại.</p>
@@ -519,7 +520,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="/cart.min.js?v=20261238" defer></script>
+    <script src="/cart.min.js?v=20261239" defer></script>
     <script>
         let siteSettings = {
             paymentConfig: {
@@ -739,6 +740,18 @@
             const discountedIdxSet = new Set(promo.freeItems.map(f => f.itemIndex));
 
             tbody.innerHTML = '';
+            const hasAnyPreOrder = items.some(it => it.letterStatus ? it.letterStatus === 'pre_order' : !!(it.isPreOrder || it.stockStatus === 'pre_order' || it.inStock === 'pre_order'));
+            const preOrderNoticeEl = document.getElementById('cartPreOrderNotice');
+            if (preOrderNoticeEl) {
+                if (hasAnyPreOrder) {
+                    preOrderNoticeEl.innerHTML = isEn
+                        ? `<i class="fas fa-calendar-check" style="color:#b88424;"></i> <strong>Pre-order Notice:</strong> Estimated preparation &amp; arrival takes <strong>10–15 days</strong> after order confirmation.`
+                        : `<i class="fas fa-calendar-check" style="color:#b88424;"></i> <strong>Lưu ý Pre-order:</strong> Thời gian chuẩn bị &amp; về hàng dự kiến <strong>từ 10–15 ngày</strong> kể từ khi xác nhận đơn.`;
+                    preOrderNoticeEl.style.display = 'block';
+                } else {
+                    preOrderNoticeEl.style.display = 'none';
+                }
+            }
             items.forEach((item, index) => {
                 const tr = document.createElement('tr');
                 const lineTotal = Number(item.price) * Number(item.quantity);
@@ -753,7 +766,7 @@
                 const currentLetter = String(item.letter || 'A').toUpperCase().slice(0, 1);
                 const letterInv = getLetterInventoryForCartItem(item);
                 const preOrderBadge = isPreOrder
-                    ? `<span style="display:inline-block; font-size:0.73rem; background:#fff5dc; color:#8a5c12; border:1px solid #dec07c; padding:1px 7px; border-radius:999px; font-weight:700; margin-left:4px;"><i class="fas fa-calendar-alt"></i> ${isEn ? 'Pre-order' : 'Pre-order'}</span>`
+                    ? `<span style="display:inline-block; font-size:0.73rem; background:#fff5dc; color:#8a5c12; border:1px solid #dec07c; padding:1px 7px; border-radius:999px; font-weight:700; margin-left:4px;"><i class="fas fa-calendar-alt"></i> ${isEn ? 'Pre-order (10–15 days)' : 'Pre-order (10–15 ngày)'}</span>`
                     : `<span style="display:inline-block; font-size:0.73rem; background:#eef8f2; color:#2f7d4e; border:1px solid #b7e2c7; padding:1px 7px; border-radius:999px; font-weight:700; margin-left:4px;"><i class="fas fa-check-circle"></i> ${isEn ? 'In Stock' : 'Có sẵn'}</span>`;
 
                 const letterOptionsHtml = ALPHABET_CART.map(l => {
@@ -1274,6 +1287,6 @@
             modal.style.display = 'flex';
         }
     </script>
-    <script src="/chat-widget.min.js?v=20261238" defer></script>
+    <script src="/chat-widget.min.js?v=20261239" defer></script>
 </body>
 </html>

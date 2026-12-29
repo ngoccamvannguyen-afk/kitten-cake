@@ -203,7 +203,7 @@ function applyContentToDOM(data) {
         const menuDesc = document.querySelector('#menu .section-title p');
         if (menuDesc) {
             menuDesc.textContent = isEn
-                ? 'All 5 designs are open for Pre-order. Pick Gold or Silver and your favorite A–Z initial charm!'
+                ? 'All 5 designs are open for Pre-order (approx. 10–15 days). Pick Gold or Silver and your favorite A–Z initial charm!'
                 : (m.sectionDescription || menuDesc.textContent);
         }
 
@@ -228,7 +228,7 @@ function applyContentToDOM(data) {
                     <div class="menu-info">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                             <span class="item-tag">${item.tag || (isEn ? '💎 Jewelry' : '💎 Trang Sức')}</span>
-                            ${isPreOrder ? `<span class="stock-pill pre-order"><i class="fas fa-calendar-alt"></i> <span>${isEn ? 'Pre-order' : 'Đặt trước'}</span></span>` : (isOutOfStock ? `<span class="stock-pill out-of-stock"><i class="fas fa-times-circle"></i> <span>${isEn ? 'Sold Out' : 'Tạm hết'}</span></span>` : '')}
+                            ${isPreOrder ? `<span class="stock-pill pre-order"><i class="fas fa-calendar-alt"></i> <span>${isEn ? 'Pre-order 10–15d' : 'Pre-order 10–15 ngày'}</span></span>` : (isOutOfStock ? `<span class="stock-pill out-of-stock"><i class="fas fa-times-circle"></i> <span>${isEn ? 'Sold Out' : 'Tạm hết'}</span></span>` : '')}
                         </div>
                         <h3><a href="/san-pham/${rawItem.slug || rawItem.id}" style="color:inherit; text-decoration:none;">${item.name}</a></h3>
                         <p>${item.description || ''}</p>

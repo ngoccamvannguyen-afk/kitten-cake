@@ -344,7 +344,7 @@ function renderProductsGrid(items) {
         if (isOutOfStock) {
             stockPillClass = 'out-of-stock'; stockPillIcon = 'fa-times-circle'; stockPillText = isEn ? 'Sold Out' : 'Tạm hết';
         } else if (isPreOrder) {
-            stockPillClass = 'pre-order'; stockPillIcon = 'fa-calendar-alt'; stockPillText = isEn ? 'Pre-order' : 'Đặt trước';
+            stockPillClass = 'pre-order'; stockPillIcon = 'fa-calendar-alt'; stockPillText = isEn ? 'Pre-order 10–15d' : 'Pre-order 10–15 ngày';
         }
 
         card.innerHTML = `
@@ -403,7 +403,7 @@ function renderQuickModalLetters(flavorObj, productObj) {
 
     const updateLabel = (l, st) => {
         if (!label) return;
-        const stText = st === 'in_stock' ? 'Có sẵn' : (st === 'out_of_stock' ? 'Tạm hết' : 'Pre-order');
+        const stText = st === 'in_stock' ? 'Có sẵn' : (st === 'out_of_stock' ? 'Tạm hết' : 'Pre-order (10–15 ngày)');
         label.textContent = `Chữ ${l} • ${stText}`;
     };
     updateLabel(selectedQuickLetter, selectedQuickLetterStatus);

@@ -308,7 +308,7 @@
 
                 const itemLetter = String(item.letter || 'A').toUpperCase();
                 const isPreItem = item.letterStatus ? item.letterStatus === 'pre_order' : !!item.isPreOrder;
-                const letterPill = `<span class="mini-cart-letter-pill ${isPreItem ? 'pre-order' : 'in-stock'}">Chữ ${itemLetter} • ${isPreItem ? 'Pre-order' : 'Có sẵn'}</span>`;
+                const letterPill = `<span class="mini-cart-letter-pill ${isPreItem ? 'pre-order' : 'in-stock'}">${isEn ? 'Letter' : 'Chữ'} ${itemLetter} • ${isPreItem ? (isEn ? 'Pre-order 10–15d' : 'Pre-order 10–15 ngày') : (isEn ? 'In Stock' : 'Có sẵn')}</span>`;
 
                 itemDiv.innerHTML = `
                     <img src="${item.image}" alt="${prodName}" class="mini-cart-item-img">
