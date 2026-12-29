@@ -125,47 +125,49 @@
 
     const blogCategoriesI18n = {
         bcat_tips: { name: 'It-Girl Styling' },
-        bcat_stories: { name: 'Craftsmanship' },
+        bcat_stories: { name: 'Charm Stories' },
         bcat_promos: { name: 'VIP Privileges' },
-        bcat_storage: { name: 'Jewelry Care' }
+        bcat_storage: { name: 'Jewelry Care' },
+        bcat_gifts: { name: 'Birthday Gifts' },
+        bcat_trends: { name: 'Trends & New Drops' }
     };
 
     const articlesI18n = {
         art_1: {
-            title: 'How to Layer Rose Gold Necklaces Like a Beverly Hills Heiress',
+            title: 'How to Layer A–Z Initial Charm Necklaces Like a Coquette Heiress',
             categoryName: 'It-Girl Styling',
             author: 'Kitten Charm Stylist',
-            readTime: '3 min read',
-            excerpt: 'With just two delicate chains spaced 4–5cm apart, turn a minimalist outfit into an effortlessly expensive statement.',
-            content: '<p><strong>Jewelry layering</strong> is every It-Girl\'s secret weapon. At <strong>Kitten Charm</strong>, true luxury lives in clean proportions and calibrated sparkle.</p><h3>1. The 4cm Spacing Rule</h3><p>Start with a delicate 38–40cm collar chain, then layer a 45cm pearl pendant to frame your collarbone in a flattering V-silhouette.</p><h3>2. Balance Warm Metals &amp; Soft Tones</h3><p>Champagne and rose gold complement blush satin, cream tweed, and crisp white tailoring effortlessly.</p>',
-            tags: ['Layering', 'It-Girl', 'Necklaces', 'Old Money']
+            readTime: '6 min read',
+            excerpt: 'Master the 3–5cm spacing rule, pair pearl chokers with A–Z charm necklaces, and build tangle-free Coquette stacks with our 40+5cm chains.',
+            content: '<p><strong>Necklace layering</strong> is the fastest way to elevate a simple white dress or blouse into an effortlessly sweet <strong>Coquette &amp; Pink Glam</strong> statement. At <strong>Kitten Charm</strong>, every A–Z initial necklace is crafted on a <strong>40+5cm adjustable chain</strong> specifically so you can stack with clean spacing.</p><h2>1. The 3–5cm Spacing Rule</h2><p>Pair a 38cm pearl or teardrop choker at the base of your neck with a 40–45cm initial charm pendant such as <a href="/san-pham/coquette-letter-edit">Coquette Letter Edit</a> so the bow and zircon letter frame your collarbone without overlapping.</p><h2>2. Three Ready-to-Wear Layering Formulas</h2><ul><li><strong>Afternoon Tea:</strong> Pearl choker (38cm) + <a href="/san-pham/coquette-letter-edit">Coquette Letter Edit</a> (42–44cm).</li><li><strong>Evening Date:</strong> Minimal gold drop chain + <a href="/san-pham/twin-charm-duo">Twin Charm Duo</a> or <a href="/san-pham/velvet-heart-letter">Velvet Heart Letter</a>.</li><li><strong>Office Chic:</strong> Fine snake chain + <a href="/san-pham/nova-oval-initial">Nova Oval Initial</a> (18mm iridescent starburst medallion).</li></ul><h2>3. Keep Chains Tangle-Free</h2><p>Mix chain textures (snake chain, satellite bead chain, fine link) and store each piece separately in the complimentary anti-tarnish pouch. See our full <a href="/blog/cach-bao-quan-day-chuyen-ma-vang-18k-luon-sang-bong">18K gold-plated jewelry care guide</a>.</p>',
+            tags: ['Coquette', 'Layering', 'Initial Necklace', 'Kitten Charm']
         },
         art_2: {
-            title: 'Rose Quartz Blush: Why Chic Women Never Tire of Pink',
-            categoryName: 'Craftsmanship',
-            author: 'Kitten Charm Editorial',
-            readTime: '4 min read',
-            excerpt: 'Paired with brushed 18K gold and architectural teardrop cuts, pink becomes a symbol of unapologetic confidence.',
-            content: '<p>In fine jewelry, pink feels timeless when grounded in crisp facets and warm gold tones.</p><h3>Faceted Brilliance</h3><p>Each stone in our <strong>Rose Quartz</strong> edit is cut to catch ambient candlelight and afternoon sun alike.</p>',
-            tags: ['Rose Quartz', 'Rings', 'Pink Glam']
+            title: 'Why A–Z Initial & Mother-of-Pearl Charm Necklaces Make the Best Gift',
+            categoryName: 'Charm Stories',
+            author: 'Kitten Charm Journal',
+            readTime: '6 min read',
+            excerpt: 'Every initial A–Z carries a personal story — paired with natural starburst mother-of-pearl, it becomes a thoughtful birthday keepsake under 400K VND.',
+            content: '<p>Personalized gifts always leave a deeper impression than generic presents. An <strong>initial charm necklace</strong> lets you carry the first letter of your own name, your best friend, or someone you love right above your heart.</p><h2>The Meaning of Natural Mother-of-Pearl &amp; the North Star</h2><p>In <a href="/san-pham/nova-oval-initial">Nova Oval Initial</a> (360,000 VND), genuine iridescent mother-of-pearl is engraved with a golden starburst symbolizing light, peace, and individuality. For ocean-inspired glow, explore <a href="/san-pham/seashell-whisper">Seashell Whisper</a> (320,000 VND).</p><h2>How to Order Your Custom Initial</h2><p>Pick your preferred metal tone (<strong>Gold</strong> or <strong>Silver</strong>), select any letter from <strong>A to Z</strong>, and leave your birthday card message at checkout. All 5 designs are on <strong>10–15 day pre-order</strong>, so please place gift orders 12–15 days ahead of the celebration. Check out our <a href="/blog/uu-dai-vip-mua-tu-2-day-chuyen-charm-giam-10-phan-tram">combo perks (buy 2, get 10% off)</a>.</p>',
+            tags: ['Initial Charm', 'Mother-of-Pearl', 'Birthday Gift', 'Nova Oval']
         },
         art_3: {
-            title: 'How to Keep S925 Silver & Pearls Glowing Like Day One',
+            title: 'How to Care for 18K Gold-Plated & Mother-of-Pearl Necklaces',
             categoryName: 'Jewelry Care',
-            author: 'Kitten Charm Care Team',
-            readTime: '3 min read',
-            excerpt: 'Simple boutique habits that preserve mirror plating and lustrous pearls for years.',
-            content: '<p>Follow the golden rule: <strong>“Last on, first off.”</strong></p><h3>Avoid Direct Fragrance</h3><p>Let perfume and skincare dry completely before putting on pearl or plated pieces.</p><h3>Store in Individual Velvet</h3><p>Every Kitten Charm order arrives with an anti-tarnish zip pouch and soft velvet box.</p>',
-            tags: ['Jewelry Care', 'S925 Silver', 'Pearls']
+            author: 'Kitten Charm Care',
+            readTime: '6 min read',
+            excerpt: 'Follow 5 simple boutique habits to keep your 18K gold-plated titanium steel, natural mother-of-pearl, and blush CZ crystals sparkling all year.',
+            content: '<p>Follow the golden rule: <strong>“Last on, first off.”</strong> Proper daily habits drastically extend the glow of real gold-plated copper and 18K gold-plated titanium steel necklaces like <a href="/san-pham/seashell-whisper">Seashell Whisper</a> and <a href="/san-pham/twin-charm-duo">Twin Charm Duo</a>.</p><h2>5 Steps to Keep Plating Bright</h2><ul><li>Apply perfume, sunscreen, and lotion 5 minutes before putting on your necklace.</li><li>Remove before showering, swimming, exercising, or sleeping.</li><li>Wipe gently with a dry microfiber cloth after wearing.</li><li>Avoid harsh cleansers, toothpaste, lemon, or alcohol on mother-of-pearl shells.</li><li>Store each piece separately inside its complimentary Kitten Charm anti-tarnish pouch.</li></ul><h2>Warranty &amp; Peace of Mind</h2><p>Every order includes <strong>7-day returns</strong> (unworn with full packaging), <strong>3-month free replacement</strong> for quality defects, and <strong>6-month free technical repair warranty</strong>.</p>',
+            tags: ['Jewelry Care', '18K Gold-Plated', 'Mother-of-Pearl', 'CZ']
         },
         art_4: {
-            title: 'VIP Heiress Privilege: Buy 2 Pieces & Get 10% Off the Second',
+            title: 'Kitten Charm VIP Perks: Buy 2 Get 10% Off + Starry Gift Box',
             categoryName: 'VIP Privileges',
             author: 'Kitten Charm Club',
-            readTime: '2 min read',
-            excerpt: 'Build your signature stack and enjoy automatic 10% off the lowest-priced piece plus complimentary District 7 delivery from 500K.',
-            content: '<p>This season, enjoy exclusive boutique perks:</p><ul><li><strong>Buy 2+ pieces:</strong> Automatic <strong>10% off</strong> the lowest-priced item in your bag.</li><li>Apply code <code>KITTEN10</code> for 10% off or <code>CHARM50</code> for 50,000 VND off orders from 500K.</li><li>Complimentary express District 7 shipping on orders from 500,000 VND.</li></ul>',
-            tags: ['Privileges', 'VIP Club', 'Gifts', 'District 7']
+            readTime: '5 min read',
+            excerpt: 'Enjoy automatic 10% off your second necklace, voucher codes KITTEN10 & CHARM50, free District 7 shipping from 500K, and complimentary gift packaging.',
+            content: '<p>Shopping for yourself and your bestie? Here is how to maximize savings at <strong>Kitten Charm</strong>:</p><ul><li><strong>Buy 2+ pieces:</strong> Automatic <strong>10% off</strong> the lowest-priced item in your bag.</li><li><strong>Voucher <code>KITTEN10</code>:</strong> 10% off your order total.</li><li><strong>Voucher <code>CHARM50</code>:</strong> 50,000 VND off orders from 500,000 VND.</li><li><strong>Shipping:</strong> Free District 7 express delivery from 500,000 VND (or code <code>FREESHIPQ7</code>); free nationwide shipping from 990,000 VND.</li></ul><p>Every order comes with a jewelry box, protective outer box, and anti-tarnish pouch. Visit our <a href="/products.html">Collection</a> or go straight to your <a href="/cart.html">Shopping Bag</a>. Stay tuned for upcoming <strong>Earrings</strong>, <strong>Belly Piercings</strong>, and <strong>Bracelets &amp; Bangles</strong>!</p>',
+            tags: ['VIP Perks', 'Kitten Charm', 'District 7', 'Coming Soon']
         }
     };
 
@@ -205,7 +207,7 @@
             blog_views: 'lượt xem',
             catalog_title: 'Bộ Sưu Tập',
             catalog_chip_all: 'Tất Cả Thiết Kế',
-            catalog_search_ph: '🔍 Tìm dây chuyền, nhẫn đá hồng, ngọc trai...',
+            catalog_search_ph: '🔍 Tìm dây chuyền chữ cái, xà cừ, nơ, tim hồng...',
             filter_price_all: 'Mọi mức giá',
             filter_price_u350: 'Dưới 350.000đ',
             filter_price_350_600: '350.000đ - 600.000đ',
@@ -383,7 +385,7 @@
             blog_views: 'views',
             catalog_title: 'Collection',
             catalog_chip_all: 'All Pieces',
-            catalog_search_ph: '🔍 Search necklaces, rose quartz, pearls...',
+            catalog_search_ph: '🔍 Search initial necklaces, bow, mother-of-pearl...',
             filter_price_all: 'All Prices',
             filter_price_u350: 'Under $14 (350K)',
             filter_price_350_600: '$14 - $24 (350K-600K)',

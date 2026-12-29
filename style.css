@@ -3667,6 +3667,85 @@ body.order-tracking-page {
 .post-body-text li {
     margin-bottom: 8px;
 }
+.post-body-text h2 {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    line-height: 1.35;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f4bfd8;
+}
+.post-body-text h3 {
+    font-size: 1.15rem;
+    line-height: 1.4;
+    color: #9e1058;
+}
+.post-body-text a {
+    color: #c2186e;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.post-body-text a:hover {
+    color: #8e0f50;
+}
+.post-body-text .post-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0 24px;
+    border-radius: 14px;
+    border: 1px solid #f4bfd8;
+    background: #fff;
+}
+.post-body-text table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+    font-size: 0.94rem;
+}
+.post-body-text th,
+.post-body-text td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #fae0ec;
+    vertical-align: top;
+}
+.post-body-text th {
+    background: #fff0f6;
+    color: #9e1058;
+    font-weight: 700;
+}
+.post-body-text tr:last-child td {
+    border-bottom: none;
+}
+.post-body-text .post-callout {
+    background: linear-gradient(135deg, #fff5f9 0%, #fffaf0 100%);
+    border-left: 4px solid #c9a24b;
+    border-radius: 0 14px 14px 0;
+    padding: 16px 20px;
+    margin: 22px 0;
+    color: #4a3540;
+}
+.post-body-text .post-faq {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.post-body-text .post-faq-item {
+    background: #fff7fa;
+    border: 1px solid #f4bfd8;
+    border-radius: 14px;
+    padding: 16px 18px;
+}
+.post-body-text .post-faq-item h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.04rem;
+    color: #23141c;
+}
+.post-body-text .post-faq-item p {
+    margin: 0;
+    color: #5d4850;
+}
 
 /* Shoppable Product inside Article */
 .post-shoppable-box {

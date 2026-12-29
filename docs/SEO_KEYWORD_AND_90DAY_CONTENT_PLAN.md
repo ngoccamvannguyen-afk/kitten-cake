@@ -196,11 +196,11 @@ TRANG CHỦ (/)
  │    ├── [Sắp ra mắt] Vòng/Kiềng Tay · Khuyên Tai · Khuyên Rốn
  │    └── Waitlist / Newsletter nhận ưu đãi KITTEN10
  └── BLOG HUB (/blog.html) — 6 chuyên mục (nâng từ 4 lên 6 trong data/content.json)
-      ├── 1. Quà Tặng Sinh Nhật (`qua-tang-sinh-nhat`) [P1] ── 24 bài
-      ├── 2. Charm Chữ Cái A–Z (`chuyen-charm`) [P2] ──────── 18 bài
-      ├── 3. Phối Đồ Tiểu Thư (`phoi-do-tieu-thu`) [P3] ───── 18 bài
-      ├── 4. Chất Liệu & Bảo Quản (`bao-quan-trang-suc`) [P4] ─ 12 bài
-      ├── 5. Review & Cẩm Nang Mua (`uu-dai-vip`) [P5] ─────── 10 bài
+      ├── 1. Quà Tặng Sinh Nhật (`qua-tang-sinh-nhat`) [P1] ── 25 bài
+      ├── 2. Charm Chữ Cái A–Z (`chuyen-charm`) [P2] ──────── 14 bài
+      ├── 3. Phối Đồ Tiểu Thư (`phoi-do-tieu-thu`) [P3] ───── 19 bài
+      ├── 4. Chất Liệu & Bảo Quản (`bao-quan-trang-suc`) [P4] ─ 13 bài
+      ├── 5. Review & Cẩm Nang Mua (`uu-dai-vip`) [P5] ─────── 11 bài
       └── 6. Xu Hướng & BST Mới (`xu-huong-bst-moi`) [P6] ──── 8 bài
 ```
 
@@ -815,3 +815,1123 @@ TRANG CHỦ (/)
     - `H3`: Đã kiểm tra chữ cái A–Z và màu Gold/Silver đúng chưa?
     - `H3`: Đã đặt trước ngày sinh nhật tối thiểu 12–15 ngày và áp mã KITTEN10 chưa?
 - **Nguồn tham khảo phù hợp:** Toàn bộ dữ liệu 5 SKU, giá và đặc điểm thiết kế Kitten Charm (`data/content.json`); Tổng hợp phản hồi người dùng trên GA4 (`coquette-letter-edit` & `velvet-heart-letter`).
+
+---
+
+### THÁNG 2 (Ngày 31 – Ngày 60): Chiếm Lĩnh Ngách Coquette Tiểu Thư, Phối Đồ & Chuyên Gia Chất Liệu (E-E-A-T)
+
+#### Ngày 31 (Tuần 5 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational — Tìm hiểu đầy đủ định nghĩa, nguồn gốc và đặc trưng nhận diện của phong cách Coquette / Coquette Core.
+- **Từ khóa chính:** `phong cách coquette là gì`
+- **Từ khóa phụ:** `coquette aesthetic là gì`, `nguồn gốc phong cách coquette`, `đặc trưng thời trang coquette core`, `phụ kiện không thể thiếu của coquette`, `coquette meaning`
+- **Chủ đề & Định hướng viết bài:** **Bài Pillar lớn của Tháng 2**, đánh thẳng **`coquette`** (Google Trends TB 21.1, đỉnh 100 T2) và Rising **`coquette meaning` (+130%)**, **`coquette core` (+150%)**. Lọc khéo lượng tìm kiếm emoji/ký tự bằng 1 câu giới thiệu ngắn rồi dẫn sâu vào thời trang & phụ kiện để thu hút đúng tệp nữ 16–35. Internal link về `Coquette Letter Edit` và bài Ngày 32.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Phong Cách Coquette Là Gì? Giải Mã Trào Lưu "Tiểu Thư Ngọt Ngào" Gây Bão Gen Z
+  - `H2`: Nguồn gốc từ "Coquette" trong thời trang và văn hóa đại chúng
+    - `H3`: Từ khái niệm tiếng Pháp thế kỷ 17 đến thẩm mỹ Rococo – Victorian
+    - `H3`: Vì sao Coquette Core bùng nổ mạnh mẽ trên TikTok Việt Nam?
+  - `H2`: 4 dấu hiệu nhận diện chuẩn một outfit phong cách Coquette
+    - `H3`: Biểu tượng chiếc nơ (Bow) và ruy băng mềm mại
+    - `H3`: Bảng màu pastel: hồng baby, trắng kem, đỏ cherry và xanh nhạt
+    - `H3`: Chất liệu ren, voan, satin và phụ kiện ngọc trai/xà cừ
+  - `H2`: Cách bắt đầu theo đuổi Coquette tinh tế từ món phụ kiện nhỏ
+    - `H3`: Chọn 1 chiếc dây chuyền nơ chữ cái (Coquette Letter Edit) làm điểm nhấn
+    - `H3`: Phân biệt Coquette thời trang với ký tự/icon coquette trên mạng xã hội
+- **Nguồn tham khảo phù hợp:** ELLE Việt Nam (`elle.vn`) — chuyên mục giải mã *Phong cách Coquette*; Google Trends Việt Nam (`trends.google.com`, `coquette meaning +130%`, `coquette core +150%`); Wikipedia (`en.wikipedia.org`) — mục *Coquette / Rococo Fashion*.
+
+#### Ngày 32 (Tuần 5 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Commercial / Transactional — Tìm danh sách các món phụ kiện chuẩn phong cách Coquette tiểu thư để phối cùng váy áo và mua sắm.
+- **Từ khóa chính:** `phụ kiện phong cách coquette tiểu thư`
+- **Từ khóa phụ:** `phụ kiện coquette gồm những gì`, `dây chuyền phong cách coquette`, `cách chọn trang sức coquette không bị sến`, `trend nơ và ngọc trai`, `local brand phụ kiện tiểu thư`
+- **Chủ đề & Định hướng viết bài:** **Từ khóa giao điểm USP độc quyền mà cả 4 đối thủ (Cara Luna, Gix, Dot Dot Gem, Drama Queen) đều bỏ trống!** Checklist 6 món phụ kiện coquette thiết yếu (dây chuyền charm chữ cái, choker ngọc trai, kẹp nơ satin, khuyên tai ngọc trai, túi kẹp nách mini, vớ ren) và giải thích cách tránh "quá lố". Internal link về `/products.html` và 5 SKU.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: 7 Phụ Kiện Phong Cách Coquette Tiểu Thư Nàng Nên Có Để Nâng Tầm Mọi Outfit
+  - `H2`: Tại sao phụ kiện là "linh hồn" quyết định thần thái tiểu thư?
+    - `H3`: Một chiếc váy trơn cơ bản đổi khác hoàn toàn nhờ dây chuyền charm
+    - `H3`: Quy tắc "tối đa 3 món phụ kiện" để giữ vẻ thanh lịch sang chảnh
+  - `H2`: Top 7 phụ kiện phong cách coquette đáng đầu tư nhất
+    - `H3`: Dây chuyền charm nơ & chữ cái A–Z (Coquette Letter Edit, Twin Charm Duo)
+    - `H3`: Dây chuyền xà cừ ánh ngọc & tim pha lê hồng (Nova, Seashell, Velvet Heart)
+    - `H3`: Kẹp tóc nơ ruy băng, khuyên tai ngọc trai và túi mini satin
+  - `H2`: Bí quyết chọn phụ kiện coquette không bị sến theo độ tuổi 16–35
+    - `H3`: Tuổi 16–22: Ngọt ngào trẻ trung với nơ mảnh và đá hồng
+    - `H3`: Tuổi 23–35: Tinh giản, ưu tiên xà cừ và kim loại mạ vàng 18K
+- **Nguồn tham khảo phù hợp:** Harper's Bazaar Việt Nam (`bazaarvietnam.vn`) — xu hướng phụ kiện *Coquette*; Style-Republik (`stylerepublik.vn`); Bộ sưu tập Kitten Charm (`data/content.json`).
+
+#### Ngày 33 (Tuần 5 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational / Commercial — Tìm công thức phối đồ và trang sức tiểu thư sang chảnh khi đi tiệc tối, đám cưới, sinh nhật.
+- **Từ khóa chính:** `cách phối đồ tiểu thư đi tiệc tối`
+- **Từ khóa phụ:** `outfit tiểu thư sang chảnh đi tiệc`, `phối dây chuyền lấp lánh với váy dự tiệc`, `phụ kiện đi đám cưới cho nữ`, `váy trắng đeo dây chuyền gì`, `trang sức bắt sáng ban đêm`
+- **Chủ đề & Định hướng viết bài:** Bám sóng **`phong cách tiểu thư`** vừa tăng vọt lên **52** điểm trên Google Trends T12/2026. Phân tích cách chọn mặt dây chuyền có độ bắt sáng tốt dưới ánh đèn vàng buổi tiệc (halo đá zircon / trái tim pha lê hồng). Internal link về `Velvet Heart Letter` và `Nova Oval Initial`.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Cách Phối Đồ Tiểu Thư Đi Tiệc Tối Sang Chảnh & Bắt Sáng Chuẩn Nàng Thơ
+  - `H2`: Công thức chọn váy và bảng màu tiểu thư nổi bật dưới đèn tiệc
+    - `H3`: Váy trắng kem satin, đầm đen cổ vuông và đầm hồng phấn
+    - `H3`: Chất liệu vải tạo hiệu ứng sang trọng dù ngân sách vừa phải
+  - `H2`: Gợi ý chọn dây chuyền lấp lánh đi tiệc theo từng kiểu váy
+    - `H3`: Đầm cúp ngực / trễ vai: Tỏa sáng với Velvet Heart Letter (mặt 23mm)
+    - `H3`: Đầm tay bồng cổ vuông: Dịu dàng với Coquette Letter Edit
+    - `H3`: Đầm lụa tối giản đi đám cưới: Sang nhẹ cùng Nova Oval Initial
+  - `H2`: 3 lỗi phối phụ kiện đi tiệc cần tránh để không bị dìm dáng
+    - `H3`: Đeo dây quá dài lẫn vào họa tiết váy
+    - `H3`: Kết hợp quá nhiều kim loại và đá lớn cùng lúc
+- **Nguồn tham khảo phù hợp:** Google Trends Việt Nam (`trends.google.com`, `phong cách tiểu thư` đỉnh 52 T12); ELLE Việt Nam (`elle.vn`) — chuyên mục thời trang dự tiệc; Thông số sản phẩm Kitten Charm (`data/content.json`).
+
+#### Ngày 34 (Tuần 5 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational — Tìm cảm hứng phối váy hoa nhí, cardigan và dây chuyền charm cho buổi đi cafe trà chiều, dã ngoại hoặc chụp ảnh.
+- **Từ khóa chính:** `phối đồ coquette đi trà chiều và chụp ảnh`
+- **Từ khóa phụ:** `outfit cafe trà chiều kiểu Pháp`, `phối váy hoa nhí với dây chuyền charm`, `phụ kiện chụp ảnh sống ảo đẹp`, `style nàng thơ nhẹ nhàng`, `afternoon tea outfit`
+- **Chủ đề & Định hướng viết bài:** Chạm đúng lối sống của tệp nữ 18–28 tại TP.HCM & Hà Nội (đi quán cafe concept cổ điển/Pháp ở Q1, Q7, Thảo Điền). Gợi ý tận dụng nắng chiều tự nhiên để xà cừ `Seashell Whisper` và pha lê hồng bắt sáng lung linh trên ảnh. Internal link về `Coquette Letter Edit` và `Seashell Whisper`.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Gợi Ý 6 Outfit Coquette Đi Trà Chiều & Chụp Ảnh Cực Nàng Thơ Cho Cuối Tuần
+  - `H2`: Vẻ đẹp nhẹ nhàng của phong cách trà chiều kiểu Pháp (French Tea Time)
+    - `H3`: Bảng màu kem bơ, trắng ngà, hồng đào và xanh baby
+    - `H3`: Vai trò của phụ kiện kim loại ánh vàng dưới nắng chiều tự nhiên
+  - `H2`: 6 bản phối váy áo kèm dây chuyền charm chụp ảnh cực ăn hình
+    - `H3`: Váy hoa nhí cổ tim + Coquette Letter Edit
+    - `H3`: Áo cardigan mỏng + váy lụa + Seashell Whisper ánh ngũ sắc
+    - `H3`: Đầm babydoll trắng + layering choker ngọc trai và dây chữ cái
+  - `H2`: Mẹo nhỏ tạo dáng tay & cổ để khoe khéo mặt charm trên ảnh
+    - `H3`: Góc nghiêng 3/4 bắt nắng vào xương quai xanh
+    - `H3`: Chọn tone makeup má hồng baby và môi bóng đồng điệu
+- **Nguồn tham khảo phù hợp:** Harper's Bazaar Việt Nam (`bazaarvietnam.vn`) — phong cách *French Girl & Coquette*; Gallery ảnh lookbook thật của Kitten Charm (`/blog.html` & `data/content.json`).
+
+#### Ngày 35 (Tuần 5 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational — Độc giả tò mò về sự khác nhau giữa 3 xu hướng đang hot (*Coquette*, *Balletcore*, *Old Money*) để tìm ra đúng phong cách của mình.
+- **Từ khóa chính:** `phân biệt coquette, balletcore và old money tiểu thư`
+- **Từ khóa phụ:** `so sánh phong cách coquette và balletcore`, `old money chic kết hợp coquette`, `chọn trang sức theo aesthetic`, `xu hướng thời trang nữ tính`, `coquette core`
+- **Chủ đề & Định hướng viết bài:** Khai thác trực tiếp Rising keyword **`coquette core` (+150%)** và nâng tầm kiến thức thời trang cho blog (chuẩn editorial như Dot Dot Gem). Có bảng so sánh trực quan 3 cột + ánh xạ thẳng từng phong cách sang 1 mẫu Kitten Charm. Internal link về `Coquette Letter Edit`, `Nova Oval Initial` và `Velvet Heart Letter`.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Phân Biệt Coquette, Balletcore & Old Money Tiểu Thư: Bạn Hợp Phong Cách Nào?
+  - `H2`: Bảng so sánh nhanh 3 thẩm mỹ nữ tính đình đám nhất 2026–2027
+    - `H3`: Bảng màu, chất liệu vải và cảm hứng văn hóa đặc trưng
+    - `H3`: Kiểu trang sức và phụ kiện đại diện cho từng aesthetic
+  - `H2`: Đi sâu vào từng phong cách & chọn mẫu Kitten Charm tương ứng
+    - `H3`: Coquette ngọt ngào kiêu kỳ → Coquette Letter Edit (nơ vàng + đá hồng)
+    - `H3`: Balletcore trong trẻo mềm mại → Twin Charm Duo / Velvet Heart Letter
+    - `H3`: Old Money tiểu thư sang trầm → Nova Oval Initial (xà cừ khắc tia sao)
+  - `H2`: Có thể mix lai giữa Coquette và Old Money không?
+    - `H3`: Công thức "Quiet Luxury Coquette" cực hợp nữ 23–35 tuổi
+    - `H3`: Cách phối màu vàng 18K giữ sự sang trọng tuyệt đối
+- **Nguồn tham khảo phù hợp:** L'Officiel Vietnam (`lofficielvietnam.com`) & ELLE Việt Nam (`elle.vn`) — các bài về *Balletcore, Coquette & Old Money*; Google Trends Việt Nam (`coquette core +150%`).
+
+#### Ngày 36 (Tuần 6 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational / Commercial — Tìm phụ kiện, dây chuyền hợp mặc cùng áo dài cách tân hoặc đầm du xuân phong cách tiểu thư dịp Tết.
+- **Từ khóa chính:** `phối đồ phong cách tiểu thư diện Tết`
+- **Từ khóa phụ:** `phụ kiện mặc áo dài cách tân đẹp`, `đeo dây chuyền gì với áo dài Tết`, `trang sức màu vàng hợp đồ Tết`, `outfit du xuân tiểu thư`, `phụ kiện chụp ảnh tết`
+- **Chủ đề & Định hướng viết bài:** **Bài mùa vụ kịp Tết Âm Lịch 2027!** Bắt trúng đỉnh **`phong cách tiểu thư` (52 điểm cuối T12, HN 100, HCM 71)**. Hướng dẫn phối dây chuyền theo từng kiểu cổ áo dài (cổ tròn, cổ thuyền, cổ yếm cách tân) và nhấn mạnh màu **Gold 18K** mang ý nghĩa may mắn đầu năm. Internal link về `Nova Oval Initial`, `Seashell Whisper`, `Velvet Heart Letter`.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Phối Đồ Phong Cách Tiểu Thư Diện Tết 2027: Chọn Dây Chuyền Hợp Áo Dài Cách Tân
+  - `H2`: Xu hướng diện Tết 2027: Ngọt ngào, thanh lịch và sáng bừng ánh vàng
+    - `H3`: Màu áo dài hồng phấn, trắng kem, đỏ đô nên đi cùng phụ kiện màu nào?
+    - `H3`: Vì sao trang sức ánh vàng 18K & xà cừ cực hợp không khí du xuân?
+  - `H2`: Cách chọn dây chuyền chữ cái theo kiểu cổ áo dài & đầm Tết
+    - `H3`: Áo dài cổ tròn/cổ yếm khoét nhẹ → Đeo Seashell Whisper hoặc Nova Oval Initial
+    - `H3`: Áo dài cổ trụ kín → Kết hợp khoe ngoài nền vải lụa trơn
+    - `H3`: Váy tweed / đầm nhung du xuân → Tỏa sáng cùng Velvet Heart Letter
+  - `H2`: Mẹo đặt phụ kiện Tết & bảo quản khi đi chúc Tết cả ngày
+    - `H3`: Lưu ý đặt sớm để kịp diện mùng 1
+    - `H3`: Cách lau mồ hôi nhẹ và cất túi chống oxy hóa sau mỗi buổi du xuân
+- **Nguồn tham khảo phù hợp:** Google Trends Việt Nam (`trends.google.com`, `phong cách tiểu thư` đỉnh 52 cuối T12); Harper's Bazaar Việt Nam (`bazaarvietnam.vn`) — xu hướng phối phụ kiện áo dài Tết; Thông số Kitten Charm (`data/content.json`).
+
+#### Ngày 37 (Tuần 6 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational — Người trẻ tìm hiểu nhánh mới *Dark Coquette* (đã lọt Top 10 Related Queries của `coquette` trên Google Trends VN!).
+- **Từ khóa chính:** `dark coquette và soft coquette khác nhau thế nào`
+- **Từ khóa phụ:** `phong cách dark coquette là gì`, `phối đồ soft coquette màu hồng phấn`, `chọn dây chuyền bạc hay vàng cho dark coquette`, `thẩm mỹ coquette`, `coquette outfit`
+- **Chủ đề & Định hướng viết bài:** Nhắm thẳng từ khóa **`dark coquette` (Top 10 Google Trends)**. Rất ít blog tiếng Việt viết bài sâu phân biệt *Dark* vs *Soft* Coquette. Khéo léo quảng bá tùy chọn màu **Silver** (hợp Dark Coquette) và **Gold** (hợp Soft Coquette) trên toàn bộ 5 SKU Kitten Charm!
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Dark Coquette & Soft Coquette Khác Nhau Thế Nào? Cách Phối Phụ Kiện Chuẩn Gu
+  - `H2`: Giải mã 2 thái cực hấp dẫn nhất của trào lưu Coquette
+    - `H3`: Soft Coquette — Hồng phấn, kem bơ, ngây thơ và trong trẻo
+    - `H3`: Dark Coquette — Đen ren, đỏ rượu, kiêu kỳ và bí ẩn hơn
+  - `H2`: Chọn màu dây chuyền Gold hay Silver cho từng phiên bản Coquette?
+    - `H3`: Biến thể Silver của Kitten Charm tôn trọn vẻ lạnh sang Dark Coquette
+    - `H3`: Biến thể Gold tôn trọn sự ngọt ngào ấm áp Soft Coquette
+  - `H2`: 4 bản phối ứng dụng thực tế không bị quá kịch tính khi đi chơi
+    - `H3`: Áo ren đen + váy xếp ly + Coquette Letter Edit bản Silver
+    - `H3`: Váy trắng kem + cardigan hồng + Velvet Heart Letter bản Gold
+- **Nguồn tham khảo phù hợp:** Google Trends Việt Nam (`trends.google.com`, Top query `dark coquette`); ELLE Việt Nam (`elle.vn`) — xu hướng *Dark Feminine & Coquette*; Biến thể Gold/Silver Kitten Charm (`data/content.json`).
+
+#### Ngày 38 (Tuần 6 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational / Commercial — Độc giả gặp khó khăn khi không biết cổ vuông, trễ vai, cổ chữ V hay cổ lọ nên đeo dây chuyền dáng nào cho đẹp.
+- **Từ khóa chính:** `phối dây chuyền theo từng kiểu cổ áo`
+- **Từ khóa phụ:** `váy cổ vuông đeo dây chuyền gì`, `áo trễ vai hợp vòng cổ nào`, `cổ chữ V đeo mặt dây chuyền gì`, `áo cổ tim phối dây chuyền charm`, `mẹo phối phụ kiện`
+- **Chủ đề & Định hướng viết bài:** Dạng bài evergreen siêu hữu ích, lưu giữ người đọc lâu (tăng Engagement Time trên GA4). Đưa bảng sơ đồ **"Kiểu cổ áo → Độ dài dây (40–45cm) → Dáng mặt charm Kitten Charm phù hợp nhất"**. Internal link về cả 5 SKU.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Bí Quyết Phối Dây Chuyền Theo Từng Kiểu Cổ Áo: Tôn Xương Quai Xanh Đỉnh Cao
+  - `H2`: Nguyên tắc cốt lõi: Đường nét mặt dây chuyền đồng điệu với đường cổ áo
+    - `H3`: Vì sao dây 40+5cm là độ dài "quốc dân" cân được hầu hết cổ áo?
+    - `H3`: Tránh để mặt charm chạm đúng viền cổ áo gây rối mắt
+  - `H2`: Hướng dẫn chọn dây chuyền cho 6 kiểu cổ áo phổ biến nhất
+    - `H3`: Cổ vuông & trễ vai — Nổi bật với Coquette Letter Edit & Velvet Heart Letter
+    - `H3`: Cổ chữ V & cổ tim — Chấm phá tinh tế cùng Twin Charm Duo
+    - `H3`: Cổ tròn, sơ mi & cổ lọ — Thanh lịch với Nova Oval Initial & Seashell Whisper
+  - `H2`: Mẹo điều chỉnh nấc tăng đơ để phối nhanh mỗi sáng
+    - `H3`: Nới lỏng 43–45cm cho áo cổ tròn/len mỏng
+    - `H3`: Thu ngắn 40cm cho váy cổ vuông và đầm hai dây
+- **Nguồn tham khảo phù hợp:** Who What Wear (`whowhatwear.com`) — *How to Match Necklaces to Necklines*; Canifa Style Blog (`canifa.com`) / ELLE Việt Nam (`elle.vn`); Thông số dây `40+5cm` Kitten Charm (`data/content.json`).
+
+#### Ngày 39 (Tuần 6 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational / Commercial — Khách hàng thích màu hồng nhưng sợ đeo trang sức đá hồng bị sến hoặc trẻ con, cần bí quyết phối cho sang.
+- **Từ khóa chính:** `phối phụ kiện màu hồng pastel không bị sến`
+- **Từ khóa phụ:** `cách phối trang sức đá hồng tinh tế`, `màu hồng phấn kết hợp vàng 18k`, `phối đồ hồng trắng kiểu tiểu thư`, `mẹo mặc đồ pink glam`, `đá pha lê hồng`
+- **Chủ đề & Định hướng viết bài:** Định vị đúng DNA **Pink Glam** của Kitten Charm! Chia sẻ quy tắc phối màu thời trang **60–30–10** (60% trung tính trắng/be/đen + 30% màu phụ + 10% điểm nhấn hồng lấp lánh trên mặt dây chuyền). Internal link về `Velvet Heart Letter`, `Coquette Letter Edit`, `Twin Charm Duo`.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Cách Phối Phụ Kiện Màu Hồng Pastel Chuẩn "Pink Glam" Sang Chảnh, Không Bị Sến
+  - `H2`: Vì sao hồng pastel khi kết hợp ánh vàng 18K lại trông rất "đắt tiền"?
+    - `H3`: Quy tắc phối màu 60–30–10 giúp tổng thể thanh thoát
+    - `H3`: Tránh diện nguyên cây hồng đậm từ đầu tới chân nếu muốn nét tiểu thư
+  - `H2`: 3 bản phối màu trang phục nâng tầm trang sức đá hồng
+    - `H3`: Trắng kem + be sữa + đá hồng (ngọt ngào đi cafe)
+    - `H3`: Đen tuyền / xám lông chuột + đá hồng (quyến rũ đi tiệc tối)
+    - `H3`: Denim xanh nhạt + sơ mi trắng + charm nơ hồng (năng động dạo phố)
+  - `H2`: Gợi ý 3 mẫu dây chuyền điểm xuyết pha lê hồng tinh tế nhất
+    - `H3`: Velvet Heart Letter, Coquette Letter Edit & Twin Charm Duo
+    - `H3`: Lưu ý giữ lớp đá pha lê hồng luôn trong suốt, không bám bụi kem nền
+- **Nguồn tham khảo phù hợp:** Harper's Bazaar Việt Nam (`bazaarvietnam.vn`) — chuyên mục *Pink Glam & Pastel Styling*; Dữ liệu sản phẩm Kitten Charm (`data/content.json`).
+
+#### Ngày 40 (Tuần 6 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational / Commercial — Nữ văn phòng 24–35 tuổi tìm trang sức mảnh, thanh lịch để đeo đi làm mà vẫn giữ nét nữ tính tiểu thư.
+- **Từ khóa chính:** `phối đồ công sở nữ tính cùng dây chuyền charm mảnh`
+- **Từ khóa phụ:** `trang sức đi làm nhẹ nhàng tinh tế`, `dây chuyền công sở dưới 400k`, `phối áo sơ mi với vòng cổ chữ cái`, `style tiểu thư văn phòng`, `nova oval initial`
+- **Chủ đề & Định hướng viết bài:** Mở rộng tệp mua sắm sang **nữ 24–35 tuổi có thu nhập ổn định** (phần lớn khách tìm *coquette* chỉ nghĩ tới 16–22, nhưng Kitten Charm phục vụ tới 35 tuổi!). Chọn `Nova Oval Initial` (360k) và `Seashell Whisper` (320k) làm nhân vật chính.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Phối Đồ Công Sở Nữ Tính Với Dây Chuyền Charm Mảnh: Thanh Lịch Suốt 8 Tiếng
+  - `H2`: 3 nguyên tắc chọn trang sức đi làm vừa đẹp vừa chuyên nghiệp
+    - `H3`: Kích thước mặt nhỏ gọn (dưới 20mm), không phát tiếng ồn lách cách
+    - `H3`: Độ dài chuẩn 40–45cm nằm gọn trong khe cổ áo sơ mi mở 1–2 nút
+  - `H2`: Gợi ý công thức mix trang phục văn phòng cùng dây chuyền xà cừ chữ cái
+    - `H3`: Sơ mi lụa trắng + quần âu kem + Nova Oval Initial
+    - `H3`: Áo blazer beige + đầm midi trơn + Seashell Whisper
+    - `H3`: Áo len dệt kim cổ tròn + dây tăng đơ dài 45cm
+  - `H2`: Chuyển đổi outfit từ văn phòng sang buổi hẹn tối chỉ trong 30 giây
+    - `H3`: Phối thêm 1 tầng dây mảnh hoặc thay bằng Velvet Heart Letter khi đi tiệc
+    - `H3`: Mẹo cất sẵn túi chống oxy hóa nhỏ trong túi xách đi làm
+- **Nguồn tham khảo phù hợp:** ELLE Việt Nam (`elle.vn`) — chuyên mục *Officewear Styling*; Thông số kích thước mặt 18mm `Nova Oval Initial` & `Seashell Whisper` (`data/content.json`).
+
+#### Ngày 41 (Tuần 6 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational / Commercial — Tìm phụ kiện đi biển, resort hoặc chụp ảnh du lịch mùa hè mang cảm giác nàng tiên cá (Mermaidcore).
+- **Từ khóa chính:** `phối dây chuyền vỏ sò xà cừ đi biển mùa hè`
+- **Từ khóa phụ:** `phụ kiện đi biển phong cách nàng tiên cá`, `mermaidcore jewelry là gì`, `phối váy maxi với dây chuyền xà cừ`, `trang sức chụp ảnh biển`, `seashell whisper`
+- **Chủ đề & Định hướng viết bài:** Đón **đỉnh phụ mùa hè của `coquette` (33 điểm vào tháng 7/2026)** và đẩy mạnh SKU **`Seashell Whisper` (320k, badge Mermaid Glow)**. Phải lồng ghép cảnh báo quan trọng: **chụp ảnh trên bờ cực đẹp nhưng tháo ra trước khi xuống tắm biển** để bảo vệ lớp mạ vàng 18K khỏi nước muối!
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Phối Dây Chuyền Vỏ Sò Xà Cừ Đi Biển: Đẹp Chuẩn Mermaid Glow & Không Lo Hỏng Mạ
+  - `H2`: Vì sao trang sức vỏ sò xà cừ là biểu tượng không thể thiếu của mùa hè?
+    - `H3`: Xu hướng Mermaidcore kết hợp Coquette nữ tính
+    - `H3`: Hiệu ứng ánh ngũ sắc của vỏ trai bướm trắng dưới nắng biển
+  - `H2`: 4 bản phối đi biển & resort cùng Seashell Whisper (320.000đ)
+    - `H3`: Váy maxi trắng hở lưng + tóc uốn sóng nhẹ
+    - `H3`: Áo croptop linen + chân váy midi màu kem hoặc xanh biển nhạt
+  - `H2`: Lưu ý sống còn khi mang dây chuyền mạ vàng đi du lịch biển
+    - `H3`: Tháo trang sức trước khi bơi nước biển hoặc hồ bơi chứa clo
+    - `H3`: Lau sạch mồ hôi, cất kín trong hộp bảo vệ khi đi chuyển vali
+- **Nguồn tham khảo phù hợp:** Google Trends Việt Nam (`trends.google.com`, đỉnh phụ `coquette` tháng 7); Harper's Bazaar Việt Nam (`bazaarvietnam.vn`) — xu hướng *Mermaidcore*; Hướng dẫn bảo quản & thông số `Seashell Whisper` (`data/content.json`).
+
+#### Ngày 42 (Tuần 6 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational / Commercial — Nữ 18–30 muốn chuẩn bị trang phục và phụ kiện tinh tế, thu hút cho buổi hẹn hò buổi tối.
+- **Từ khóa chính:** `phối trang sức đi hẹn hò buổi tối lãng mạn`
+- **Từ khóa phụ:** `đeo dây chuyền gì đi date đầu`, `outfit đi hẹn hò sang nhẹ nhàng`, `điểm nhấn xương quai xanh thu hút`, `phụ kiện tôn da buổi tối`, `trang sức tạo điểm nhấn`
+- **Chủ đề & Định hướng viết bài:** Dây chuyền chữ cái tạo **một điểm khơi gợi trò chuyện tự nhiên** ngay buổi hẹn đầu (người kia sẽ chú ý và hỏi ý nghĩa chữ cái!). Phân chia 3 phong cách hẹn hò: cafe tối, ăn tối sang trọng, dạo phố. Internal link về `Coquette Letter Edit` và `Velvet Heart Letter`.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Đeo Dây Chuyền Gì Đi Hẹn Hò Buổi Tối? 5 Cách Tạo Điểm Nhấn Tinh Tế Khiến Đối Phương Nhớ Mãi
+  - `H2`: Tại sao một sợi dây chuyền mảnh ở xương quai xanh lại tạo sức hút lớn?
+    - `H3`: Điểm bắt sáng ngay vùng giao tiếp bằng ánh mắt
+    - `H3`: Chiếc charm chữ cái A–Z — Gợi mở câu chuyện thú vị trong buổi date đầu
+  - `H2`: Chọn dây chuyền phù hợp cho từng bối cảnh hẹn hò
+    - `H3`: Hẹn cafe / xem phim nhẹ nhàng → Coquette Letter Edit hoặc Twin Charm Duo
+    - `H3`: Ăn tối nhà hàng / rooftop → Velvet Heart Letter (đá hồng halo nổi bật)
+    - `H3`: Dạo phố gió mát buổi tối → Layering Nova Oval Initial + dây mảnh
+  - `H2`: Checklist nhỏ trước khi ra khỏi nhà đi hẹn hò
+    - `H3`: Xịt nước hoa trước khi đeo dây chuyền 5 phút
+    - `H3`: Kiểm tra độ thẳng của mặt charm trước gương dưới đèn vàng
+- **Nguồn tham khảo phù hợp:** ELLE Việt Nam (`elle.vn`) — chuyên mục *Date Night Styling*; Tài liệu sản phẩm & quy tắc sử dụng Kitten Charm (`data/content.json`).
+
+#### Ngày 43 (Tuần 7 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational / Commercial — Nữ sinh, sinh viên 16–24 tuổi tìm phụ kiện nhẹ nhàng, bắt hình để chụp ảnh kỷ yếu hoặc sinh nhật concept công chúa/tiểu thư.
+- **Từ khóa chính:** `phụ kiện chụp ảnh kỷ yếu và sinh nhật concept tiểu thư`
+- **Từ khóa phụ:** `trang sức chụp ảnh sinh nhật đẹp`, `phụ kiện chụp kỷ yếu nhẹ nhàng`, `cách phối vòng cổ khi chụp studio`, `outfit sinh nhật công chúa`, `chụp ảnh coquette`
+- **Chủ đề & Định hướng viết bài:** Khai thác mạnh **tệp 16–24 tuổi** (mùa chụp kỷ yếu học sinh/sinh viên & tiệc sinh nhật studio rất rộ). Hướng dẫn chọn phụ kiện không bị lóa flash studio và gợi ý tự tặng mình 1 chiếc charm chữ cái đánh dấu tuổi 18/20/22. Internal link về `Coquette Letter Edit` và `Velvet Heart Letter`.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Phụ Kiện Chụp Ảnh Kỷ Yếu & Sinh Nhật Concept Tiểu Thư: Đẹp Xuất Sắc Dưới Mọi Ống Kính
+  - `H2`: 3 nguyên tắc chọn trang sức khi chụp ảnh có đèn flash studio
+    - `H3`: Ưu tiên kích thước vừa vặn (18–23mm) để không bị chìm trên ảnh bán thân
+    - `H3`: Kết hợp màu Gold/Silver hài hòa với tone màu váy và backdrop
+  - `H2`: Gợi ý phụ kiện cho 3 concept chụp ảnh hot nhất của nữ 16–24
+    - `H3`: Concept sinh nhật công chúa (bóng bay hồng, bánh kem nơ) → Coquette Letter Edit
+    - `H3`: Concept studio tối giản váy trắng/đen → Velvet Heart Letter
+    - `H3`: Concept kỷ yếu áo dài trắng / đồng phục thanh lịch → Nova Oval Initial
+  - `H2`: Lưu ý đặt phụ kiện kịp lịch book studio và chụp ngoại cảnh
+    - `H3`: Chụp ảnh kỷ yếu theo nhóm bạn thân: tận dụng combo 2+ giảm 10%
+    - `H3`: Mẹo giữ sáng charm trong suốt buổi chụp ngoài trời
+- **Nguồn tham khảo phù hợp:** Bộ sưu tập & hình ảnh lookbook Kitten Charm (`data/content.json`); Xu hướng chụp ảnh *Coquette Birthday* trên Instagram/TikTok Việt Nam (tham khảo Style-Republik `stylerepublik.vn`).
+
+#### Ngày 44 (Tuần 7 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational / Commercial — Giải đáp thắc mắc thường gặp: mặc váy trắng hay váy đen thì nên phối dây chuyền vàng (Gold) hay bạc (Silver).
+- **Từ khóa chính:** `phối dây chuyền vàng với váy trắng và váy đen`
+- **Từ khóa phụ:** `váy trắng đeo dây chuyền vàng hay bạc`, `đầm đen phối phụ kiện gì nổi bật`, `quy tắc tương phản trang sức`, `trang sức tone vàng ấm`, `phối phụ kiện cơ bản`
+- **Chủ đề & Định hướng viết bài:** Dạng bài cực thiết thực cho mọi tủ đồ nữ giới. Liên kết chéo tự nhiên với bài Ngày 10 (`chọn màu gold hay silver theo tone da`). Có bảng so sánh hiệu ứng thị giác (Váy trắng + Gold / Váy trắng + Silver / Váy đen + Gold / Váy đen + Silver). Internal link về 5 SKU.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Váy Trắng & Váy Đen Nên Đeo Dây Chuyền Vàng Hay Bạc? Quy Tắc Phối Chuẩn Sang Chảnh
+  - `H2`: Váy trắng nên phối dây chuyền Gold hay Silver?
+    - `H3`: Váy trắng + màu Gold — Vẻ đẹp ấm áp, cổ điển kiểu Old Money
+    - `H3`: Váy trắng + màu Silver — Trong trẻo, tinh khôi và hiện đại
+  - `H2`: Váy đen nên phối dây chuyền Gold hay Silver?
+    - `H3`: Váy đen + màu Gold — Tương phản sang trọng, quyền lực đi tiệc
+    - `H3`: Váy đen + màu Silver — Sắc sảo đúng chất Dark Coquette
+  - `H2`: Gợi ý nhanh chọn mẫu Kitten Charm cho 2 chiếc váy "quốc dân"
+    - `H3`: Váy trắng đi chơi/đi học → Coquette Letter Edit hoặc Seashell Whisper
+    - `H3`: Váy đen đi tiệc tối → Velvet Heart Letter hoặc Nova Oval Initial
+- **Nguồn tham khảo phù hợp:** ELLE Việt Nam (`elle.vn`) — chuyên mục quy tắc phối trang sức cơ bản; Dữ liệu 2 màu Gold/Silver của 5 SKU Kitten Charm (`data/content.json`).
+
+#### Ngày 45 (Tuần 7 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational — Người dùng trẻ tìm ý tưởng trang trí bàn trang điểm và góc trưng bày trang sức theo phong cách Coquette Aesthetic.
+- **Từ khóa chính:** `tạo không gian trưng bày trang sức coquette decor`
+- **Từ khóa phụ:** `coquette decor bàn trang điểm`, `cách sắp xếp hộp trang sức đẹp`, `ý tưởng góc chụp ảnh phụ kiện tiểu thư`, `bảo quản dây chuyền trên khay`, `khay đựng trang sức`
+- **Chủ đề & Định hướng viết bài:** **Đánh trúng Rising keyword tăng mạnh nhất trên Google Trends VN của toàn bộ khảo sát: `coquette decor` (+250%)!!** Hướng dẫn cách bày biện bàn trang điểm vừa đẹp sống ảo vừa **chống oxy hóa đúng cách** (phơi ở khay dễ xỉn hơn cất kín trong hộp/túi zip!). Internal link về bài bảo quản Ngày 5 và hộp quà sao vàng Kitten Charm.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: 7 Ý Tưởng Coquette Decor Bàn Trang Điểm & Góc Trưng Bày Trang Sức Siêu Xinh
+  - `H2`: Bảng màu và món đồ decor đặc trưng tạo chất Coquette ngay tức thì
+    - `H3`: Gương viền ren, nến thơm pastel, lọ hoa hồng nhạt và khay sứ hình nơ
+    - `H3`: Tận dụng hộp quà sao vàng Kitten Charm như một món decor nhỏ
+  - `H2`: Cách trưng bày dây chuyền vừa đẹp mắt vừa hạn chế xỉn màu
+    - `H3`: Chỉ treo ngoài khay các món đeo thường xuyên trong tuần
+    - `H3`: Cất trang sức ít đeo vào túi chống oxy hóa trong ngăn hộp có nắp
+  - `H2`: Mẹo setup góc chụp ảnh flatlay trang sức tại nhà bằng điện thoại
+    - `H3`: Dùng nền vải satin/ren trắng cạnh cửa sổ ánh sáng tự nhiên
+    - `H3`: Cách đặt dây chuyền chữ cái không bị xoắn mặt charm
+- **Nguồn tham khảo phù hợp:** Google Trends Việt Nam (`trends.google.com`, Rising **`coquette decor +250%`**); Harper's Bazaar Việt Nam (`bazaarvietnam.vn`) — xu hướng decor phòng phong cách *Coquette*; Hướng dẫn bảo quản Kitten Charm (`data/content.json`).
+
+#### Ngày 46 (Tuần 7 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational — Độc giả quan tâm thẩm mỹ châu Á và châu Âu muốn biết sự khác biệt giữa phong cách tiểu thư Hàn Quốc và Pháp (Parisian Chic).
+- **Từ khóa chính:** `phong cách tiểu thư Hàn Quốc vs Pháp khác gì`
+- **Từ khóa phụ:** `trang sức kiểu Hàn nhẹ nhàng`, `vòng cổ Parisian chic tối giản`, `phối nơ kiểu Pháp và Hàn`, `xu hướng phụ kiện nữ châu Á 2026–2027`, `gu tiểu thư sang trọng`
+- **Chủ đề & Định hướng viết bài:** Mở rộng độ phủ Topical Authority cho cụm *tiểu thư*. So sánh cách chọn dây chuyền, kích thước charm và màu kim loại giữa K-style (hơi hướng ngọt ngào, đá nhỏ lấp lánh) và Parisian Chic (vàng ấm, mặt oval, xà cừ tự nhiên). Gắn đúng SKU Kitten Charm cho từng gu.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Phong Cách Tiểu Thư Hàn Quốc vs Pháp: Khác Biệt Ở Đâu & Nên Chọn Trang Sức Gì?
+  - `H2`: So sánh tinh thần thời trang tiểu thư Hàn Quốc và Parisian Chic
+    - `H3`: Tiểu thư Hàn Quốc: Ngọt ngào, mềm mại, màu pastel trong trẻo
+    - `H3`: Tiểu thư Pháp: Phóng khoáng, cổ điển, sắc vàng ấm và nét thanh lịch tự nhiên
+  - `H2`: Chọn dây chuyền Kitten Charm theo từng trường phái thẩm mỹ
+    - `H3`: Fan tiểu thư Hàn → Coquette Letter Edit & Twin Charm Duo
+    - `H3`: Fan tiểu thư Pháp → Nova Oval Initial & Seashell Whisper
+  - `H2`: Cách dung hòa cả 2 phong cách trong tủ đồ hàng ngày
+    - `H3`: Quy tắc "váy tối giản kiểu Pháp + 1 charm lấp lánh kiểu Hàn"
+    - `H3`: Gợi ý màu Gold/Silver tôn lên từng vibe
+- **Nguồn tham khảo phù hợp:** ELLE Việt Nam (`elle.vn`) & L'Officiel Vietnam (`lofficielvietnam.com`) — chuyên mục *K-Fashion vs Parisian Chic*; Bộ sưu tập Kitten Charm (`data/content.json`).
+
+#### Ngày 47 (Tuần 7 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational / Commercial — Nữ sinh, sinh viên 16–22 tuổi tìm phụ kiện nhẹ nhàng, lịch sự, không vi phạm nội quy mà vẫn xinh khi đi học.
+- **Từ khóa chính:** `phối đồ tựu trường và đi học thanh lịch cho nữ sinh`
+- **Từ khóa phụ:** `phụ kiện đi học không lố cho sinh viên`, `dây chuyền mảnh hợp áo polo sơ mi`, `trang sức 16–22 tuổi giá mềm`, `quà tựu trường nữ`, `dây chuyền dưới 350k`
+- **Chủ đề & Định hướng viết bài:** Phủ trực tiếp phân khúc **16–22 tuổi** (đầu dải khách hàng mục tiêu). Tập trung vào sự tinh tế, nhỏ nhẹ, không gây khó chịu khi học cả ngày và mức giá mềm 320k–350k (`Seashell Whisper`, `Coquette Letter Edit`).
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Phối Phụ Kiện & Dây Chuyền Đi Học Thanh Lịch Cho Nữ Sinh, Sinh Viên (16–22 Tuổi)
+  - `H2`: 3 tiêu chí chọn phụ kiện đi học vừa xinh vừa gọn gàng
+    - `H3`: Dây mảnh nhẹ nhàng, dễ ẩn hoặc khoe nhẹ trong cổ áo sơ mi/polo
+    - `H3`: Bền màu, an toàn với mồ hôi và hoạt động cả ngày dài
+  - `H2`: Gợi ý phối đồ đi học đại học & cafe nhóm sau giờ học
+    - `H3`: Sơ mi/polo trắng + Seashell Whisper (320K) nhẹ tựa sương mai
+    - `H3`: Cardigan pastel + chân váy xếp ly + Coquette Letter Edit (340K)
+  - `H2`: Mẹo tiết kiệm cho sinh viên khi sắm trang sức cùng bạn cùng lớp
+    - `H3`: Tận dụng ưu đãi mua 2 giảm 10% món thấp nhất + mã KITTEN10
+    - `H3`: Quy tắc tháo dây khi học thể dục để giữ lớp mạ luôn mới
+- **Nguồn tham khảo phù hợp:** Bảng giá, chính sách ưu đãi & bảo quản Kitten Charm (`data/content.json`); Tham khảo xu hướng thời trang sinh viên trên Style-Republik (`stylerepublik.vn`).
+
+#### Ngày 48 (Tuần 7 | Pillar 3 | Phối Đồ Tiểu Thư)
+- **Search Intent:** Informational — Độc giả yêu thời trang tìm hiểu dự báo xu hướng trang sức và phụ kiện nữ nổi bật trong năm 2027.
+- **Từ khóa chính:** `xu hướng phụ kiện trang sức nữ 2027`
+- **Từ khóa phụ:** `trend trang sức nữ năm 2027`, `dây chuyền chữ cái có còn hot không`, `xu hướng xà cừ và charm nơ`, `màu kim loại lên ngôi 2027`, `xu hướng quà tặng trang sức`
+- **Chủ đề & Định hướng viết bài:** **Bài Pillar dự báo năm 2027** (rất hợp thời điểm cuối T12/2026 — cực dễ thu hút backlink và chia sẻ xã hội!). Kết nối dữ liệu Google Trends thực tế (`coquette core +150%`, `coquette decor +250%`, `vòng tay charm` đỉnh 100, `phong cách tiểu thư` 52). Internal link về 5 SKU và hé lộ 3 danh mục sắp ra mắt.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: 6 Xu Hướng Phụ Kiện & Trang Sức Nữ Lên Ngôi Năm 2027 (Cập Nhật Theo Dữ Liệu Tìm Kiếm)
+  - `H2`: Trang sức cá nhân hóa chữ cái A–Z tiếp tục giữ ngôi đầu
+    - `H3`: Từ chữ cái trơn sang phối charm câu chuyện (nơ, sao, trái tim)
+    - `H3`: Nhu cầu quà tặng ý nghĩa dưới 400K gia tăng mạnh ở giới trẻ
+  - `H2`: Sự trỗi dậy của xà cừ ánh ngọc, đá hồng pastel và mixed-metal
+    - `H3`: Vỏ trai bướm trắng tự nhiên (White Mother-of-Pearl) thay thế mặt kim loại trơn
+    - `H3`: Xu hướng kết hợp Gold ấm và Silver lạnh trong cùng outfit
+  - `H2`: Mở rộng từ dây chuyền sang bộ phụ kiện đồng bộ (vòng tay charm, khuyên tai nơ)
+    - `H3`: Những dòng phụ kiện Kitten Charm đang ấp ủ ra mắt năm 2027
+    - `H3`: Cách cập nhật tủ phụ kiện 2027 thông minh mà không tốn kém
+- **Nguồn tham khảo phù hợp:** Google Trends Việt Nam 2026 (`trends.google.com`); Vogue (`vogue.com`) & Harper's Bazaar Việt Nam (`bazaarvietnam.vn`) — dự báo xu hướng trang sức 2027; Lộ trình sản phẩm Kitten Charm (`data/content.json`).
+
+#### Ngày 49 (Tuần 8 | Pillar 4 | Chất Liệu & Bảo Quản)
+- **Search Intent:** Informational / Commercial — Người mua kiểm tra độ bền thực tế của thép titan mạ vàng 18K trước khi quyết định chi tiền (320k–360k).
+- **Từ khóa chính:** `thép titan mạ vàng 18k có bền màu không`
+- **Từ khóa phụ:** `dây chuyền thép titan có bị đen không`, `titan mạ vàng có gây dị ứng không`, `ưu nhược điểm thép titan mạ vàng`, `cách nhận biết titan xịn`, `dây chuyền thép titan`
+- **Chủ đề & Định hướng viết bài:** **Bài E-E-A-T trụ cột số 1 cho Pillar 4!** Minh bạch hóa thông tin vật liệu trong `data/content.json`: *Nova Oval Initial*, *Seashell Whisper*, *Twin Charm Duo* dùng **dây thép titan mạ vàng**. Giải thích cơ chế chống gỉ của thép không gỉ/titanium steel và giới hạn thực tế của lớp mạ (không nói quá "bền vĩnh viễn"!).
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Thép Titan Mạ Vàng 18K Có Bền Màu & Đen Không? Giải Đáp Khách Quan Từ Chuyên Gia
+  - `H2`: Dây chuyền "thép titan mạ vàng 18K" thực chất cấu tạo như thế nào?
+    - `H3`: Phần lõi thép không gỉ/titan chịu lực, hạn chế gỉ sét
+    - `H3`: Lớp mạ vàng 18K tạo sắc ánh vàng sang trọng và bảo vệ bề mặt
+  - `H2`: Thép titan mạ vàng có bị đen, xỉn màu hay gây dị ứng không?
+    - `H3`: Độ bền màu thực tế phụ thuộc vào mồ hôi, hóa chất và tần suất đeo
+    - `H3`: Lời khuyên trung thực: khi nào nên tháo dây để kéo dài tuổi thọ lớp mạ?
+  - `H2`: Các mẫu dây chuyền dây thép titan nổi bật tại Kitten Charm
+    - `H3`: Seashell Whisper (dây mì), Nova Oval Initial (dây bi) & Twin Charm Duo
+    - `H3`: Chính sách đổi mới 3 tháng nếu lỗi chất lượng và bảo hành kỹ thuật 6 tháng
+- **Nguồn tham khảo phù hợp:** Wikipedia (`en.wikipedia.org`) — mục *Surgical Stainless Steel / Titanium Steel* & *Gold Plating*; Thông số vật liệu chính xác của Kitten Charm (`data/content.json`).
+
+#### Ngày 50 (Tuần 8 | Pillar 4 | Chất Liệu & Bảo Quản)
+- **Search Intent:** Informational — Đọc thấy cụm từ "đồng thân thiện môi trường mạ vàng thật" trên trang SP Kitten Charm, khách muốn hiểu chất liệu này có an toàn và tốt hơn hợp kim rẻ tiền không.
+- **Từ khóa chính:** `đồng thân thiện môi trường mạ vàng thật là gì`
+- **Từ khóa phụ:** `eco-friendly gold plated copper là gì`, `đồng mạ vàng thật có an toàn cho da không`, `khác gì hợp kim kẽm rẻ tiền`, `độ bền lớp mạ vàng thật`, `trang sức mạ vàng thật`
+- **Chủ đề & Định hướng viết bài:** **Bài E-E-A-T hiếm đối thủ nào tại VN giải thích tử tế!** Cả 5 SKU Kitten Charm đều dùng mặt charm (hoặc toàn bộ dây ở *Coquette* & *Velvet Heart*) từ **đồng thân thiện môi trường mạ vàng thật**. Nêu rõ lý do ngành trang sức thời trang chọn lõi đồng tinh luyện (bắt chi tiết sắc nét hơn, bám lớp mạ tốt hơn hợp kim kẽm) và hạn chế các kim loại nặng gây hại.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Đồng Thân Thiện Môi Trường Mạ Vàng Thật Là Gì? Vì Sao Được Dùng Cho Trang Sức Charm?
+  - `H2`: Hiểu đúng về lõi đồng thân thiện môi trường trong chế tác trang sức
+    - `H3`: Lợi thế tạo hình chi tiết tinh xảo (nơ mảnh, chữ cái thư pháp, chấu đá nhỏ)
+    - `H3`: Điểm khác biệt so với hợp kim kẽm/thiếc rẻ tiền trên thị trường
+  - `H2`: Lớp "mạ vàng thật" (Real Gold-Plated) mang lại giá trị gì?
+    - `H3`: Ánh vàng tự nhiên dịu mắt, không ngả vàng đồng gắt
+    - `H3`: Độ bám màu ổn định khi đi kèm thói quen bảo quản đúng cách
+  - `H2`: Ai nên chọn dòng đồng mạ vàng thật & cách chăm sóc chuẩn nhất
+    - `H3`: Cách kiểm chứng chất lượng và chính sách bảo hành 6 tháng Kitten Charm
+    - `H3`: Lưu ý tránh tiếp xúc nước hoa/hóa chất và luôn cất túi chống oxy hóa
+- **Nguồn tham khảo phù hợp:** Wikipedia (`en.wikipedia.org`) — mục *Gold-plated copper / Brass Jewelry*; Tiêu chuẩn an toàn kim loại trang sức EU REACH (châu Âu); Mô tả vật liệu thực tế Kitten Charm (`data/content.json`).
+
+#### Ngày 51 (Tuần 8 | Pillar 4 | Chất Liệu & Bảo Quản)
+- **Search Intent:** Informational — Hiểu rõ đặc tính của xà cừ tự nhiên (vỏ trai bướm trắng) và phân biệt hàng thật – giả, hiểu vì sao mặt sau không hoàn hảo tuyệt đối.
+- **Từ khóa chính:** `vỏ trai bướm trắng xà cừ tự nhiên có đặc điểm gì`
+- **Từ khóa phụ:** `mother of pearl là gì`, `cách phân biệt xà cừ thật và nhựa giả`, `vì sao mặt sau vỏ xà cừ không đều`, `ý nghĩa ánh ngũ sắc xà cừ`, `seashell whisper`
+- **Chủ đề & Định hướng viết bài:** **Xử lý trực tiếp `craftNote` thực tế trên `Seashell Whisper` (`data/content.json`)!** Biến một lưu ý nhạy cảm (*"mặt sau vỏ sò có thể có độ dày không đều hoặc vết xước tự nhiên nhẹ"*) thành **dấu hiệu xác thực hàng thật thủ công**. Tăng độ tin cậy (Trustworthiness — chữ T trong E-E-A-T) vượt bậc!
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Xà Cừ Tự Nhiên (Vỏ Trai Bướm Trắng) Là Gì? Cách Nhận Biết Hàng Thật & Ý Nghĩa
+  - `H2`: Quá trình hình thành ánh ngũ sắc kỳ diệu của White Mother-of-Pearl
+    - `H3`: Lớp xà cừ (Nacre) tự nhiên bên trong vỏ trai bướm trắng
+    - `H3`: Vì sao không bao giờ có hai mặt xà cừ tự nhiên giống hệt nhau?
+  - `H2`: 4 cách phân biệt xà cừ tự nhiên thật và nhựa resin giả xà cừ
+    - `H3`: Cảm nhận độ mát lạnh khi chạm tay & hiệu ứng chuyển màu dưới nắng
+    - `H3`: Dấu vết mặt sau cắt thủ công — đặc trưng riêng của vỏ trai thật
+  - `H2`: Cẩm nang chăm sóc mặt xà cừ của Seashell Whisper & Nova Oval Initial
+    - `H3`: Xà cừ nhạy cảm với axit, nước hoa và nhiệt độ cao ra sao?
+    - `H3`: Quy trình lau khô bằng khăn mềm không xơ sau mỗi lần đeo
+- **Nguồn tham khảo phù hợp:** GIA (`gia.edu`) — chuyên mục *Pearl & Mother-of-Pearl Identification*; Wikipedia (`en.wikipedia.org`) — *Nacre*; `craftNote` chính thức trên sản phẩm `Seashell Whisper` (`data/content.json`).
+
+#### Ngày 52 (Tuần 8 | Pillar 4 | Chất Liệu & Bảo Quản)
+- **Search Intent:** Informational — Hiểu đúng về đá Zircon / Cubic Zirconia (CZ) và pha lê hồng cắt facet đang đính trên cả 5 mẫu dây chuyền chữ cái Kitten Charm.
+- **Từ khóa chính:** `đá zircon CZ và pha lê hồng khác gì kim cương nhân tạo`
+- **Từ khóa phụ:** `cubic zirconia CZ là gì`, `cách vệ sinh đá CZ luôn sáng lấp lánh`, `đá pha lê hồng cắt facet`, `tại sao đá zircon bắt sáng đẹp`, `đá đính chữ cái`
+- **Chủ đề & Định hướng viết bài:** Giải thích dễ hiểu, không sa đà hóa học khô khan, giúp người mua hiểu rõ vì sao đá CZ và pha lê hồng cắt facet lại lấp lánh đẹp mắt trong mức giá 320k–380k. Nhấn mạnh mẹo vệ sinh để đá không bị mờ do bám bụi mỹ phẩm/kem nền.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Đá Zircon CZ & Pha Lê Hồng Cắt Facet Là Gì? Bí Quyết Giữ Đá Luôn Lấp Lánh
+  - `H2`: Phân biệt nhanh Cubic Zirconia (CZ), pha lê và kim cương nhân tạo
+    - `H3`: Độ chiết suất ánh sáng và hiệu ứng "lửa" cầu vồng của đá CZ
+    - `H3`: Vai trò của giác cắt facet đối với mặt tim hồng Velvet Heart Letter
+  - `H2`: Vì sao đá CZ lại trở thành lựa chọn vàng cho trang sức thời trang?
+    - `H3`: Trong suốt, độ cứng tốt (8–8.5 Mohs) và giá thành dễ tiếp cận
+    - `H3`: Phù hợp để đính lên mặt chữ cái A–Z kích thước nhỏ tinh xảo
+  - `H2`: 3 mẹo nhỏ làm sáng lại mặt đá CZ bị mờ tại nhà
+    - `H3`: Lau nhẹ bằng khăn mềm thấm nước ấm pha cực loãng xà phòng dịu nhẹ
+    - `H3`: Tránh bôi kem chống nắng hoặc xịt keo tóc trực tiếp lên mặt đá
+- **Nguồn tham khảo phù hợp:** GIA (`gia.edu`) — chuyên mục *Cubic Zirconia (CZ)*; PNJ Blog (`pnj.com.vn`) — kiến thức đá CZ & trang sức đính đá; Mô tả vật liệu đá CZ trên 5 SKU Kitten Charm (`data/content.json`).
+
+#### Ngày 53 (Tuần 8 | Pillar 4 | Chất Liệu & Bảo Quản)
+- **Search Intent:** Commercial — Khách hàng đang so sánh giữa mua **dây chuyền bạc S925** (ở Cara Luna, Shimmer, Gix giá 800k–1.9M) hay **mạ vàng 18K** (Kitten Charm 320k–380k).
+- **Từ khóa chính:** `so sánh dây chuyền mạ vàng 18k và bạc S925`
+- **Từ khóa phụ:** `nên mua dây chuyền bạc S925 hay mạ vàng 18k`, `mạ vàng 18k có dễ xỉn hơn bạc không`, `ngân sách 350k chọn chất liệu nào`, `ưu nhược điểm từng loại`, `giá dây chuyền bạc nữ`
+- **Chủ đề & Định hướng viết bài:** **Bài đánh thẳng vào tâm lý do dự trước đối thủ Cara Luna!** Khách quan, công bằng (tôn trọng ưu điểm đánh bóng lại được của bạc S925, đồng thời chỉ rõ ưu thế giá mềm, ánh vàng sang ấm và độ đa dạng charm chữ cái coquette của Kitten Charm!). Kèm bảng so sánh 6 tiêu chí.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: So Sánh Dây Chuyền Mạ Vàng 18K Và Bạc S925: Ngân Sách 350K Nên Chọn Loại Nào?
+  - `H2`: Bảng so sánh tổng quan 6 tiêu chí giữa mạ vàng 18K và bạc S925
+    - `H3`: Màu sắc thẩm mỹ, độ bền màu và khả năng bị oxy hóa
+    - `H3`: Mức giá, tính đa dạng thiết kế charm và chi phí bảo dưỡng
+  - `H2`: Khi nào bạn nên chọn dây chuyền bạc S925?
+    - `H3`: Yêu thích sắc trắng ánh bạc, đeo xuyên suốt 24/7 và ngân sách 800K–1.5M+
+    - `H3`: Chấp nhận định kỳ vệ sinh/đánh bóng khi bạc bị xỉn lưu huỳnh
+  - `H2`: Khi nào bạn nên chọn dây chuyền mạ vàng 18K thời trang (320K–380K)?
+    - `H3`: Mê sắc vàng ấm sang chảnh, dễ thay đổi phong cách theo từng outfit
+    - `H3`: Mua quà tặng sinh nhật tinh tế có sẵn hộp đẹp trong tầm giá dễ chịu
+- **Nguồn tham khảo phù hợp:** Google Trends Việt Nam (`dây chuyền bạc nữ` TB 13.5, `giá dây chuyền bạc nữ` Top 69); PNJ Blog (`pnj.com.vn`) — so sánh chất liệu bạc và mạ vàng; Khảo sát giá thực tế Cara Luna (`caraluna.vn`) vs Kitten Charm (`data/content.json`).
+
+#### Ngày 54 (Tuần 8 | Pillar 4 | Chất Liệu & Bảo Quản)
+- **Search Intent:** Informational — Hướng dẫn từng bước tự vệ sinh dây chuyền đính đá và mặt xà cừ an toàn tại nhà mà không làm hỏng lớp mạ.
+- **Từ khóa chính:** `cách vệ sinh dây chuyền đính đá và xà cừ tại nhà`
+- **Từ khóa phụ:** `làm sạch dây chuyền mạ vàng bằng gì`, `có nên dùng kem đánh răng vệ sinh trang sức`, `cách lau mặt xà cừ đúng cách`, `mẹo làm sáng đá CZ`, `vệ sinh trang sức đúng cách`
+- **Chủ đề & Định hướng viết bài:** Đập tan các mẹo truyền miệng **sai lầm nguy hiểm** trên mạng (như dùng kem đánh răng có hạt mài mòn, chanh/giấm hoặc ngâm baking soda lên xà cừ & mạ vàng!). Đưa quy trình 3 bước chuẩn an toàn + đánh dấu JSON-LD `FAQPage`.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Cách Vệ Sinh Dây Chuyền Đính Đá & Mặt Xà Cừ Tại Nhà An Toàn, Không Bong Lớp Mạ
+  - `H2`: 3 mẹo vệ sinh truyền miệng TUYỆT ĐỐI KHÔNG dùng cho mạ vàng & xà cừ
+    - `H3`: Kem đánh răng (hạt mài mòn làm trầy lớp mạ vàng & mặt xà cừ)
+    - `H3`: Chanh, giấm, cồn nồng độ cao và nước tẩy rửa mạnh
+  - `H2`: Quy trình 3 bước làm sạch dịu nhẹ an toàn trong 5 phút
+    - `H3`: Bước 1: Dùng khăn microfiber khô lau nhẹ bụi dầu trên bề mặt dây
+    - `H3`: Bước 2: Dùng tăm bông thấm nước ấm cực dịu lau quanh chấu đá CZ
+    - `H3`: Bước 3: Thấm khô hoàn toàn trước khi cất vào túi chống oxy hóa
+  - `H2`: Bao lâu nên vệ sinh dây chuyền một lần?
+    - `H3`: Với món đeo hàng ngày vs món đeo đi tiệc thỉnh thoảng
+    - `H3`: Dấu hiệu nên gửi bảo hành kỹ thuật thay vì tự xử lý ở nhà
+- **Nguồn tham khảo phù hợp:** GIA (`gia.edu`) — khuyến nghị làm sạch ngọc trai/xà cừ & trang sức đá; PNJ Blog (`pnj.com.vn`) — lưu ý vệ sinh trang sức mạ; Chính sách bảo quản Kitten Charm (`data/content.json`).
+
+#### Ngày 55 (Tuần 8 | Pillar 4 | Chất Liệu & Bảo Quản)
+- **Search Intent:** Informational — Khách thắc mắc vì sao dây chuyền mới đeo vài tuần đã xuống màu nhanh và muốn tìm nguyên nhân cụ thể để phòng tránh.
+- **Từ khóa chính:** `7 thói quen khiến dây chuyền mạ vàng nhanh xỉn màu`
+- **Từ khóa phụ:** `vì sao dây chuyền mới mua bị đổi màu`, `xịt nước hoa lên dây chuyền có sao không`, `mồ hôi muối có làm xỉn vàng mạ`, `mẹo đeo bền màu`, `lỗi bảo quản trang sức`
+- **Chủ đề & Định hướng viết bài:** Dạng bài checklist cảnh báo cực dễ lan truyền trên Facebook/TikTok/Zalo! Liệt kê 7 thói quen đời thường mà hầu hết cô gái đều vô tình mắc phải (xịt nước hoa lên cổ, thoa kem dưỡng ẩm, để trong phòng tắm ẩm, đeo khi đi ngủ, tập gym...). Internal link về bài bảo quản Ngày 5.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: 7 Thói Quen Vô Tình Khiến Dây Chuyền Mạ Vàng Nhanh Xỉn Màu (Rất Nhiều Nàng Mắc Phải!)
+  - `H2`: Nhóm thói quen liên quan đến mỹ phẩm và hóa chất hàng ngày
+    - `H3`: Xịt nước hoa, keo xịt tóc trực tiếp lên vùng cổ khi đang đeo dây
+    - `H3`: Thoa kem dưỡng thể, kem chống nắng chưa khô đã cài dây chuyền
+  - `H2`: Nhóm thói quen sinh hoạt làm tăng tốc quá trình oxy hóa
+    - `H3`: Đeo khi tắm nước nóng, đi bơi, đi biển hoặc tập thể dục ra nhiều mồ hôi
+    - `H3`: Không tháo dây khi đi ngủ khiến dây dễ đứt móc và cọ xát
+  - `H2`: Nhóm thói quen cất giữ sai cách trong phòng ngủ
+    - `H3`: Treo trang sức ngay trong nhà tắm hoặc gần cửa sổ ẩm ướt
+    - `H3`: Để lẫn nhiều sợi chung một hộp không có túi chống oxy hóa
+- **Nguồn tham khảo phù hợp:** PNJ Blog (`pnj.com.vn`) — nguyên nhân trang sức bị xỉn màu; Tài liệu `care` chính thức của Kitten Charm (`data/content.json`).
+
+#### Ngày 56 (Tuần 8 | Pillar 4 | Chất Liệu & Bảo Quản)
+- **Search Intent:** Informational — Độc giả tò mò ý nghĩa biểu tượng của 4 motif chủ đạo: chiếc nơ, trái tim, ngôi sao và vỏ sò trong văn hóa trang sức & thời trang.
+- **Từ khóa chính:** `ý nghĩa biểu tượng nơ, trái tim, ngôi sao và vỏ sò`
+- **Từ khóa phụ:** `biểu tượng chiếc nơ trong thời trang coquette`, `ý nghĩa charm ngôi sao Bắc Đẩu`, `charm vỏ sò đại diện cho điều gì`, `chọn charm theo thông điệp`, `ý nghĩa trang sức`
+- **Chủ đề & Định hướng viết bài:** **Bài Storytelling thương hiệu tuyệt đẹp**, gắn liền cả 5 SKU Kitten Charm! Người đọc vừa thỏa mãn sự tò mò văn hóa, vừa muốn sở hữu ngay chiếc charm mang biểu tượng đại diện cho bản thân hoặc gửi lời chúc cho người thương.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Ý Nghĩa Biểu Tượng Nơ, Trái Tim, Ngôi Sao & Vỏ Sò Trên Trang Sức Charm
+  - `H2`: Biểu tượng chiếc nơ & trái tim — Ngôn ngữ của tính nữ và yêu thương
+    - `H3`: Chiếc nơ (Coquette Letter Edit): Sự duyên dáng, kết nối và nâng niu
+    - `H3`: Trái tim pha lê (Velvet Heart Letter & Twin Charm Duo): Tình yêu ngọt ngào, ấm áp
+  - `H2`: Biểu tượng ngôi sao & vỏ sò xà cừ — Khát vọng tỏa sáng và tự do
+    - `H3`: Ngôi sao Bắc Đẩu (Nova Oval Initial): Dẫn lối bình an và rực rỡ
+    - `H3`: Vỏ sò xà cừ (Seashell Whisper): Vẻ đẹp tinh khôi, tự nhiên và chữa lành
+  - `H2`: Mẹo chọn biểu tượng charm làm quà gửi gắm lời chúc ý nghĩa
+    - `H3`: Gợi ý ghép chữ cái A–Z cùng biểu tượng tương ứng cho từng cột mốc
+    - `H3`: Tóm tắt bảng thông điệp tặng quà trong 1 giây
+- **Nguồn tham khảo phù hợp:** Wikipedia (`en.wikipedia.org`) — mục *Symbolism in Jewelry* (Bow, Heart, North Star, Seashell); PNJ Blog (`pnj.com.vn`); 5 thiết kế Kitten Charm (`data/content.json`).
+
+#### Ngày 57 (Tuần 9 | Pillar 4 | Chất Liệu & Bảo Quản)
+- **Search Intent:** Informational — Người có làn da nhạy cảm lo lắng đeo dây chuyền mạ vàng bị ngứa cổ, nổi mẩn đỏ và tìm giải pháp an toàn.
+- **Từ khóa chính:** `da nhạy cảm có đeo được dây chuyền mạ vàng không`
+- **Từ khóa phụ:** `trang sức không gây ngứa cổ`, `nguyên nhân dị ứng trang sức`, `cách chọn dây chuyền cho da nhạy cảm`, `lưu ý với niken trong trang sức`, `an toàn da nhạy cảm`
+- **Chủ đề & Định hướng viết bài:** E-E-A-T trung thực về sức khỏe da: giải thích thủ phạm chính gây ngứa thường là **niken (nickel)** hoặc mồ hôi tích tụ dưới dây bẩn. Nêu rõ ưu điểm thép titan + đồng thân thiện môi trường mạ vàng thật của Kitten Charm và khuyến cáo ai dị ứng kim loại nặng vẫn nên test nhẹ hoặc chọn vàng/bạc nguyên chất.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Da Nhạy Cảm Có Đeo Được Dây Chuyền Mạ Vàng Không? 5 Mẹo Tránh Ngứa & Kích Ứng
+  - `H2`: Thủ phạm thực sự khiến cổ bị ngứa đỏ khi đeo dây chuyền
+    - `H3`: Phản ứng da với tạp chất niken (nickel) trong hợp kim rẻ tiền
+    - `H3`: Vi khuẩn, mồ hôi muối và bụi mỹ phẩm đọng lại ở mắt xích dây
+  - `H2`: Lời khuyên chọn chất liệu an toàn cho cô nàng da nhạy cảm
+    - `H3`: Ưu tiên dây thép titan và đồng thân thiện môi trường mạ vàng thật
+    - `H3`: Trung thực: trường hợp dị ứng cơ địa đặc biệt nên cân nhắc vàng/bạc nguyên chất
+  - `H2`: 5 mẹo đeo trang sức êm ái suốt ngày dài không lo khó chịu
+    - `H3`: Vệ sinh nhẹ vùng cổ và giữ dây chuyền khô ráo khi trời nóng ẩm
+    - `H3`: Thử đeo 1–2 giờ lần đầu nếu bạn từng có tiền sử dị ứng phụ kiện
+- **Nguồn tham khảo phù hợp:** Mayo Clinic / Học viện Da liễu Hoa Kỳ (`aad.org`) — tài liệu *Nickel Allergy & Jewelry Dermatitis*; Thông số chất liệu Kitten Charm (`data/content.json`).
+
+#### Ngày 58 (Tuần 9 | Pillar 4 | Chất Liệu & Bảo Quản)
+- **Search Intent:** Informational — Người dùng đang gặp tình trạng sợi dây chuyền mảnh bị rối thành nút thắt và cần mẹo gỡ nhanh mà không làm đứt dây.
+- **Từ khóa chính:** `cách gỡ dây chuyền mảnh bị rối cực nhanh`
+- **Từ khóa phụ:** `mẹo gỡ dây chuyền bị thắt nút`, `cách bảo quản dây chuyền khi đi du lịch`, `chống rối khi đeo nhiều tầng dây chuyền`, `túi zip đựng trang sức`, `gỡ rối vòng cổ`
+- **Chủ đề & Định hướng viết bài:** Bài mẹo vặt evergreen có lượng tìm kiếm ổn định quanh năm và rất dễ giữ chân người đọc lâu! Gắn khéo lợi ích của túi chống oxy hóa tặng kèm của Kitten Charm và mẹo ống hút khi mang đi du lịch.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: 4 Cách Gỡ Dây Chuyền Mảnh Bị Rối Cực Nhanh & Không Lo Đứt Gãy Trong 2 Phút
+  - `H2`: Tuyệt đối không kéo mạnh khi dây chuyền mảnh bị thắt nút!
+    - `H3`: Vì sao kéo căng khiến mắt dây mì/dây bi biến dạng hoặc đứt khóa?
+    - `H3`: Chuẩn bị 2 cây kim đầu tù/tăm nhọn và một bề mặt phẳng sáng màu
+  - `H2`: 4 bước gỡ rối dây chuyền nhanh gọn tại nhà
+    - `H3`: Mở chốt khóa trước rồi thả lỏng nút thắt từ tâm ra ngoài
+    - `H3`: Dùng một giọt dầu em bé (baby oil) khi nút thắt quá chặt rồi lau sạch lại
+  - `H2`: Mẹo chống rối khi đi du lịch & cất giữ tại nhà
+    - `H3`: Luồn nửa sợi dây qua ống hút giấy ngắn trước khi khóa lại
+    - `H3`: Để riêng từng sợi vào túi chống oxy hóa tặng kèm Kitten Charm
+- **Nguồn tham khảo phù hợp:** Good Housekeeping (`goodhousekeeping.com`) — mẹo gỡ rối trang sức; Hướng dẫn sử dụng túi chống oxy hóa Kitten Charm (`data/content.json`).
+
+#### Ngày 59 (Tuần 9 | Pillar 4 | Chất Liệu & Bảo Quản)
+- **Search Intent:** Informational / Commercial — Người mua thắc mắc vì sao trên sàn TMĐT có dây chuyền chữ cái chỉ 30k–50k trong khi shop thiết kế bán 320k–380k, khác nhau ở điểm gì?
+- **Từ khóa chính:** `cách phân biệt dây chuyền mạ vàng cao cấp và hàng rẻ tiền`
+- **Từ khóa phụ:** `dấu hiệu nhận biết lớp mạ vàng mỏng`, `độ hoàn thiện móc khóa và tăng đơ`, `vì sao trang sức 50k dễ đen cổ`, `mẹo kiểm tra đá đính chắc`, `dây chuyền 350k vs 50k`
+- **Chủ đề & Định hướng viết bài:** **Bài bảo vệ giá trị thương hiệu cực đắt giá!** Thay vì hạ giá chạy đua với hàng 50k, giáo dục thị trường bằng 5 tiêu chí kiểm tra mắt thường (độ sắc cạnh chữ cái, nước mạ vàng 18K, chấu giữ đá, khóa cài/tăng đơ, hộp quà & bảo hành 6 tháng).
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Dây Chuyền Mạ Vàng 350K Khác Gì Hàng 50K? 5 Cách Phân Biệt Bằng Mắt Thường
+  - `H2`: Tại sao nhiều mẫu dây chuyền nhìn ảnh giống nhau nhưng giá chênh gấp 6–7 lần?
+    - `H3`: Sự khác biệt nằm ở lõi kim loại, độ dày lớp mạ và chất lượng đá
+    - `H3`: Chi phí tuyển chọn thủ công (đặc biệt với vỏ xà cừ tự nhiên) & chính sách bảo hành
+  - `H2`: 5 dấu hiệu nhận biết dây chuyền mạ vàng có độ hoàn thiện tốt
+    - `H3`: Sắc vàng dịu sang, không vàng gắt giả hay loang màu ở mặt sau
+    - `H3`: Cạnh charm chữ cái mài nhẵn, không cấn xước da hay mắc sợi áo
+    - `H3`: Đá CZ đính đều và khóa tăng đơ đóng mở chắc tay
+  - `H2`: Bảng giá trị tổng thể khi mua tại shop uy tín (hộp quà + bảo hành)
+    - `H3`: Đổi trả 7 ngày, đổi mới 3 tháng & bảo hành kỹ thuật 6 tháng tại Kitten Charm
+    - `H3`: So sánh chi phí thực tế trên mỗi lần đeo trong 1 năm
+- **Nguồn tham khảo phù hợp:** Chính sách chất lượng & bảo hành Kitten Charm (`data/content.json`); Kiến thức tiêu chuẩn xi mạ trang sức (Wikipedia `en.wikipedia.org` — *Gold plating*).
+
+#### Ngày 60 (Tuần 9 | Pillar 4 | Chất Liệu & Bảo Quản)
+- **Search Intent:** Informational / Transactional — Khách hàng chuẩn bị thanh toán muốn đọc rõ, minh bạch toàn bộ chính sách đổi trả 7 ngày, đổi mới 3 tháng và bảo hành 6 tháng tại Kitten Charm.
+- **Từ khóa chính:** `quy tắc chăm sóc và bảo hành trang sức tại Kitten Charm`
+- **Từ khóa phụ:** `bảo hành kỹ thuật 6 tháng là gì`, `đổi mới 3 tháng lỗi chất lượng`, `quy trình đổi trả 7 ngày`, `mẹo giữ túi chống oxy hóa`, `chính sách Kitten Charm`
+- **Chủ đề & Định hướng viết bài:** **Bài củng cố Trust (niềm tin) cuối Tháng 2!** Diễn giải cực rõ ràng, dễ hiểu, không gài chữ nhỏ cho toàn bộ chính sách có sẵn trong `data/content.json`. Giúp khách hàng an tâm đặt Pre-order và hoàn thiện Pillar 4.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Chính Sách Chăm Sóc, Đổi Trả & Bảo Hành 6 Tháng Tại Kitten Charm (Minh Bạch A–Z)
+  - `H2`: 3 lớp bảo vệ quyền lợi dành cho mọi đơn hàng Kitten Charm
+    - `H3`: Đổi trả trong 7 ngày (nguyên vẹn, đủ hộp & phụ kiện)
+    - `H3`: Đổi mới miễn phí trong 3 tháng đối với lỗi chất lượng
+    - `H3`: Bảo hành sửa chữa/thay thế kỹ thuật miễn phí trong 6 tháng
+  - `H2`: Các trường hợp áp dụng & không áp dụng bảo hành
+    - `H3`: Lỗi kỹ thuật, lỗi móc khóa hoặc bung đá tự nhiên do nhà sản xuất
+    - `H3`: Lưu ý với hao mòn oxy hóa tự nhiên hoặc dấu vết mặt sau vỏ xà cừ thật
+  - `H2`: Cách liên hệ hỗ trợ nhanh nhất (Hotline / Zalo / Chat website)
+    - `H3`: Những thông tin cần chuẩn bị (mã đơn hàng + ảnh/video mở hộp)
+    - `H3`: Thời gian xử lý & giao đổi hỏa tốc tại Quận 7, TP.HCM
+- **Nguồn tham khảo phù hợp:** Toàn bộ điều khoản `warranty`, `care`, `packaging` và thông tin liên hệ chính thức của Kitten Charm (`data/content.json`).
+
+---
+
+### THÁNG 3 (Ngày 61 – Ngày 90): Phủ Rộng Phễu Quà Tặng Theo Tuổi/Dịp Lễ, Local SEO TP.HCM / Quận 7 & Đón Đầu Danh Mục Sắp Ra Mắt
+
+#### Ngày 61 (Tuần 9 | Pillar 1 | Quà Tặng Sinh Nhật)
+- **Search Intent:** Commercial / Transactional — Người mua (bạn trai, bố mẹ, bạn bè) tìm quà sinh nhật đúng gu ngọt ngào, giá mềm cho các bạn nữ tuổi 18–20.
+- **Từ khóa chính:** `quà sinh nhật cho bạn gái 18–20 tuổi ý nghĩa`
+- **Từ khóa phụ:** `quà sinh nhật nữ sinh viên`, `quà sinh nhật tuổi 18 cho con gái`, `quà sinh nhật tuổi 20 lãng mạn`, `gợi ý trang sức dưới 400k`, `quà cột mốc tuổi 18`
+- **Chủ đề & Định hướng viết bài:** Phủ tệp đầu tiên của nhóm khách 16–35 tuổi! Tuổi 18–20 là cột mốc chuyển từ học sinh sang sinh viên nên rất thích các món quà đánh dấu sự trưởng thành nhưng vẫn ngọt ngào trẻ trung (`Coquette Letter Edit` 340k & `Seashell Whisper` 320k).
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Quà Sinh Nhật Cho Bạn Gái 18–20 Tuổi: 10 Gợi Ý Đánh Dấu Cột Mốc Tuổi Mới Thật Ngọt
+  - `H2`: Tâm lý nhận quà của cô gái ở cột mốc tuổi 18–20
+    - `H3`: Thích vẻ đẹp nữ tính, dễ chụp ảnh kỷ niệm đăng mạng xã hội
+    - `H3`: Trân trọng ý nghĩa hơn giá tiền đắt đỏ
+  - `H2`: Top gợi ý quà sinh nhật tuổi 18–20 dễ khiến nàng rung động
+    - `H3`: Dây chuyền charm nơ Coquette Letter Edit (340K) — Xinh như công chúa
+    - `H3`: Dây chuyền xà cừ Seashell Whisper (320K) — Nhẹ nhàng đi học đại học
+    - `H3`: Ý tưởng ghép quà: trang sức chữ cái + máy ảnh film/hoa khô/thiệp tay
+  - `H2`: Lưu ý đặt quà và viết lời chúc mừng tuổi 18–20 ý nghĩa
+    - `H3`: Gợi ý lời chúc bước sang tuổi mới tự tin, rực rỡ
+    - `H3`: Cách đặt Pre-order chữ cái A–Z sớm và áp mã KITTEN10
+- **Nguồn tham khảo phù hợp:** Google Trends Việt Nam (`trends.google.com`, `quà sinh nhật cho nữ` TB 53.6); Bảng giá & SKU Kitten Charm (`data/content.json`).
+
+#### Ngày 62 (Tuần 9 | Pillar 1 | Quà Tặng Sinh Nhật)
+- **Search Intent:** Commercial / Transactional — Tìm quà sinh nhật tinh tế, thanh lịch, nhìn trưởng thành hơn cho bạn gái hoặc phụ nữ tuổi 25–30 đi làm.
+- **Từ khóa chính:** `quà sinh nhật cho phụ nữ 25–30 tuổi tinh tế`
+- **Từ khóa phụ:** `tặng quà sinh nhật cho bạn gái đi làm`, `quà sinh nhật tuổi 25 nữ`, `món quà nhỏ nhưng sang cho phụ nữ`, `chọn dây chuyền nữ thanh lịch`, `quà sang chảnh dưới 500k`
+- **Chủ đề & Định hướng viết bài:** Phân khúc **25–30 tuổi** là tệp có khả năng chi trả tốt nhất và dễ mua combo/quà hộp chỉnh chu. Nhấn mạnh thiết kế có chiều sâu và thanh lịch (`Nova Oval Initial` 360k & `Velvet Heart Letter` 380k), tránh nhắc từ khóa "học sinh/rẻ tiền".
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Quà Sinh Nhật Cho Phụ Nữ 25–30 Tuổi: Tinh Tế, Đúng Gu & Nâng Tầm Khí Chất
+  - `H2`: Điều gì tạo nên sức hút của món quà ở độ tuổi 25–30?
+    - `H3`: Ưu tiên tính ứng dụng cao: dễ phối đồ công sở lẫn tiệc tối
+    - `H3`: Độ hoàn thiện chỉn chu từ chất liệu đến hộp quà đóng gói
+  - `H2`: Gợi ý những mẫu quà trang sức thanh lịch nhất cho nàng 25–30
+    - `H3`: Nova Oval Initial (360K) — Xà cừ tia sao sang nhẹ kiểu Old Money
+    - `H3`: Velvet Heart Letter (380K) — Điểm nhấn lấp lánh cho buổi tiệc tối
+    - `H3`: Gợi ý tặng kèm combo 2 mẫu (giảm 10% món thấp nhất + freeship Q7)
+  - `H2`: Bí quyết chọn màu Gold/Silver hợp tủ đồ phụ nữ trưởng thành
+    - `H3`: Ưu tiên sắc Gold 18K ấm áp đi cùng sơ mi lụa và blazer
+    - `H3`: Cách ghi thiệp sinh nhật tinh tế, trưởng thành
+- **Nguồn tham khảo phù hợp:** ELLE Việt Nam (`elle.vn`) — cẩm nang quà tặng phụ nữ hiện đại; Tham chiếu Dot Dot Gem (`dotdotgem.com`); Thông số Kitten Charm (`data/content.json`).
+
+#### Ngày 63 (Tuần 9 | Pillar 1 | Quà Tặng Sinh Nhật)
+- **Search Intent:** Commercial / Transactional — Tìm quà sinh nhật nhẹ nhàng, trang nhã để tặng chị gái, em gái hoặc đồng nghiệp nữ tuổi 30–35.
+- **Từ khóa chính:** `quà sinh nhật cho chị em gái tuổi 30–35`
+- **Từ khóa phụ:** `quà sinh nhật cho chị gái ý nghĩa`, `tặng em gái sinh nhật nên mua gì`, `quà trang sức thanh lịch tuổi 30`, `quà tặng nhẹ nhàng không phô trương`, `dây chuyền mặt xà cừ`
+- **Chủ đề & Định hướng viết bài:** Phủ kín **đầu trên của tệp 16–35 tuổi**! Phụ nữ 30–35 không cần nơ quá điệu mà chuộng nét sáng nhẹ, tinh tế và ý nghĩa gia đình/tên riêng (`Nova Oval Initial` khắc tia sao + xà cừ tự nhiên hoặc `Seashell Whisper`).
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Quà Sinh Nhật Cho Chị Em Gái Tuổi 30–35: Nhẹ Nhàng, Thanh Lịch & Đầy Ý Nghĩa
+  - `H2`: Cách chọn trang sức làm quà cho phụ nữ 30–35 không bị "quá trẻ" hay "quá già"
+    - `H3`: Chọn thiết kế cổ điển vượt thời gian như mặt oval xà cừ
+    - `H3`: Ý nghĩa gắn kết gia đình qua chữ cái đầu tên riêng
+  - `H2`: Hai mẫu dây chuyền Kitten Charm hợp nhất cho chị gái & đồng nghiệp 30–35
+    - `H3`: Nova Oval Initial (360K) — Tinh tế kiểu Parisian Chic
+    - `H3`: Seashell Whisper (320K) — Dịu mắt và tôn da tự nhiên
+  - `H2`: Lưu ý về hộp quà và chính sách đổi trả 7 ngày khi mua tặng
+    - `H3`: An tâm hơn với quyền lợi bảo hành kỹ thuật 6 tháng
+    - `H3`: Gợi ý lời chúc sinh nhật trang nhã gửi chị/em gái
+- **Nguồn tham khảo phù hợp:** PNJ Blog (`pnj.com.vn`) — gợi ý quà tặng chị gái/phụ nữ tuổi 30; Thông số `Nova Oval Initial` & `Seashell Whisper` (`data/content.json`).
+
+#### Ngày 64 (Tuần 10 | Pillar 1 | Quà Tặng Sinh Nhật)
+- **Search Intent:** Commercial — Nam giới đang tìm hiểu hoặc mới quen bạn gái cần món quà đủ tinh tế để gây thiện cảm nhưng không quá nặng nề/đắt đỏ khiến đối phương ngại.
+- **Từ khóa chính:** `quà sinh nhật cho bạn gái mới quen không gây ngại`
+- **Từ khóa phụ:** `tặng gì cho crush ngày sinh nhật`, `quà sinh nhật tinh tế dưới 400k cho crush`, `nên tặng dây chuyền hay mỹ phẩm cho bạn gái mới quen`, `quà tặng tạo thiện cảm`, `quà sinh nhật an toàn`
+- **Chủ đề & Định hướng viết bài:** Đau điểm tâm lý siêu thực tế của nam giới mua quà cho *crush* hoặc bạn gái mới quen 1–2 tháng! Giải thích mức giá **320k–360k** nằm ngay "vùng vàng" (đủ trang trọng để cô ấy biết bạn có để tâm, không quá đắt để gây áp lực phải đáp lễ). Internal link về `Seashell Whisper` và `Coquette Letter Edit`.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Tặng Quà Sinh Nhật Cho Bạn Gái Mới Quen (Hoặc Crush): Vùng Giá Vàng Không Gây Ngại
+  - `H2`: Vì sao 300K–400K là "khoảng giá vàng" cho món quà đầu tiên?
+    - `H3`: Đủ tinh tế để ghi điểm, không quá đắt gây áp lực cho người nhận
+    - `H3`: Chữ cái đầu tên nàng cho thấy bạn thực sự nhớ và để ý tới cô ấy
+  - `H2`: Top 3 mẫu dây chuyền nhẹ nhàng, dễ nhận nhất cho crush/bạn gái mới quen
+    - `H3`: Seashell Whisper (320K) — Tinh khôi, ít mang hàm ý quá sâu
+    - `H3`: Coquette Letter Edit (340K) — Ngọt ngào, dễ thương
+    - `H3`: Tránh tặng nhẫn hoặc đồ quá riêng tư ở giai đoạn mới tìm hiểu
+  - `H2`: Cách đưa quà và câu nói ngắn gọn cực ghi điểm
+    - `H3`: Viết gì trên thiệp để vừa chân thành vừa tự nhiên?
+    - `H3`: Nhớ đặt trước ngày sinh nhật 12–15 ngày để không bị động
+- **Nguồn tham khảo phù hợp:** Tâm lý học quà tặng giai đoạn đầu hẹn hò (tổng hợp lifestyle); Google Trends Việt Nam (`quà tặng sinh nhật bạn gái` đỉnh 100 T10); Bảng giá Kitten Charm (`data/content.json`).
+
+#### Ngày 65 (Tuần 10 | Pillar 1 | Quà Tặng Sinh Nhật)
+- **Search Intent:** Commercial / Transactional — Các cặp đôi hoặc bạn thân yêu xa/ở khác thành phố muốn đặt hộp quà kèm thiệp viết tay giao tận cửa người nhận.
+- **Từ khóa chính:** `quà sinh nhật cho bạn gái yêu xa ý nghĩa`
+- **Từ khóa phụ:** `gửi quà sinh nhật cho người yêu ở xa`, `hộp quà kèm thiệp viết tay giao tận nơi`, `quà tặng nhắc nhớ khi yêu xa`, `dây chuyền chữ cái cặp`, `ship quà toàn quốc`
+- **Chủ đề & Định hướng viết bài:** Nhấn mạnh trải nghiệm **"món quà thay bạn ở bên cạnh mỗi ngày"** + dịch vụ **ghi chú viết thiệp tay & đóng hộp bảo vệ chống móp khi ship xa toàn quốc** (freeship toàn quốc từ 990k, phí ship rõ ràng!). Internal link về `Velvet Heart Letter` & `Twin Charm Duo`.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Quà Sinh Nhật Cho Bạn Gái Yêu Xa: Cách Gửi Trọn Yêu Thương Qua Hộp Quà Chữ Cái
+  - `H2`: Điều người yêu ở xa mong đợi nhất trong ngày sinh nhật
+    - `H3`: Một kỷ vật nhỏ có thể chạm vào mỗi sáng khi thức dậy
+    - `H3`: Dòng thiệp viết tay ngắn gọn khiến khoảng cách thu hẹp lại
+  - `H2`: Gợi ý dây chuyền chữ cái kết nối dành cho cặp đôi yêu xa
+    - `H3`: Velvet Heart Letter (380K) — Mang trái tim của bạn đến cạnh nàng
+    - `H3`: Twin Charm Duo — Đặt cặp chữ cái đôi gửi hai đầu thành phố
+  - `H2`: Quy trình đặt giao quà bất ngờ đến tận tay người nhận ở xa
+    - `H3`: Cách điền tên/SĐT người nhận và ghi chú nội dung thiệp + ẩn giá tiền
+    - `H3`: Căn thời gian đặt Pre-order trước 15–18 ngày để đúng ngày sinh nhật
+- **Nguồn tham khảo phù hợp:** Chính sách đóng gói hộp bảo vệ, ghi chú thiệp & vận chuyển toàn quốc Kitten Charm (`data/content.json`).
+
+#### Ngày 66 (Tuần 10 | Pillar 1 | Quà Tặng Sinh Nhật)
+- **Search Intent:** Commercial / Transactional — Nhóm bạn thân 3–4 cô gái muốn mua set quà đồng điệu cho cả hội (sinh nhật, chia tay tốt nghiệp, du lịch chung).
+- **Từ khóa chính:** `quà sinh nhật cho hội bạn thân nữ theo nhóm`
+- **Từ khóa phụ:** `tặng quà đồng điệu cho nhóm 3–4 bạn thân`, `set quà dây chuyền đôi chữ cái`, `ưu đãi mua nhiều charm giảm 10%`, `quà nhóm nữ siêu xinh`, `freeship toàn quốc 990k`
+- **Chủ đề & Định hướng viết bài:** **Bài tối ưu AOV cực mạnh!** Đơn 3 sản phẩm (ví dụ `320k + 340k + 350k = 1.010.000đ`) **vượt luôn ngưỡng Freeship toàn quốc `990.000đ`**, lại được tự động giảm 10% món thấp nhất + tặng hộp quà riêng khi ghi chú! Viết rõ bài toán tiết kiệm này để kích thích chốt đơn nhóm.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Gợi Ý Set Quà Cho Hội Bạn Thân Nữ (Nhóm 3–4 Người): Đẹp Đồng Điệu & Lợi Nhất
+  - `H2`: Vì sao dây chuyền chữ cái A–Z là món quà nhóm "bất bại"?
+    - `H3`: Mỗi người giữ 1 chữ cái riêng nhưng vẫn nhìn ra cùng một bộ sưu tập
+    - `H3`: Dễ chụp ảnh kỷ niệm nhóm trong tiệc sinh nhật hay chuyến du lịch
+  - `H2`: 2 cách phối dây chuyền nhóm siêu xinh cho 3–5 người
+    - `H3`: Cùng 1 mẫu thiết kế (vd: Twin Charm Duo hoặc Coquette), khác chữ cái
+    - `H3`: Mỗi người 1 mẫu trong BST Kitten Charm nhưng cùng chọn màu Gold/Silver
+  - `H2`: Bài toán ưu đãi siêu hời khi đặt nhóm từ 3 sợi trở lên
+    - `H3`: Tự động giảm 10% món thấp nhất + đạt mốc freeship toàn quốc từ 990K
+    - `H3`: Nhớ ghi chú yêu cầu thêm hộp quà riêng cho từng bạn nhé!
+- **Nguồn tham khảo phù hợp:** Cấu hình `shippingConfig` (`freeShippingMin: 990000`) & quy tắc `packaging` Kitten Charm (`data/content.json`).
+
+#### Ngày 67 (Tuần 10 | Pillar 1 | Quà Tặng Sinh Nhật)
+- **Search Intent:** Informational / Commercial — Người mua thích cá nhân hóa theo chiêm tinh, tìm gợi ý dây chuyền/quà sinh nhật cho các nàng nhóm Lửa & Khí.
+- **Từ khóa chính:** `quà sinh nhật cho nàng cung Lửa và cung Khí`
+- **Từ khóa phụ:** `chọn trang sức theo 12 cung hoàng đạo`, `quà sinh nhật cho Bạch Dương Sư Tử Nhân Mã`, `quà cho Song Tử Thiên Bình Bảo Bình`, `phụ kiện hợp cung hoàng đạo`, `quà tặng theo cung`
+- **Chủ đề & Định hướng viết bài:** Dạng bài cực dễ chia sẻ (shareable) trên mạng xã hội của nữ giới 16–30 tuổi. Ánh xạ tinh thần từng cung hoàng đạo sang 5 mẫu Kitten Charm + gợi ý màu Gold/Silver phù hợp năng lượng từng cung.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Chọn Dây Chuyền Quà Sinh Nhật Cho Nàng Cung Lửa & Cung Khí Chuẩn Gu Chiêm Tinh
+  - `H2`: Nhóm cung Lửa (Bạch Dương, Sư Tử, Nhân Mã) — Rực rỡ và nổi bật
+    - `H3`: Năng lượng của sắc vàng Gold 18K và mặt trái tim halo 23mm
+    - `H3`: Mẫu gợi ý: Velvet Heart Letter & Twin Charm Duo
+  - `H2`: Nhóm cung Khí (Song Tử, Thiên Bình, Bảo Bình) — Tinh tế và khác biệt
+    - `H3`: Yêu thích sự thanh lịch, mới lạ của ánh xà cừ và phối nơ nhẹ
+    - `H3`: Mẫu gợi ý: Nova Oval Initial & Coquette Letter Edit
+  - `H2`: Mẹo kết hợp chữ cái A–Z để nhân đôi dấu ấn cá nhân cho nàng
+    - `H3`: Gợi ý chọn màu Gold/Silver theo tính cách từng cung
+    - `H3`: Xem tiếp phần 2: Quà sinh nhật cho cung Đất và cung Nước
+- **Nguồn tham khảo phù hợp:** Kiến thức tổng hợp chiêm tinh học hiện đại (*Zodiac Style Guides* — Elle `elle.vn`); Bộ sưu tập Kitten Charm (`data/content.json`).
+
+#### Ngày 68 (Tuần 10 | Pillar 1 | Quà Tặng Sinh Nhật)
+- **Search Intent:** Informational / Commercial — Hoàn thiện cụm 12 cung hoàng đạo cho nhóm Đất & Nước (nhấn mạnh xà cừ tự nhiên cực hợp cung Nước!).
+- **Từ khóa chính:** `quà sinh nhật cho nàng cung Đất và cung Nước`
+- **Từ khóa phụ:** `quà sinh nhật cho Cự Giải Song Ngư Bọ Cạp`, `chọn dây chuyền hợp Kim Ngưu Xử Nữ Ma Kết`, `mặt xà cừ hợp cung nước không`, `dây chuyền vỏ sò`, `quà tặng theo cung hoàng đạo`
+- **Chủ đề & Định hướng viết bài:** Phần 2 của cặp bài chiêm tinh (internal link chéo với Ngày 67!). Cung Nước (Cự Giải, Bọ Cạp, Song Ngư) kết nối tự nhiên với **`Seashell Whisper`** (vỏ sò trai bướm trắng biển cả) và **`Nova Oval Initial`** (ngôi sao & ánh ngọc).
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Chọn Dây Chuyền Quà Sinh Nhật Cho Nàng Cung Đất & Cung Nước: Tinh Tế Đúng Năng Lượng
+  - `H2`: Nhóm cung Đất (Kim Ngưu, Xử Nữ, Ma Kết) — Chỉn chu, bền đẹp và thanh lịch
+    - `H3`: Ưu tiên thiết kế cân đối, dễ dùng hàng ngày và có hộp bảo quản tốt
+    - `H3`: Mẫu gợi ý: Nova Oval Initial (360K) & Coquette Letter Edit bản Gold
+  - `H2`: Nhóm cung Nước (Cự Giải, Bọ Cạp, Song Ngư) — Mộng mơ và giàu cảm xúc
+    - `H3`: Vỏ sò xà cừ tự nhiên ánh ngũ sắc sinh ra dành cho năng lượng biển cả
+    - `H3`: Mẫu gợi ý: Seashell Whisper (320K) & Velvet Heart Letter bản Silver
+  - `H2`: Gợi ý lời chúc sinh nhật ngắn gọn hợp tâm hồn cung Đất & cung Nước
+    - `H3`: Lời chúc thiết thực, tinh tế vs lời chúc giàu cảm xúc
+    - `H3`: Lưu ý đặt quà sớm theo tháng sinh từng cung
+- **Nguồn tham khảo phù hợp:** Kiến thức tổng hợp chiêm tinh học hiện đại (Elle `elle.vn`); GIA (`gia.edu`) — ý nghĩa văn hóa của xà cừ & biển cả; 5 SKU Kitten Charm (`data/content.json`).
+
+#### Ngày 69 (Tuần 10 | Pillar 1 | Quà Tặng Sinh Nhật)
+- **Search Intent:** Informational / Commercial — Nữ giới 16–35 tuổi tìm lý do và ý tưởng tự mua quà sinh nhật cho chính mình (*self-gifting*).
+- **Từ khóa chính:** `tự thưởng quà sinh nhật cho bản thân nữ`
+- **Từ khóa phụ:** `self-gift ideas cho phụ nữ`, `vì sao nên mua trang sức tự thưởng mình`, `quà tặng nhỏ tạo niềm vui tuổi mới`, `dây chuyền chữ cái tên mình`, `yêu chiều bản thân`
+- **Chủ đề & Định hướng viết bài:** **Đừng quên tệp khách lớn nhất: chính phụ nữ tự mua tặng mình!** Đánh mạnh cảm xúc chữa lành, tự hào về hành trình 1 năm qua và việc đeo **chữ cái đầu tên của chính mình** mỗi ngày như lời nhắc yêu bản thân.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Tự Thưởng Quà Sinh Nhật Cho Bản Thân: Vì Sao Một Chiếc Dây Chuyền Chữ Cái Lại Đáng Giá?
+  - `H2`: Ý nghĩa của thói quen "self-gift" đối với phụ nữ hiện đại
+    - `H3`: Ghi nhận những cố gắng của chính mình sau một năm làm việc, học tập
+    - `H3`: Không cần chờ ai tặng — tự mình vẫn có thể mở hộp quà sao vàng
+  - `H2`: 5 gợi ý tự thưởng tuổi mới nhỏ xinh trong tầm giá 300K–400K
+    - `H3`: Dây chuyền chữ cái đầu tên của riêng bạn (5 thiết kế Kitten Charm)
+    - `H3`: Kết hợp một buổi trà chiều một mình, hoa tươi hoặc nến thơm
+  - `H2`: Cách chọn thiết kế đại diện cho phiên bản bạn muốn trở thành ở tuổi mới
+    - `H3`: Dịu dàng, kiêu kỳ hay thanh lịch rạng rỡ?
+    - `H3`: Ưu đãi KITTEN10 dành riêng cho các nàng thơ mới
+- **Nguồn tham khảo phù hợp:** Vogue (`vogue.com`) / L'Officiel Vietnam (`lofficielvietnam.com`) — xu hướng *Self-Gifting in Women's Jewelry*; Danh mục sản phẩm Kitten Charm (`data/content.json`).
+
+#### Ngày 70 (Tuần 10 | Pillar 1 | Quà Tặng Sinh Nhật)
+- **Search Intent:** Commercial / Transactional — Người yêu tìm quà kỷ niệm 100 ngày, 1 năm yêu nhau ý nghĩa, lãng mạn, dưới 500k.
+- **Từ khóa chính:** `quà kỷ niệm 1 năm yêu nhau cho bạn gái dưới 500k`
+- **Từ khóa phụ:** `quà anniversary ngọt ngào ý nghĩa`, `kỷ niệm 100 ngày yêu tặng gì`, `dây chuyền trái tim kỷ niệm ngày yêu`, `set quà kèm mã giảm giá`, `mã CHARM50`
+- **Chủ đề & Định hướng viết bài:** Mở rộng nhu cầu ngoài sinh nhật sang **dịp kỷ niệm ngày yêu quanh năm** (không phụ thuộc mùa lễ!). Lồng ghép khéo mã `CHARM50` (giảm 50.000đ cho đơn từ 500k khi mua combo 2 món) + mẫu `Velvet Heart Letter`.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Quà Kỷ Niệm 1 Năm Yêu Nhau Cho Bạn Gái Dưới 500K: Lãng Mạn & Đậm Dấu Ấn Hai Đứa
+  - `H2`: Bí quyết chọn quà anniversary khác biệt so với quà sinh nhật
+    - `H3`: Nhấn mạnh yếu tố "kết nối đôi" và hành trình chung
+    - `H3`: Lưu giữ lại kỷ niệm lâu dài qua món trang sức đeo gần tim
+  - `H2`: Top ý tưởng quà kỷ niệm 100 ngày & 1 năm dưới 500K
+    - `H3`: Velvet Heart Letter (380K) — Biểu tượng trái tim halo lấp lánh
+    - `H3`: Coquette Letter Edit + bữa tối ấm cúng tự chuẩn bị
+    - `H3`: Gợi ý combo 2 dây chuyền (dùng ưu đãi giảm 10% món thứ 2 / mã CHARM50)
+  - `H2`: Mẹo tạo khoảnh khắc kỷ niệm đáng nhớ khi trao hộp quà
+    - `H3`: Gắn kèm ảnh Polaroid chụp chung và ngày kỷ niệm trên thiệp
+    - `H3`: Lưu ý đặt sớm 12–15 ngày trước ngày anniversary
+- **Nguồn tham khảo phù hợp:** PNJ Blog (`pnj.com.vn`) — ý nghĩa quà tặng kỷ niệm ngày yêu; Dữ liệu voucher `CHARM50` & SKU Kitten Charm (`data/content.json`).
+
+#### Ngày 71 (Tuần 11 | Pillar 1 | Quà Tặng Sinh Nhật)
+- **Search Intent:** Commercial / Transactional — Tìm quà ngày Phụ nữ Việt Nam 20/10 ý nghĩa, dễ tặng, có hộp đẹp dưới 400k (chuẩn bị index sớm cho đỉnh T10!).
+- **Từ khóa chính:** `quà 20/10 cho bạn gái và đồng nghiệp nữ`
+- **Từ khóa phụ:** `quà ngày Phụ nữ Việt Nam 20/10 dưới 400k`, `tặng dây chuyền charm ngày 20/10`, `quà 20/10 ý nghĩa tại TP.HCM`, `hộp quà tặng sẵn`, `mua quà 20/10 sớm`
+- **Chủ đề & Định hướng viết bài:** **Đón đầu siêu cao điểm Quý 4 (trên Google Trends, `quà tặng sinh nhật bạn gái` đạt đỉnh 100 đúng tuần 11/10 và `vòng tay charm` đạt 76 tuần 11/10)!** Viết bài evergreen cập nhật hàng năm (không khóa cứng năm ở slug URL).
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Quà 20/10 Cho Bạn Gái & Đồng Nghiệp Nữ Dưới 400K: Tinh Tế, Có Sẵn Hộp Quà Đẹp
+  - `H2`: Chọn quà 20/10 khác nhau thế nào giữa bạn gái, bạn thân và đồng nghiệp?
+    - `H3`: Bạn gái: lãng mạn với trái tim hồng & chữ cái riêng
+    - `H3`: Đồng nghiệp/chị em: thanh lịch với xà cừ ánh ngọc trung tính
+  - `H2`: Top 5 mẫu dây chuyền charm chữ cái tặng 20/10 được yêu thích nhất
+    - `H3`: Velvet Heart Letter (380K) & Coquette Letter Edit (340K)
+    - `H3`: Nova Oval Initial (360K), Seashell Whisper (320K) & Twin Charm Duo (350K)
+  - `H2`: Mẹo đặt quà 20/10 không lo cháy hàng hay trễ ship nội thành TP.HCM
+    - `H3`: Lợi thế đặt sớm từ đầu tháng 10 cho đơn Pre-order
+    - `H3`: Tận dụng ưu đãi mua nhiều giảm 10% + freeship Quận 7 đơn từ 500K
+- **Nguồn tham khảo phù hợp:** Google Trends Việt Nam (`trends.google.com`, đỉnh T10 của `quà tặng sinh nhật bạn gái` & `vòng tay charm`); Dot Dot Gem Blog (`dotdotgem.com`) — tham chiếu ý tưởng quà 20/10; Dữ liệu Kitten Charm (`data/content.json`).
+
+#### Ngày 72 (Tuần 11 | Pillar 1 | Quà Tặng Sinh Nhật)
+- **Search Intent:** Commercial / Transactional — Tìm quà Noel / Giáng sinh lấp lánh, ấm áp, chuẩn vibe tiểu thư trong ngân sách dưới 400k.
+- **Từ khóa chính:** `quà Giáng sinh Noel cho bạn gái phong cách tiểu thư`
+- **Từ khóa phụ:** `quà noel cho người yêu nữ dưới 400k`, `gợi ý quà giáng sinh lấp lánh`, `hộp quà noel ánh sao vàng`, `tặng dây chuyền đêm giáng sinh`, `quà noel ý nghĩa`
+- **Chủ đề & Định hướng viết bài:** **Bài đón sóng tháng 12** (trên Google Trends, `vòng cổ chữ cái` đỉnh 100, `dây chuyền nơ` đỉnh 23, `phong cách tiểu thư` tăng mạnh đúng tháng 12!). Nhấn mạnh biểu tượng **ngôi sao (`Nova Oval Initial`) & hộp quà sao vàng** cực kỳ hợp không khí Giáng sinh!
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Quà Giáng Sinh (Noel) Cho Bạn Gái Phong Cách Tiểu Thư: Lấp Lánh Dưới Ánh Đèn Noel
+  - `H2`: Vì sao trang sức ánh vàng & ngôi sao cực kỳ hợp không khí Giáng sinh?
+    - `H3`: Hộp quà họa tiết sao vàng mở ra đúng tinh thần mùa lễ hội
+    - `H3`: Ánh đá CZ và pha lê hồng bắt sáng lung linh bên cây thông Noel
+  - `H2`: Gợi ý 3 mẫu dây chuyền Kitten Charm hoàn hảo nhất làm quà Noel
+    - `H3`: Nova Oval Initial (360K) — Tia sao Bắc Đẩu mùa đông
+    - `H3`: Velvet Heart Letter (380K) & Coquette Letter Edit (340K)
+  - `H2`: Cách đặt quà Giáng sinh kịp đêm 24/12 & ý tưởng thiệp Noel
+    - `H3`: Lịch đặt Pre-order an toàn trước ngày 08–10/12
+    - `H3`: 10 câu chúc Giáng sinh ngắn ngọt ngào để ghi thiệp
+- **Nguồn tham khảo phù hợp:** Google Trends Việt Nam (`trends.google.com`, đỉnh T12 của `vòng cổ chữ cái` & `dây chuyền nơ`); Bộ sưu tập & hộp quà sao vàng Kitten Charm (`data/content.json`).
+
+#### Ngày 73 (Tuần 11 | Pillar 1 | Quà Tặng Sinh Nhật)
+- **Search Intent:** Commercial — Người mua còn phân vân giữa son môi, nước hoa, hoa tươi hay dây chuyền khi chọn quà sinh nhật cho bạn gái/bạn thân.
+- **Từ khóa chính:** `nên tặng son môi, nước hoa hay dây chuyền sinh nhật`
+- **Từ khóa phụ:** `so sánh quà sinh nhật cho bạn gái`, `vì sao trang sức bền lâu hơn hoa tươi`, `quà tặng không sợ chọn sai size hay màu son`, `chọn quà dễ nhất cho nam`, `so sánh quà tặng nữ`
+- **Chủ đề & Định hướng viết bài:** **Bài chuyển đổi cực cao (Objection Handling)!** Rất nhiều người nghĩ đến son/nước hoa đầu tiên rồi băn khoăn *"lỡ mua sai màu son nàng không hợp? lỡ mùi nước hoa nàng không thích?"*. Lập bảng so sánh công tâm 5 tiêu chí (Nguy cơ chọn sai, Độ bền lưu giữ, Tính cá nhân hóa, Tầm giá, Cảm xúc mở hộp) → chứng minh dây chuyền chữ cái A–Z là lựa chọn an toàn và bền lâu nhất.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Nên Tặng Son Môi, Nước Hoa Hay Dây Chuyền Sinh Nhật? Bảng So Sánh Chọn Đúng 100%
+  - `H2`: Bảng so sánh 4 món quà sinh nhật nữ phổ biến nhất (tầm giá 300K–500K)
+    - `H3`: So sánh độ rủi ro (sai màu son, dị ứng mùi hương, hoa nhanh tàn)
+    - `H3`: So sánh giá trị lưu giữ kỷ niệm theo năm tháng
+  - `H2`: Khi nào nên chọn son môi, nước hoa hay hoa tươi?
+    - `H3`: Trường hợp bạn đã biết chính xác mã màu hoặc chai nước hoa nàng đang dùng
+    - `H3`: Kết hợp bó hoa nhỏ + 1 sợi dây chuyền để tạo combo hoàn hảo
+  - `H2`: Vì sao dây chuyền chữ cái A–Z lại là lựa chọn "an toàn mà vẫn đắt giá cảm xúc"?
+    - `H3`: Không lo sai size (có tăng đơ 40+5cm), không sợ sai tone mỹ phẩm
+    - `H3`: Dễ cá nhân hóa bằng chính chữ cái đầu tên nàng
+- **Nguồn tham khảo phù hợp:** Tổng hợp tâm lý người tiêu dùng quà tặng (đối chiếu từ blog quà tặng PNJ `pnj.com.vn` & Cara Luna `caraluna.vn`); Thông số dây tăng đơ `40+5cm` Kitten Charm (`data/content.json`).
+
+#### Ngày 74 (Tuần 11 | Pillar 5 | Review & Cẩm Nang Mua)
+- **Search Intent:** Local / Commercial — Khách hàng tại TP.HCM tìm danh sách các shop bán dây chuyền chữ cái / phụ kiện coquette uy tín để so sánh và ghé/đặt mua.
+- **Từ khóa chính:** `top shop bán dây chuyền chữ cái đẹp ở TP.HCM`
+- **Từ khóa phụ:** `mua dây chuyền chữ cái tphcm`, `cửa hàng trang sức tiểu thư sài gòn`, `shop phụ kiện coquette uy tín tphcm`, `địa chỉ bán charm chữ`, `trang sức thiết kế tphcm`
+- **Chủ đề & Định hướng viết bài:** **Đánh chiếm vùng địa lý số 1 trên Google Trends: TP.HCM (điểm 100 cho cả `dây chuyền chữ cái` lẫn `dây chuyền charm`)!** Viết bài listicle trung thực, khách quan so sánh đúng 4–5 thương hiệu theo phân khúc giá (Kitten Charm 320–380k coquette A–Z, Drama Queen 450–550k mạ vàng trơn, Cara Luna bạc 925 1.2M+, Gix Jewel chế tác vàng/bạc 1.5M+, Dot Dot Gem vàng nguyên khối 1M–2.1M+). Giúp người đọc chọn đúng tầm tiền và nổi bật vị thế độc tôn của Kitten Charm!
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Top 5 Shop Bán Dây Chuyền Chữ Cái Đẹp Ở TP.HCM (Đủ Phân Khúc Từ 320K – 2 Triệu)
+  - `H2`: Bảng so sánh nhanh 5 thương hiệu trang sức chữ cái/charm tại TP.HCM
+    - `H3`: So sánh theo chất liệu, phong cách thiết kế và mức giá tham khảo
+    - `H3`: Shop nào phù hợp mua quà sinh nhật giá mềm kèm hộp sẵn?
+  - `H2`: Đánh giá chi tiết từng thương hiệu
+    - `H3`: Kitten Charm (Quận 7) — Chuyên coquette tiểu thư & charm chữ A–Z (320K–380K)
+    - `H3`: Drama Queen — Mạ vàng 18K tối giản phong cách coastal (450K–550K)
+    - `H3`: Cara Luna, Gix Jewel & Dot Dot Gem — Phân khúc bạc 925 / vàng chế tác (1M–2M+)
+  - `H2`: Kinh nghiệm chọn shop mua dây chuyền chữ cái uy tín tại Sài Gòn
+    - `H3`: Kiểm tra minh bạch chất liệu, hộp quà tặng kèm và bảo hành
+    - `H3`: Lưu ý kiểm tra thời gian có sẵn hay Pre-order trước dịp tặng quà
+- **Nguồn tham khảo phù hợp:** Khảo sát thực tế 4 đối thủ ngày 29/12/2026 (`caraluna.vn`, `gixjewel.com`, `dotdotgem.com`, `dramaqueen.vn`); Google Trends Việt Nam (`HCM = 100`); Dữ liệu Kitten Charm (`data/content.json`).
+
+#### Ngày 75 (Tuần 11 | Pillar 5 | Review & Cẩm Nang Mua)
+- **Search Intent:** Local / Transactional — Khách hàng sinh sống/làm việc quanh Quận 7 (Phú Mỹ Hưng, Tân Phong, Tân Quy, Sunrise City, Lotte Mart) tìm shop phụ kiện & quà sinh nhật nữ gần nhà.
+- **Từ khóa chính:** `shop phụ kiện trang sức nữ đẹp Quận 7`
+- **Từ khóa phụ:** `mua quà sinh nhật nữ quận 7`, `cửa hàng dây chuyền charm phú mỹ hưng`, `shop trang sức giao hỏa tốc quận 7`, `freeship quận 7`, `kitten charm quận 7`
+- **Chủ đề & Định hướng viết bài:** **Bài Local SEO cốt lõi** thay thế hoàn toàn ngữ cảnh cũ `bánh donut quận 7` đang còn lưu trên GSC! Khẳng định thực thể **`JewelryStore` Kitten Charm — Quận 7, TP.HCM** với hotline `0898575717`, giờ mở cửa, phí ship Q7 `20.000đ`, **freeship Q7 từ 500k** và mã **`FREESHIPQ7`**.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Kitten Charm Quận 7 — Shop Phụ Kiện & Dây Chuyền Charm Tiểu Thư Giao Hỏa Tốc
+  - `H2`: Vì sao Kitten Charm được các nàng Quận 7 tin chọn làm quà tặng?
+    - `H3`: Thiết kế coquette tiểu thư cá nhân hóa đủ 26 chữ cái A–Z
+    - `H3`: Hộp quà sao vàng tặng kèm sẵn, hotline tư vấn tận tình 0898.575.717
+  - `H2`: Quyền lợi giao hàng & ưu đãi đặc biệt cho khách khu vực Quận 7
+    - `H3`: Phí ship nội thành Quận 7 chỉ 20.000đ — Freeship từ 500.000đ
+    - `H3`: Hướng dẫn áp mã FREESHIPQ7 tại bước thanh toán giỏ hàng
+  - `H2`: Thông tin liên hệ, giờ hoạt động & lưu ý đặt Pre-order
+    - `H3`: Khung giờ hỗ trợ (Thứ 2–6: 09:00–21:30 | Thứ 7–CN: 09:00–22:00)
+    - `H3`: Gợi ý kết hợp đặt quà trước 12–15 ngày để nhận đúng dịp sinh nhật
+- **Nguồn tham khảo phù hợp:** Thông tin NAP (Name, Address, Phone), `shippingConfig` & `vouchers` chính thức Kitten Charm (`data/content.json`).
+
+#### Ngày 76 (Tuần 11 | Pillar 5 | Review & Cẩm Nang Mua)
+- **Search Intent:** Commercial — Người mua phân vân có nên bỏ 1.5–2 triệu mua dây chuyền chữ cái bạc/vàng thật hay chọn dòng mạ vàng thời trang 320k–380k.
+- **Từ khóa chính:** `so sánh dây chuyền chữ cái 350k và bạc/vàng 1.5–2 triệu`
+- **Từ khóa phụ:** `nên mua dây chuyền mạ vàng hay vàng thật`, `có nên chi 2 triệu mua dây chuyền chữ cái`, `ưu điểm trang sức thời trang cá nhân hóa`, `bảng so sánh giá dây chuyền`, `chọn quà theo ngân sách`
+- **Chủ đề & Định hướng viết bài:** **Đánh trực diện vào "khoảng trống giá" của 3 đối thủ lớn** (`Cara Luna` 1.19–1.59M, `Gix Jewel` 1.52–1.9M, `Dot Dot Gem` 1.01–2.11M riêng mặt chữ). Viết công tâm theo đúng mục đích sử dụng (đầu tư tài sản lâu dài vs thời trang thay đổi theo outfit & quà tặng sinh nhật tinh tế).
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Nên Mua Dây Chuyền Chữ Cái 350K Hay Chi 1.5–2 Triệu? Phân Tích Đúng Nhu Cầu
+  - `H2`: Bảng so sánh thực tế 3 phân khúc dây chuyền chữ cái tại Việt Nam
+    - `H3`: Trang sức thời trang mạ vàng 18K (320K–380K — Kitten Charm)
+    - `H3`: Bạc 925 / Vàng chế tác theo yêu cầu (1.1M–2.1M+ — Cara Luna, Gix, Dot Dot Gem)
+  - `H2`: Ai nên chọn phân khúc 1.5–2 triệu (vàng/bạc thật)?
+    - `H3`: Quà đính hôn, kỷ niệm cột mốc lớn hoặc người muốn đeo 24/7 nhiều năm
+    - `H3`: Ưu tiên giá trị tích lũy kim loại quý
+  - `H2`: Ai nên chọn phân khúc 320K–380K (mạ vàng cá nhân hóa)?
+    - `H3`: Muốn thay đổi đa dạng mẫu theo từng outfit (nơ, xà cừ, vỏ sò, tim hồng)
+    - `H3`: Tặng sinh nhật bạn thân/bạn gái vẫn sang trọng nhờ hộp quà sao vàng
+- **Nguồn tham khảo phù hợp:** Khảo sát giá thực tế 4 đối thủ ngày 29/12/2026 (`caraluna.vn`, `gixjewel.com`, `dotdotgem.com`, `dramaqueen.vn`); Bảng giá Kitten Charm (`data/content.json`).
+
+#### Ngày 77 (Tuần 12 | Pillar 5 | Review & Cẩm Nang Mua)
+- **Search Intent:** Commercial / Transactional — Người đang cân nhắc thương hiệu tìm bài review chi tiết, chân thực toàn bộ 5 thiết kế của Kitten Charm.
+- **Từ khóa chính:** `review chi tiết 5 mẫu dây chuyền Kitten Charm`
+- **Từ khóa phụ:** `đánh giá dây chuyền Coquette Letter Edit`, `review Nova Oval Initial thật`, `xem cận cảnh Velvet Heart Letter`, `có nên mua Kitten Charm`, `review trang sức tiểu thư`
+- **Chủ đề & Định hướng viết bài:** **Bài đánh giá BOFU chốt đơn cực mạnh!** Kèm bảng thông số kỹ thuật chuẩn xác của từng SKU (độ dài dây, kích thước mặt mm, chất liệu dây & mặt, giá bán/giá gốc, đánh giá, số review). Có điểm cộng lẫn lưu ý trung thực (Pre-order 10–15 ngày, mặt sau vỏ trai tự nhiên). Internal link về cả 5 `/san-pham/<slug>`.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Review Chi Tiết 5 Mẫu Dây Chuyền Kitten Charm: Thông Số, Ảnh Thật & Đánh Giá Công Tâm
+  - `H2`: Tổng quan bảng thông số 5 thiết kế hiện có tại Kitten Charm
+    - `H3`: So sánh giá (320K–380K), kích thước mặt (18–23mm) và kiểu dây
+    - `H3`: Tất cả đều có đủ 2 màu Gold/Silver và 26 chữ cái A–Z
+  - `H2`: Đánh giá ưu – nhược điểm chi tiết từng mẫu dây chuyền
+    - `H3`: Coquette Letter Edit (340K) & Velvet Heart Letter (380K)
+    - `H3`: Nova Oval Initial (360K), Seashell Whisper (320K) & Twin Charm Duo (350K)
+  - `H2`: Những điểm cần lưu ý trước khi đặt mua (đánh giá trung thực)
+    - `H3`: Thời gian chờ Pre-order 10–15 ngày & đặc điểm xà cừ cắt thủ công
+    - `H3`: Tổng kết: có nên mua Kitten Charm không?
+- **Nguồn tham khảo phù hợp:** Toàn bộ thông số kỹ thuật, giá, `craftNote`, bảo hành & ảnh thật 5 SKU Kitten Charm (`data/content.json`).
+
+#### Ngày 78 (Tuần 12 | Pillar 5 | Review & Cẩm Nang Mua)
+- **Search Intent:** Commercial / Transactional — Khách hàng phân vân giữa **2 mẫu có lượt xem cao nhất trên GA4**: `Coquette Letter Edit` (7 views, 6p24s) và `Velvet Heart Letter` (7 views, 1p20s).
+- **Từ khóa chính:** `review Coquette Letter Edit vs Velvet Heart Letter`
+- **Từ khóa phụ:** `nên chọn mẫu dây chuyền nơ hay tim hồng`, `so sánh 2 mẫu bán chạy nhất Kitten Charm`, `chọn dây chuyền hợp mặt tròn hay mặt dài`, `coquette letter vs velvet heart`, `nơ hay trái tim`
+- **Chủ đề & Định hướng viết bài:** **Ra quyết định trực tiếp từ dữ liệu GA4 thực tế!** Giúp người đang mở 2 tab sản phẩm song song chốt ngay 1 mẫu (hoặc mua cả đôi giảm 10% món thấp nhất!).
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Coquette Letter Edit vs Velvet Heart Letter: Nên Chọn Nơ Mềm Mại Hay Tim Pha Lê Hồng?
+  - `H2`: So sánh nhanh thông số & cảm giác khi đeo trên cổ
+    - `H3`: Kích thước charm (Nơ 20×13mm vs Tim halo 23mm) & giá bán (340K vs 380K)
+    - `H3`: Điểm giống nhau: đồng mạ vàng thật, dây 40+5cm, chữ cái A–Z
+  - `H2`: Khi nào nên chọn Coquette Letter Edit (340.000đ)?
+    - `H3`: Hợp outfit hàng ngày, cafe trà chiều và nàng thích nơ tối giản
+    - `H3`: Nhẹ nhàng cho tệp 16–24 tuổi và phối layer choker ngọc trai
+  - `H2`: Khi nào nên chọn Velvet Heart Letter (380.000đ)?
+    - `H3`: Hợp tiệc tối, kỷ niệm ngày yêu và món quà "Signature Gift" ấn tượng
+    - `H3`: Mẹo săn combo cả 2 mẫu chỉ với ưu đãi giảm 10% cho Coquette Letter Edit
+- **Nguồn tham khảo phù hợp:** Dữ liệu hiệu suất trang trên GA4 (`G-P8GQHZB1XP` — top 2 trang SP); Thông số kỹ thuật `kc_1` & `kc_5` Kitten Charm (`data/content.json`).
+
+#### Ngày 79 (Tuần 12 | Pillar 5 | Review & Cẩm Nang Mua)
+- **Search Intent:** Commercial / Transactional — Khách hàng yêu thích chất liệu xà cừ đang phân vân giữa `Nova Oval Initial` (360k) và `Seashell Whisper` (320k).
+- **Từ khóa chính:** `review Nova Oval Initial vs Seashell Whisper`
+- **Từ khóa phụ:** `nên chọn dây chuyền xà cừ oval hay vỏ sò`, `so sánh 2 mẫu xà cừ Kitten Charm`, `charm xà cừ hợp đi biển hay đi làm`, `nova oval vs seashell`, `mặt xà cừ ánh ngọc`
+- **Chủ đề & Định hướng viết bài:** Cặp so sánh hoàn thiện bộ đôi xà cừ của Kitten Charm! Phân tích chi tiết **dây bi + mặt oval tia sao (18mm)** vs **dây mì mượt + mặt vỏ sò trai bướm trắng tự nhiên**. Internal link về `/san-pham/nova-oval-initial` và `/san-pham/seashell-whisper`.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Nova Oval Initial vs Seashell Whisper: Chọn Dây Chuyền Xà Cừ Nào Hợp Với Nàng?
+  - `H2`: Khác biệt rõ nhất về kiểu dây và tạo hình mặt xà cừ
+    - `H3`: Nova Oval Initial (360K): Mặt oval 18mm khắc tia sao trên dây bi vàng mảnh
+    - `H3`: Seashell Whisper (320K): Vỏ sò trai bướm trắng tự nhiên trên dây mì bóng mượt
+  - `H2`: Chọn mẫu theo hoàn cảnh sử dụng thực tế
+    - `H3`: Đi làm, mặc sơ mi/blazer thanh lịch → Chọn Nova Oval Initial
+    - `H3`: Đi biển, cafe nắng sớm, váy maxi → Chọn Seashell Whisper
+  - `H2`: Lưu ý riêng về bảo quản mặt xà cừ trước khi chốt đơn
+    - `H3`: Đặc điểm mặt sau cắt thủ công tự nhiên của Seashell Whisper
+    - `H3`: Gợi ý chọn màu Gold ấm hay Silver sang cho từng mẫu
+- **Nguồn tham khảo phù hợp:** Thông số kỹ thuật & `craftNote` của `kc_2` và `kc_3` Kitten Charm (`data/content.json`).
+
+#### Ngày 80 (Tuần 12 | Pillar 5 | Review & Cẩm Nang Mua)
+- **Search Intent:** Local / Transactional — Người mua tại TP.HCM muốn nắm rõ biểu phí ship, thời gian giao hàng, phương thức thanh toán và cách tra cứu đơn online.
+- **Từ khóa chính:** `mua quà sinh nhật nữ giao nhanh nội thành TP.HCM`
+- **Từ khóa phụ:** `đặt quà sinh nhật nữ giao hỏa tốc sài gòn`, `quy trình đặt hàng giao nhanh Kitten Charm`, `freeship quận 7 đơn 500k`, `kiểm tra đơn hàng online`, `phí ship Kitten Charm`
+- **Chủ đề & Định hướng viết bài:** Minh bạch 100% quy trình giao hàng, thanh toán (COD / chuyển khoản VPBank QR / PayPal quốc tế nếu mua tặng từ nước ngoài!), biểu phí ship Quận 7 (20k) vs quận khác (30k) và link thẳng sang `/order-tracking.html`.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Hướng Dẫn Đặt Quà Sinh Nhật Giao Nhanh TP.HCM Tại Kitten Charm (Phí Ship & Thanh Toán)
+  - `H2`: Biểu phí vận chuyển & mốc Freeship minh bạch
+    - `H3`: Nội thành Quận 7: 20.000đ (Freeship từ 500.000đ hoặc mã FREESHIPQ7)
+    - `H3`: Các quận khác TP.HCM & toàn quốc: 30.000đ (Freeship từ 990.000đ)
+  - `H2`: Các phương thức thanh toán tiện lợi (hỗ trợ cả khách ở xa/nước ngoài)
+    - `H3`: COD nhận hàng thanh toán & chuyển khoản ngân hàng qua mã QR
+    - `H3`: Hỗ trợ PayPal cho khách Việt kiều hoặc nước ngoài gửi quà về VN
+  - `H2`: Cách kiểm tra trạng thái đơn hàng Pre-order và vận đơn trực tuyến
+    - `H3`: Tra cứu 3 giây bằng mã đơn hàng tại trang Theo dõi đơn hàng
+    - `H3`: Mẹo nhắn hotline/chat ngay trên web khi cần giao đúng khung giờ sinh nhật
+- **Nguồn tham khảo phù hợp:** Cấu hình `shippingConfig`, `paymentConfig` & trang `order-tracking.html` Kitten Charm (`data/content.json`).
+
+#### Ngày 81 (Tuần 12 | Pillar 5 | Review & Cẩm Nang Mua)
+- **Search Intent:** Informational — Khách hàng hoặc bạn trẻ thích chụp ảnh khoe phụ kiện/hộp quà mới mua lên Instagram, TikTok, Pinterest.
+- **Từ khóa chính:** `cách chụp ảnh khoe dây chuyền đẹp trên Instagram và TikTok`
+- **Từ khóa phụ:** `mẹo chụp cận cảnh trang sức bằng điện thoại`, `ánh sáng đẹp chụp charm lấp lánh`, `pose dáng khoe xương quai xanh và dây chuyền`, `flatlay hộp quà`, `chụp ảnh coquette`
+- **Chủ đề & Định hướng viết bài:** **Chiến lược kích thích UGC (User-Generated Content)!** Khuyến khích khách hàng sau khi nhận hộp quà sao vàng chụp ảnh đẹp và tag `@kittencake7` trên Instagram/TikTok — đồng thời hướng dẫn mẹo ánh sáng thực tế bằng điện thoại.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: 6 Mẹo Chụp Ảnh Khoe Dây Chuyền & Hộp Quà Đẹp Lung Linh Bằng Điện Thoại
+  - `H2`: Bí quyết chọn ánh sáng để đá CZ và xà cừ tự nhiên lên ảnh rực rỡ nhất
+    - `H3`: Chụp cạnh cửa sổ lúc 8h–10h sáng hoặc 15h30–17h chiều
+    - `H3`: Tránh đánh flash trực tiếp quá gần làm cháy sáng mặt kim loại
+  - `H2`: 3 bố cục chụp flatlay hộp quà chuẩn Pinterest/Instagram
+    - `H3`: Mở nắp hộp quà sao vàng đặt trên vải satin trắng hoặc sách cổ điển
+    - `H3`: Gợi ý tạo hình sợi dây uốn lượn mềm mại khoe rõ chữ cái A–Z
+  - `H2`: 3 kiểu pose dáng nhẹ nhàng khoe dây chuyền khi selfie
+    - `H3`: Góc nửa người chạm nhẹ mặt charm hoặc vén tóc qua vai
+    - `H3`: Mẹo giữ hậu cảnh tối giản để sợi dây chuyền mảnh trở thành tâm điểm
+- **Nguồn tham khảo phù hợp:** Hướng dẫn nhiếp ảnh di động cơ bản (tổng hợp thực tiễn); Kênh Instagram/TikTok & Gallery lookbook của Kitten Charm (`data/content.json`).
+
+#### Ngày 82 (Tuần 12 | Pillar 5 | Review & Cẩm Nang Mua)
+- **Search Intent:** Transactional — Người chuẩn bị bấm thanh toán muốn biết cách áp dụng **combo giảm 10% món thấp nhất**, mã **`KITTEN10`** hay **`CHARM50`** sao cho tiết kiệm nhất.
+- **Từ khóa chính:** `hướng dẫn chọn combo 2 dây chuyền tối ưu ưu đãi`
+- **Từ khóa phụ:** `mua 2 charm giảm 10% áp dụng thế nào`, `dùng mã KITTEN10 hay CHARM50 lợi hơn`, `gợi ý cặp dây chuyền phối đẹp nhất`, `freeship 500k/990k`, `mua combo Kitten Charm`
+- **Chủ đề & Định hướng viết bài:** **Bài tối ưu hóa giỏ hàng (Cart Conversion & AOV)!** So sánh trực tiếp số tiền tiết kiệm theo từng kịch bản mua 1 món vs 2 món vs 3 món (vd: mua `340k + 380k = 720k`, giảm combo `34k` + Freeship Q7 + áp voucher!). Internal link thẳng tới `/cart.html` và `/products.html`.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Mua 2 Dây Chuyền Kitten Charm Thế Nào Để Lợi Nhất? (So Sánh KITTEN10 vs CHARM50)
+  - `H2`: Hiểu rõ quy tắc tự động giảm 10% món thấp nhất khi mua từ 2 sản phẩm
+    - `H3`: Ví dụ minh họa đơn 2 sợi (Coquette 340K + Velvet Heart 380K)
+    - `H3`: Tự động cộng thêm quyền lợi freeship Quận 7 cho đơn từ 500K
+  - `H2`: Nên nhập mã KITTEN10 hay CHARM50 để được giảm sâu nhất?
+    - `H3`: Đơn 1 sản phẩm (320K–380K): nên chọn KITTEN10 (giảm 32K–38K)
+    - `H3`: Đơn từ 500K: so sánh giữa CHARM50 (-50K) và KITTEN10 (-10%)
+  - `H2`: Top 3 cặp dây chuyền đẹp nhất để mua chung hoặc tặng đôi
+    - `H3`: Cặp "Nàng thơ ngọt ngào": Coquette Letter Edit + Velvet Heart Letter
+    - `H3`: Cặp "Ánh ngọc thanh lịch": Nova Oval Initial + Seashell Whisper
+- **Nguồn tham khảo phù hợp:** Cấu hình `vouchers`, `shippingConfig` & logic giỏ hàng thực tế Kitten Charm (`data/content.json`, `cart-page.js`).
+
+#### Ngày 83 (Tuần 13 | Pillar 6 | Xu Hướng & BST Mới)
+- **Search Intent:** Commercial / Transactional — Tìm kiếm vòng tay/lắc tay charm chữ cái nữ tính, giá mềm để đeo hàng ngày hoặc tặng quà sinh nhật.
+- **Từ khóa chính:** `vòng tay charm chữ cái phong cách tiểu thư`
+- **Từ khóa phụ:** `vòng tay charm nữ đẹp`, `lắc tay charm chữ cái giá dưới 400k`, `cách chọn vòng tay charm hợp cổ tay`, `xu hướng vòng tay charm 2027`, `vòng kiềng tay Kitten Charm`
+- **Chủ đề & Định hướng viết bài:** **Bài đón đầu từ khóa có điểm Google Trends cao thứ 2 toàn bộ nghiên cứu: `vòng tay charm` (TB 27.9, đỉnh 100 cận Valentine & 8/3, đỉnh 81 T11)!** Tạo Topical Authority trước khi danh mục **`Vòng / Kiềng Tay`** (`/products.html?cat=vong-kieng-tay`) chính thức mở bán và mời khách đăng ký nhận tin / xem trước BST.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Vòng Tay Charm Chữ Cái Phong Cách Tiểu Thư: Xu Hướng 2027 & Hé Lộ BST Mới
+  - `H2`: Vì sao vòng tay charm luôn nằm trong top từ khóa tìm kiếm mỗi dịp lễ?
+    - `H3`: Điểm nhấn nhỏ xinh nơi cổ tay mỗi khi viết, cầm ly cafe hay bắt tay
+    - `H3`: Dữ liệu xu hướng: nhu cầu bùng nổ mạnh dịp Valentine, 8/3 và cuối năm
+  - `H2`: Cách chọn vòng tay/kiềng tay charm chữ cái hợp dáng cổ tay
+    - `H3`: Cổ tay nhỏ mảnh → Ưu tiên dây mảnh có tăng đơ và charm nhỏ gọn
+    - `H3`: Kiềng tay ánh vàng sang chảnh vs vòng tay charm chữ mềm mại
+  - `H2`: Đón chờ BST Vòng / Kiềng Tay sắp cập bến Kitten Charm
+    - `H3`: Đồng điệu hoàn hảo với 5 mẫu dây chuyền charm chữ cái hiện có
+    - `H3`: Gợi ý kết hợp ngay dây chuyền chữ cái A–Z trong lúc chờ BST mới
+- **Nguồn tham khảo phù hợp:** Google Trends Việt Nam (`trends.google.com`, `vòng tay charm` TB 27.9, đỉnh 100); Thông tin danh mục `cat_bracelet` sắp ra mắt (`data/content.json`).
+
+#### Ngày 84 (Tuần 13 | Pillar 6 | Xu Hướng & BST Mới)
+- **Search Intent:** Informational / Commercial — Học cách phối nhiều vòng tay/kiềng tay ánh vàng cùng đồng hồ và dây chuyền mà không bị rối hoặc cấn tay khi làm việc.
+- **Từ khóa chính:** `cách phối vòng tay charm và kiềng tay ánh vàng`
+- **Từ khóa phụ:** `layer vòng tay với đồng hồ đẹp`, `kiềng tay mạ vàng sang chảnh`, `quy tắc phối lắc tay cho cổ tay nhỏ`, `mix & match charm tay và dây chuyền`, `arm stack styling`
+- **Chủ đề & Định hướng viết bài:** Bổ trợ cho cụm **`Vòng / Kiềng Tay`**, học cách *KaT Jewelry / Floralpunk* tạo nội dung *mix & match* giữ chân người đọc và kích thích mua cả bộ đồng điệu.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Cách Phối Vòng Tay Charm & Kiềng Tay Ánh Vàng Sang Chảnh (Không Gây Rối Mắt)
+  - `H2`: 3 quy tắc vàng khi xếp tầng vòng tay (Arm Stacking)
+    - `H3`: Kết hợp độ dày khác nhau: 1 kiềng tay cứng + 1 dây charm mảnh
+    - `H3`: Quy tắc số lẻ (1 hoặc 3 món) để cổ tay nhìn thanh thoát
+  - `H2`: Cách phối vòng tay cùng đồng hồ & dây chuyền charm chữ cái
+    - `H3`: Đồng bộ tone Gold 18K hoặc tạo điểm nhấn mixed-metal nhẹ nhàng
+    - `H3`: Mẹo tránh làm trầy mặt đồng hồ khi đeo chung lắc tay đá
+  - `H2`: Cách tự đo chu vi cổ tay để chọn size vòng chuẩn xác
+    - `H3`: Công thức cộng thêm 1.5–2cm cho vòng tay lắc mềm thoải mái
+    - `H3`: Lưu ý bảo quản vòng tay (vì cổ tay tiếp xúc nước/bàn phím nhiều hơn cổ)
+- **Nguồn tham khảo phù hợp:** Who What Wear (`whowhatwear.com`) — *Bracelet Stacking Guide*; PNJ Blog (`pnj.com.vn`) — hướng dẫn đo size lắc tay; Danh mục `Vòng / Kiềng Tay` Kitten Charm (`data/content.json`).
+
+#### Ngày 85 (Tuần 13 | Pillar 6 | Xu Hướng & BST Mới)
+- **Search Intent:** Commercial / Transactional — Tìm kiếm mẫu khuyên tai ngọc trai thanh lịch, trẻ trung chuẩn tiểu thư (không bị đứng tuổi).
+- **Từ khóa chính:** `khuyên tai ngọc trai phong cách tiểu thư`
+- **Từ khóa phụ:** `bông tai ngọc trai đi tiệc đẹp`, `chọn khuyên tai ngọc trai theo khuôn mặt`, `khuyên tai ngọc trai hiện đại không bị già`, `phối với dây chuyền`, `khuyên tai Kitten Charm`
+- **Chủ đề & Định hướng viết bài:** Đón đầu từ khóa **`khuyên tai ngọc trai`** (đã bắt đầu có điểm 8 cuối T12/2026 trên Google Trends) cho danh mục **`Khuyên Tai`** (`/products.html?cat=khuyen-tai`) sắp ra mắt. Nhấn mạnh kết hợp ngọc trai + ánh vàng/nơ đá để trẻ hóa tối đa!
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Khuyên Tai Ngọc Trai Phong Cách Tiểu Thư: Cách Chọn Mẫu Trẻ Trung, Không Bị Già
+  - `H2`: Vì sao ngọc trai phối hiện đại lại trở thành item yêu thích của Gen Z?
+    - `H3`: Từ nét cổ điển thập niên cũ đến vẻ kiêu kỳ Coquette & Old Money
+    - `H3`: Kết hợp ngọc trai nhỏ (mini pearl) với nơ vàng và đá pha lê
+  - `H2`: 3 kiểu khuyên tai ngọc trai dễ đeo nhất cho nữ 16–35
+    - `H3`: Khuyên nụ ngọc trai tối giản (đi học, đi làm mỗi ngày)
+    - `H3`: Khuyên dáng thả phối nơ đá (đi tiệc, chụp ảnh sinh nhật)
+  - `H2`: Đón chờ BST Khuyên Tai & gợi ý phối cùng dây chuyền xà cừ Kitten Charm
+    - `H3`: Ghép khuyên tai ngọc trai cùng Nova Oval Initial & Seashell Whisper
+    - `H3`: Liên hệ fanpage/Zalo để nhận thông báo sớm nhất ngày mở bán
+- **Nguồn tham khảo phù hợp:** Google Trends Việt Nam (`trends.google.com`, `khuyên tai ngọc trai`); ELLE Việt Nam (`elle.vn`) — xu hướng trang sức ngọc trai hiện đại; Danh mục `cat_earrings` Kitten Charm (`data/content.json`).
+
+#### Ngày 86 (Tuần 13 | Pillar 6 | Xu Hướng & BST Mới)
+- **Search Intent:** Commercial / Transactional — Tìm kiếm khuyên tai nơ đính đá / pha lê hồng bắt sáng đúng phong cách Coquette tiểu thư.
+- **Từ khóa chính:** `khuyên tai nơ đá và pha lê bắt sáng`
+- **Từ khóa phụ:** `bông tai nơ coquette dễ thương`, `khuyên tai đính đá hồng tiểu thư`, `mẹo đeo khuyên tai nơ đi tiệc tối`, `cách vệ sinh khuyên tai đá`, `khuyên tai coquette`
+- **Chủ đề & Định hướng viết bài:** Tạo cặp đôi hoàn hảo với bài Ngày 13 (`dây chuyền nơ coquette`)! Đánh trúng nhu cầu đồng bộ phụ kiện của tệp khách thích **`Coquette Letter Edit`** và chuẩn bị lực đẩy SEO cho danh mục `Khuyên Tai` sắp ra mắt.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Khuyên Tai Nơ Đá & Pha Lê Bắt Sáng: Điểm Nhấn Coquette Khiến Gương Mặt Rạng Rỡ
+  - `H2`: Sức hút ánh sáng của khuyên tai nơ đá trong các buổi tiệc tối
+    - `H3`: Hiệu ứng viền sáng ngay gần khóe mắt và gò má
+    - `H3`: Phối màu đá hồng phấn + kim loại ánh vàng tôn làn da sáng
+  - `H2`: Cách đeo khuyên tai nơ cùng kiểu tóc để không bị rối hoặc che mất mẫu
+    - `H3`: Tóc búi thấp, buộc nửa đầu thắt ruy băng hoặc uốn sóng vén tai
+    - `H3`: Cân bằng với dây chuyền Coquette Letter Edit khi diện cùng lúc
+  - `H2`: Lưu ý vệ sinh chốt khuyên tai và bảo quản đá pha lê luôn sáng
+    - `H3`: Làm sạch phần chuôi tai bằng khăn ẩm mềm/cồn y tế dịu (tránh chạm đá)
+    - `H3`: Đón chờ BST Khuyên Tai nơ & pha lê sắp cập bến Kitten Charm
+- **Nguồn tham khảo phù hợp:** Harper's Bazaar Việt Nam (`bazaarvietnam.vn`) — xu hướng *Bow Earrings*; Mô tả danh mục `cat_earrings` & `Coquette Letter Edit` (`data/content.json`).
+
+#### Ngày 87 (Tuần 13 | Pillar 6 | Xu Hướng & BST Mới)
+- **Search Intent:** Informational / Commercial — Người mua tìm cách chọn dáng khuyên tai phù hợp với khuôn mặt tròn, dài, vuông hay trái xoan.
+- **Từ khóa chính:** `chọn khuyên tai theo dáng khuôn mặt tròn dài vuông`
+- **Từ khóa phụ:** `mặt tròn nên đeo khuyên tai dáng nào`, `mặt trái xoan hợp bông tai gì`, `cách tôn đường viền hàm bằng khuyên tai`, `cẩm nang chọn hoa tai`, `khuyên tai tôn dáng mặt`
+- **Chủ đề & Định hướng viết bài:** **Bài cẩm nang evergreen có lượng tìm kiếm cực rộng**, kéo traffic tự nhiên lâu dài cho chuyên mục `Khuyên Tai` sắp mở bán. Đưa quy tắc tương phản hình học ngắn gọn, dễ nhớ cho 4 dáng mặt phổ biến của phụ nữ Việt Nam.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Cẩm Nang Chọn Khuyên Tai Theo Dáng Khuôn Mặt (Tròn, Dài, Vuông, Trái Xoan)
+  - `H2`: Quy tắc tương phản hình học giúp khuôn mặt cân đối tức thì
+    - `H3`: Cách xác định nhanh dáng mặt của bạn trước gương trong 1 phút
+    - `H3`: Vì sao chọn khuyên tai ngược dáng mặt lại giúp gương mặt thanh thoát?
+  - `H2`: Gợi ý dáng khuyên tai lý tưởng cho từng khuôn mặt
+    - `H3`: Mặt tròn → Khuyên dáng thả dài mảnh để kéo thon gương mặt
+    - `H3`: Mặt dài & gầy → Khuyên nụ ngọc trai hoặc nơ tròn tạo độ đầy đặn
+    - `H3`: Mặt vuông & mặt trái xoan → Khuyên cong mềm mại hoặc tùy biến đa dạng
+  - `H2`: Kết hợp khuyên tai cùng dây chuyền chữ cái để tổng thể cân xứng
+    - `H3`: Khuyên tai nổi bật → Chọn dây chuyền mảnh tối giản (Nova / Seashell)
+    - `H3`: Khuyên tai nụ nhỏ → Thoải mái diện dây chuyền statement (Velvet Heart)
+- **Nguồn tham khảo phù hợp:** Vogue (`vogue.com`) & ELLE Việt Nam (`elle.vn`) — *Earrings for Every Face Shape*; Danh mục `cat_earrings` Kitten Charm (`data/content.json`).
+
+#### Ngày 88 (Tuần 13 | Pillar 6 | Xu Hướng & BST Mới)
+- **Search Intent:** Informational / Commercial — Khách hàng nữ trẻ tìm hiểu về chất liệu khuyên rốn thép y tế mạ vàng (có an toàn, có kích ứng không) trước khi mua.
+- **Từ khóa chính:** `khuyên rốn thép y tế mạ vàng có an toàn không`
+- **Từ khóa phụ:** `khuyên rốn thép y tế 316L là gì`, `khuyên rốn đính đá hồng tiểu thư`, `cách chọn khuyên rốn không bị kích ứng`, `phối đồ mùa hè khoe khuyên rốn`, `khuyên rốn Kitten Charm`
+- **Chủ đề & Định hướng viết bài:** **Đón đầu danh mục độc đáo `Khuyên Rốn` (`/products.html?cat=khuyen-ron`) sắp ra mắt của Kitten Charm!** Viết chuẩn E-E-A-T an toàn sức khỏe: phân biệt rõ **lỗ xỏ mới lành (cần theo chỉ dẫn thợ xỏ/bác sĩ)** vs **lỗ xỏ đã lành hoàn toàn (đeo khuyên rốn thép y tế mạ vàng đính đá hồng thời trang)**.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Khuyên Rốn Thép Y Tế Mạ Vàng Có An Toàn Không? Lưu Ý Cần Biết Trước Khi Đeo
+  - `H2`: Hiểu đúng về thép y tế (Surgical Steel) trong trang sức xỏ khuyên
+    - `H3`: Độ trơ bề mặt và lý do thường được chọn cho khuyên rốn thời trang
+    - `H3`: Điểm khác biệt giữa thanh thép y tế mạ vàng và hợp kim trôi nổi
+  - `H2`: Khi nào nên đeo khuyên rốn mạ vàng đính đá hồng & trái tim?
+    - `H3`: Quan trọng: chỉ thay khuyên thời trang khi lỗ xỏ đã lành hoàn toàn
+    - `H3`: Dấu hiệu nên tháo khuyên và kiểm tra với chuyên viên xỏ khuyên/y tế
+  - `H2`: Cách phối đồ mùa hè & du lịch cùng khuyên rốn charm tiểu thư
+    - `H3`: Áo croptop, chân váy cạp trễ & phối đồng điệu dây chuyền Seashell Whisper
+    - `H3`: Đón chờ BST Khuyên Rốn mạ vàng đính đá hồng tại Kitten Charm
+- **Nguồn tham khảo phù hợp:** Hiệp hội Thợ Xỏ Khuyên Chuyên Nghiệp (*Association of Professional Piercers* — `safepiercing.org`) về tiêu chuẩn chất liệu; Danh mục `cat_belly` Kitten Charm (`data/content.json`).
+
+#### Ngày 89 (Tuần 13 | Pillar 6 | Xu Hướng & BST Mới)
+- **Search Intent:** Informational / Commercial — Tìm hướng dẫn phối đồng bộ cả bộ phụ kiện (dây chuyền + khuyên tai + vòng tay) cho dịp quan trọng mà không bị rườm rà.
+- **Từ khóa chính:** `cách phối full set phụ kiện tiểu thư từ đầu đến chân`
+- **Từ khóa phụ:** `combo dây chuyền khuyên tai vòng tay tiểu thư`, `quy tắc 3 điểm nhấn trang sức`, `phối phụ kiện đi tiệc không rối mắt`, `mua full set coquette`, `phối bộ trang sức`
+- **Chủ đề & Định hướng viết bài:** **Bài nối kết cả 4 danh mục website (`Dây Chuyền Charm` + `Khuyên Tai` + `Vòng/Kiềng Tay` + `Khuyên Rốn`)!** Áp dụng quy tắc **3 điểm nhấn (Three-Point Rule)** để khách hàng tự tin mua combo nhiều món từ Kitten Charm.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Cách Phối Full Set Phụ Kiện Tiểu Thư Từ Đầu Đến Chân: Sang Chảnh Mà Không Rối Mắt
+  - `H2`: Quy tắc "3 điểm nhấn" của stylist khi diện full set trang sức
+    - `H3`: Kết nối đồng nhất 1 motif chủ đạo (nơ / xà cừ / trái tim) hoặc 1 tông màu
+    - `H3`: Để ít nhất 1 vùng nghỉ (nếu đeo khuyên tai nổi, giảm bớt lớp layering cổ)
+  - `H2`: Gợi ý 3 bản phối full set chuẩn khí chất Kitten Charm
+    - `H3`: Set "Coquette Sweetie": Dây chuyền nơ + khuyên tai ngọc trai + kẹp ruy băng
+    - `H3`: Set "It-Girl Luxury": Nova Oval Initial + kiềng tay ánh vàng + khuyên nụ đá
+    - `H3`: Set "Summer Glow": Seashell Whisper + vòng tay mảnh + khuyên rốn đá hồng
+  - `H2`: Lợi ích khi chọn combo đồng bộ tại một thương hiệu duy nhất
+    - `H3`: Đồng đều sắc vàng 18K/bạc và hộp quà tặng đồng bộ
+    - `H3`: Tận hưởng ưu đãi tự động giảm 10% khi mua từ 2 thiết kế trở lên
+- **Nguồn tham khảo phù hợp:** ELLE Việt Nam (`elle.vn`) — quy tắc stylist khi phối bộ trang sức; Toàn bộ 4 danh mục sản phẩm Kitten Charm (`data/content.json`).
+
+#### Ngày 90 (Tuần 13 | Pillar 6 | Xu Hướng & BST Mới)
+- **Search Intent:** Commercial / Transactional — Người dùng muốn xem tổng quan toàn bộ cẩm nang chọn dây chuyền chữ cái, quà tặng sinh nhật, chính sách và ưu đãi tại Kitten Charm trên một trang duy nhất.
+- **Từ khóa chính:** `cẩm nang toàn tập về quà tặng và trang sức Kitten Charm`
+- **Từ khóa phụ:** `tổng hợp hướng dẫn chọn dây chuyền chữ cái`, `checklist quà sinh nhật nàng thơ`, `câu hỏi thường gặp Kitten Charm`, `lộ trình BST mới 2027`, `mua sắm Kitten Charm`
+- **Chủ đề & Định hướng viết bài:** **MEGA HUB KẾT THÚC CHU KỲ 90 NGÀY!** Hoạt động như một *bản đồ điều hướng trung tâm* (giống Wiki/Directory nội bộ), phân phối Internal Link đều đặn tới 6 Pillar lớn nhất, toàn bộ 5 SKU, trang giỏ hàng và FAQ tổng hợp — giúp Googlebot cào sâu (crawl depth tối thiểu) và tăng chuyển đổi cho toàn site.
+- **Cấu trúc H1 – H2 – H3:**
+  - `H1`: Cẩm Nang Toàn Tập Kitten Charm 2027: Chọn Dây Chuyền Chữ Cái, Quà Sinh Nhật & Phong Cách Tiểu Thư
+  - `H2`: Bước 1 — Chọn mẫu dây chuyền chữ cái A–Z đúng gu & đúng tone da
+    - `H3`: Link nhanh về 5 thiết kế chủ lực (320K–380K) & bài so sánh Gold/Silver
+    - `H3`: Tra cứu ý nghĩa 26 chữ cái A–Z & bảng đo độ dài dây 40+5cm
+  - `H2`: Bước 2 — Cẩm nang chọn quà sinh nhật & dịp lễ không bao giờ trượt
+    - `H3`: Danh mục bài chọn quà theo ngân sách, độ tuổi 16–35 và lời chúc viết thiệp
+    - `H3`: Mốc đặt Pre-order 10–15 ngày & quy trình giao nhanh TP.HCM/Quận 7
+  - `H2`: Bước 3 — Bí quyết phối đồ Coquette & bảo quản trang sức bền đẹp
+    - `H3`: Tổng hợp bài phối layer, chọn cổ áo và chăm sóc mạ vàng 18K / xà cừ thật
+    - `H3`: Chính sách đổi trả 7 ngày, đổi mới 3 tháng, bảo hành 6 tháng & lộ trình BST mới
+  - `H2`: Bảng câu hỏi thường gặp (FAQ tổng hợp) tại Kitten Charm
+    - `H3`: Cách săn ưu đãi mua 2 giảm 10%, mã KITTEN10, CHARM50 và FREESHIPQ7
+    - `H3`: Kênh liên hệ tư vấn chọn chữ cái nhanh nhất (Hotline/Zalo/Chat/Instagram)
+- **Nguồn tham khảo phù hợp:** Toàn bộ tài nguyên sản phẩm, chính sách, ưu đãi Kitten Charm (`data/content.json`) và liên kết nội bộ tới 89 bài viết đã xuất bản từ Ngày 1 đến Ngày 89.
+
+---
+
+## PHỤ LỤC — Tài Liệu CSV Đồng Bộ Cho Excel / Google Sheets
+
+Đi kèm tài liệu Markdown này là 2 file CSV chuẩn **UTF-8 (có BOM)** để mở trực tiếp trong Microsoft Excel hoặc tải lên Google Sheets mà không lỗi tiếng Việt:
+- **`docs/SEO_KEYWORD_MASTER.csv`** — Bảng Master 90 từ khóa chính + bộ từ khóa phụ + Search Intent + Tín hiệu Trends + Độ cạnh tranh + Trang đích.
+- **`docs/SEO_90DAY_CONTENT_CALENDAR.csv`** — Lịch xuất bản chi tiết 90 ngày (Ngày 1 → Ngày 90) gồm đầy đủ `Ngày`, `Tuần`, `Tháng`, `Trụ Cột`, `Danh Mục Blog`, `Search Intent`, `Từ Khóa Chính`, `Từ Khóa Phụ`, `Tiêu Đề H1`, `Chủ Đề & Định Hướng`, `Cấu Trúc H2-H3`, `Nguồn Tham Khảo`.

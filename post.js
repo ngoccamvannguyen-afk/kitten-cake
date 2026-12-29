@@ -192,9 +192,17 @@ function renderArticle(rawArt, related) {
     }
 }
 
+function trackGaEvent(eventName, params) {
+    try {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, params || {});
+        }
+    } catch (e) {}
+}
+
 function addToCartQuick(prod) {
     const f0 = prod.flavors?.[0];
-    const flavor = typeof f0 === 'string' ? f0 : (f0?.name || 'Vàng Hồng 18K');
+    const flavor = typeof f0 === 'string' ? f0 : (f0?.name || 'Gold');
     try {
         const cart = JSON.parse(localStorage.getItem('kittencharm_cart_v1') || '[]');
         const ex = cart.find(c => c.id === prod.id && c.flavor === flavor);
@@ -202,6 +210,17 @@ function addToCartQuick(prod) {
         else cart.push({ id: prod.id, name: prod.name, flavor, price: Number(prod.price), basePrice: Number(prod.price), quantity: 1, image: normImg(prod.image), toppings: [] });
         localStorage.setItem('kittencharm_cart_v1', JSON.stringify(cart));
     } catch (e) {}
+    trackGaEvent('add_to_cart', {
+        currency: 'VND',
+        value: Number(prod.price) || 0,
+        items: [{
+            item_id: prod.id || prod.slug,
+            item_name: prod.name,
+            item_variant: flavor,
+            price: Number(prod.price) || 0,
+            quantity: 1
+        }]
+    });
 }
 
 function setupPostEvents() {
@@ -212,6 +231,34 @@ function setupPostEvents() {
     };
     const openMiniCartBtn = document.getElementById('openMiniCartBtn');
     if (openMiniCartBtn) openMiniCartBtn.onclick = () => window.location.href = '/cart.html';
+
+    const detailLink = document.getElementById('shoppableDetailLink');
+    if (detailLink) {
+        detailLink.addEventListener('click', () => {
+            trackGaEvent('blog_to_product_click', {
+                article_slug: currentArticle?.slug || currentArticle?.id || '',
+                target_url: detailLink.getAttribute('href') || '',
+                link_location: 'shoppable_box'
+            });
+        });
+    }
+
+    const bodyEl = document.getElementById('postContentBody');
+    if (bodyEl) {
+        bodyEl.addEventListener('click', (e) => {
+            const anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+            if (!anchor) return;
+            const href = anchor.getAttribute('href') || '';
+            if (href.startsWith('/san-pham/') || href === '/products.html' || href.startsWith('/products.html?')) {
+                trackGaEvent('blog_to_product_click', {
+                    article_slug: currentArticle?.slug || currentArticle?.id || '',
+                    target_url: href,
+                    link_text: (anchor.textContent || '').trim().slice(0, 80),
+                    link_location: 'article_body'
+                });
+            }
+        });
+    }
 }
 
 window.addEventListener('languageChanged', () => {

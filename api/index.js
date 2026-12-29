@@ -231,8 +231,11 @@ app.get(['/sitemap.xml', '/api/sitemap.xml'], (req, res) => {
         changefreq: 'monthly',
         priority: '0.7'
       };
-      if (typeof article.publishDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(article.publishDate.trim())) {
-        entry.lastmod = article.publishDate.trim();
+      const lmDate = (typeof article.updatedDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(article.updatedDate.trim()))
+        ? article.updatedDate.trim()
+        : (typeof article.publishDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(article.publishDate.trim()) ? article.publishDate.trim() : '');
+      if (lmDate) {
+        entry.lastmod = lmDate;
       }
       urls.push(entry);
     }
@@ -323,8 +326,34 @@ function renderProductHtml(req, res) {
     const data = readContent() || {};
     const items = Array.isArray(data?.menu?.items) ? data.menu.items : [];
     const requestedKey = String(req.params?.slug || req.query?.slug || req.query?.id || '').trim();
+    const exactProduct = items.find(i => i && (i.id === requestedKey || getProductSlug(i) === requestedKey));
+    if (!exactProduct && /^menu_\d+$/i.test(requestedKey)) {
+      res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      return res.status(410).send(`<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sản phẩm đã ngừng kinh doanh (410) - Kitten Charm</title>
+  <link rel="stylesheet" href="/style.min.css?v=20261241">
+</head>
+<body style="background:#fff6fa; color:#23141c; font-family:'Be Vietnam Pro',sans-serif; margin:0; padding:60px 20px; text-align:center;">
+  <main style="max-width:560px; margin:0 auto; background:#fff; border:1px solid rgba(201,162,75,0.35); border-radius:20px; padding:40px 28px; box-shadow:0 12px 32px rgba(194,24,110,0.08);">
+    <p style="font-size:0.85rem; font-weight:700; letter-spacing:1.5px; color:#c2186e; text-transform:uppercase; margin:0 0 10px;">410 • Gone</p>
+    <h1 style="font-family:'Cormorant Garamond',serif; font-size:2rem; margin:0 0 14px;">Sản phẩm cũ đã ngừng kinh doanh</h1>
+    <p style="line-height:1.65; color:#5d4850; margin:0 0 26px;">Đường dẫn này thuộc danh mục cũ không còn hoạt động. Hiện tại <strong>Kitten Charm</strong> chuyên thiết kế <strong>dây chuyền charm chữ cái A–Z, xà cừ ánh ngọc &amp; pha lê hồng mạ vàng 18K</strong> phong cách Coquette tiểu thư.</p>
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <a href="/products.html" class="btn btn-primary" style="text-decoration:none; padding:12px 22px; border-radius:999px;">Khám phá Bộ Sưu Tập</a>
+      <a href="/" class="btn btn-outline" style="text-decoration:none; padding:12px 22px; border-radius:999px;">Về Trang Chủ</a>
+    </div>
+  </main>
+</body>
+</html>`);
+    }
     const product =
-      items.find(i => i && (i.id === requestedKey || getProductSlug(i) === requestedKey)) ||
+      exactProduct ||
       items.find(i => i && i.id === 'prod_1') ||
       items[0] ||
       null;
@@ -533,6 +562,8 @@ function renderPostHtml(req, res) {
         headline: article.title,
         description: desc,
         image: [coverAbs],
+        inLanguage: 'vi-VN',
+        articleSection: article.categoryName || 'Tạp Chí Phong Cách',
         mainEntityOfPage: {
           '@type': 'WebPage',
           '@id': canonicalUrl
@@ -550,24 +581,53 @@ function renderPostHtml(req, res) {
           }
         }
       };
+      if (Array.isArray(article.tags) && article.tags.length > 0) {
+        blogPosting.keywords = article.tags.join(', ');
+      }
+      const updatedDate = (typeof article.updatedDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(article.updatedDate.trim()))
+        ? article.updatedDate.trim()
+        : '';
       if (/^\d{4}-\d{2}-\d{2}$/.test(publishDate)) {
         blogPosting.datePublished = publishDate;
-        blogPosting.dateModified = publishDate;
+        blogPosting.dateModified = updatedDate || publishDate;
+      } else if (updatedDate) {
+        blogPosting.dateModified = updatedDate;
+      }
+
+      const graph = [
+        blogPosting,
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${SITE_BASE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Bài viết', item: `${SITE_BASE_URL}/blog.html` },
+            { '@type': 'ListItem', position: 3, name: article.title, item: canonicalUrl }
+          ]
+        }
+      ];
+
+      if (Array.isArray(article.faqs) && article.faqs.length > 0) {
+        const faqEntities = article.faqs
+          .filter(f => f && f.q && f.a)
+          .map(f => ({
+            '@type': 'Question',
+            name: stripHtmlTags(f.q),
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: stripHtmlTags(f.a)
+            }
+          }));
+        if (faqEntities.length > 0) {
+          graph.push({
+            '@type': 'FAQPage',
+            mainEntity: faqEntities
+          });
+        }
       }
 
       const jsonLd = {
         '@context': 'https://schema.org',
-        '@graph': [
-          blogPosting,
-          {
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${SITE_BASE_URL}/` },
-              { '@type': 'ListItem', position: 2, name: 'Bài viết', item: `${SITE_BASE_URL}/blog.html` },
-              { '@type': 'ListItem', position: 3, name: article.title, item: canonicalUrl }
-            ]
-          }
-        ]
+        '@graph': graph
       };
 
       html = html
