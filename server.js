@@ -15,6 +15,8 @@ app.use((req, res, next) => {
     reqPath.startsWith('/docs/') ||
     reqPath === '/scripts' ||
     reqPath.startsWith('/scripts/') ||
+    reqPath === '/.agents' ||
+    reqPath.startsWith('/.agents/') ||
     reqPath === '/.git' ||
     reqPath.startsWith('/.git/');
   if (isBlocked) {

@@ -4,6 +4,7 @@
 > **Kênh mạng xã hội chuẩn:** Facebook [`kittencharmvn`](https://www.facebook.com/kittencharmvn/) · Instagram [`@kittencharmvn`](https://instagram.com/kittencharmvn) · TikTok [`@kittencharmvn`](https://tiktok.com/@kittencharmvn)  
 > **Khu vực trọng tâm:** Quận 7, TP. Hồ Chí Minh & giao toàn quốc  
 > **Chuẩn đối chiếu:** Cẩm nang SEO – GEO – AEO (12 Chuyên đề Kstudy K0826)  
+> **Skill vận hành dự án:** [`KittenCharmSEO`](../.agents/skills/kitten-charm-seo/SKILL.md) · **Sổ tiến độ sống:** [`progress-tracker.md`](../.agents/skills/kitten-charm-seo/references/progress-tracker.md) · **Script kiểm định:** `node .agents/skills/kitten-charm-seo/scripts/verify-seo.js`  
 > **Cập nhật lần cuối:** 29/12/2026
 
 ---

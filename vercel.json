@@ -106,6 +106,10 @@
       "destination": "/api/forbidden"
     },
     {
+      "source": "/.agents/(.*)",
+      "destination": "/api/forbidden"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap.xml"
     },
