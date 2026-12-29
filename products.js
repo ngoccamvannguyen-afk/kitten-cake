@@ -402,9 +402,12 @@ function renderQuickModalLetters(flavorObj, productObj) {
     selectedQuickLetterStatus = inv[activeL] || 'pre_order';
 
     const updateLabel = (l, st) => {
-        if (!label) return;
-        const stText = st === 'in_stock' ? 'Có sẵn' : (st === 'out_of_stock' ? 'Tạm hết' : 'Pre-order (10–15 ngày)');
-        label.textContent = `Chữ ${l} • ${stText}`;
+        if (label) {
+            const stText = st === 'in_stock' ? 'Có sẵn' : (st === 'out_of_stock' ? 'Tạm hết' : 'Pre-order (10–15 ngày)');
+            label.textContent = `Chữ ${l} • ${stText}`;
+        }
+        const noteEl = document.getElementById('quickModalPreorderNote');
+        if (noteEl) noteEl.style.display = st === 'pre_order' ? 'flex' : 'none';
     };
     updateLabel(selectedQuickLetter, selectedQuickLetterStatus);
 

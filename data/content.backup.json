@@ -105,7 +105,7 @@
   "menu": {
     "sectionTitlePart1": "Bộ Sưu Tập",
     "sectionTitleHighlight": "Kitten Charm",
-    "sectionDescription": "Tất cả 5 thiết kế hiện đang mở đặt trước (Pre-order từ 10–15 ngày). Chọn màu Gold hoặc Silver và chữ cái A–Z yêu thích trên từng sản phẩm!",
+    "sectionDescription": "Tất cả 5 thiết kế hiện đang mở Pre-order từ 10–15 ngày. Chọn màu Gold hoặc Silver và chữ cái A–Z yêu thích trên từng sản phẩm!",
     "items": [
       {
         "id": "kc_1",
@@ -920,5 +920,5 @@
       "createdAt": "2026-12-28T06:45:00.000Z"
     }
   ],
-  "updatedAt": 1798549876683
+  "updatedAt": 1798549994035
 }

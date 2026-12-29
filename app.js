@@ -203,7 +203,7 @@ function applyContentToDOM(data) {
         const menuDesc = document.querySelector('#menu .section-title p');
         if (menuDesc) {
             menuDesc.textContent = isEn
-                ? 'All 5 designs are open for Pre-order (approx. 10–15 days). Pick Gold or Silver and your favorite A–Z initial charm!'
+                ? 'All 5 designs are open for Pre-order (10–15 days). Pick Gold or Silver and your favorite A–Z initial charm!'
                 : (m.sectionDescription || menuDesc.textContent);
         }
 

@@ -288,17 +288,19 @@ function renderProductDetails(rawProduct) {
         selectedLetter = letter;
         selectedLetterStatus = status;
         const letterDisp = document.getElementById('selectedLetterDisplay');
+        const preorderNote = document.getElementById('pdpPreorderNote');
         const labelVi = status === 'in_stock' ? 'Có sẵn' : (status === 'out_of_stock' ? 'Tạm hết' : 'Pre-order (10–15 ngày)');
         const labelEn = status === 'in_stock' ? 'In Stock' : (status === 'out_of_stock' ? 'Sold Out' : 'Pre-order (10–15 days)');
         if (letterDisp) letterDisp.textContent = isEn ? `Letter ${letter} • ${labelEn}` : `Chữ ${letter} • ${labelVi}`;
+        if (preorderNote) preorderNote.style.display = status === 'pre_order' ? 'flex' : 'none';
 
         if (status === 'out_of_stock') {
             if (stockEl) { stockEl.className = 'pdp-stock-status out-of-stock'; stockEl.innerHTML = `<i class="fas fa-times-circle"></i> ${isEn ? `Letter ${letter} Sold out` : `Chữ ${letter} tạm hết hàng`}`; }
             if (btnAdd) { btnAdd.disabled = true; btnAdd.innerHTML = `<i class="fas fa-ban"></i> ${isEn ? 'Sold Out' : 'Tạm hết'}`; }
             if (btnBuy) btnBuy.disabled = true;
         } else if (status === 'pre_order') {
-            if (stockEl) { stockEl.className = 'pdp-stock-status pre-order'; stockEl.innerHTML = `<i class="fas fa-calendar-check"></i> ${isEn ? `Letter ${letter} • Pre-order (10–15 days)` : `Chữ ${letter} • Đặt trước (Pre-order 10–15 ngày)`}`; }
-            if (btnAdd) { btnAdd.disabled = false; btnAdd.innerHTML = `<i class="fas fa-calendar-plus"></i> <span>${isEn ? 'Pre-order Piece' : 'Đặt trước (Pre-order)'}</span>`; }
+            if (stockEl) { stockEl.className = 'pdp-stock-status pre-order'; stockEl.innerHTML = `<i class="fas fa-calendar-check"></i> ${isEn ? `Letter ${letter} • Pre-order (10–15 days)` : `Chữ ${letter} • Pre-order (10–15 ngày)`}`; }
+            if (btnAdd) { btnAdd.disabled = false; btnAdd.innerHTML = `<i class="fas fa-calendar-plus"></i> <span>${isEn ? 'Pre-order (10–15 days)' : 'Đặt trước (10–15 ngày)'}</span>`; }
             if (btnBuy) btnBuy.disabled = false;
         } else {
             if (stockEl) { stockEl.className = 'pdp-stock-status in-stock'; stockEl.innerHTML = `<i class="fas fa-check-circle"></i> ${isEn ? `Letter ${letter} • In stock` : `Chữ ${letter} • Sẵn hàng tại boutique`}`; }

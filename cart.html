@@ -106,7 +106,9 @@
                         </div>
                         <div class="card-body" style="padding:0;">
                             <div class="cart-promo-banner" id="cartComboAlert" style="display:none;"></div>
-                            <div id="cartPreOrderNotice" style="display:none; margin:12px 18px 0; padding:10px 14px; background:#fff6e2; border:1px dashed #d4af6a; border-radius:12px; color:#7c5210; font-size:0.86rem; font-weight:600;"></div>
+                            <div class="cart-preorder-banner" id="cartPreorderBanner" style="display:none;">
+                                <i class="fas fa-clock"></i> <span data-i18n="cart_preorder_notice">Đơn hàng có sản phẩm Pre-order: Thời gian chuẩn bị &amp; giao hàng dự kiến từ 10–15 ngày kể từ khi xác nhận đơn.</span>
+                            </div>
                             
                             <div class="cart-items-table-wrap">
                                 <table class="cart-items-table">
@@ -739,19 +741,19 @@
 
             const discountedIdxSet = new Set(promo.freeItems.map(f => f.itemIndex));
 
-            tbody.innerHTML = '';
             const hasAnyPreOrder = items.some(it => it.letterStatus ? it.letterStatus === 'pre_order' : !!(it.isPreOrder || it.stockStatus === 'pre_order' || it.inStock === 'pre_order'));
-            const preOrderNoticeEl = document.getElementById('cartPreOrderNotice');
-            if (preOrderNoticeEl) {
-                if (hasAnyPreOrder) {
-                    preOrderNoticeEl.innerHTML = isEn
-                        ? `<i class="fas fa-calendar-check" style="color:#b88424;"></i> <strong>Pre-order Notice:</strong> Estimated preparation &amp; arrival takes <strong>10–15 days</strong> after order confirmation.`
-                        : `<i class="fas fa-calendar-check" style="color:#b88424;"></i> <strong>Lưu ý Pre-order:</strong> Thời gian chuẩn bị &amp; về hàng dự kiến <strong>từ 10–15 ngày</strong> kể từ khi xác nhận đơn.`;
-                    preOrderNoticeEl.style.display = 'block';
-                } else {
-                    preOrderNoticeEl.style.display = 'none';
+            const preorderBanner = document.getElementById('cartPreorderBanner');
+            if (preorderBanner) {
+                preorderBanner.style.display = hasAnyPreOrder ? 'flex' : 'none';
+                const span = preorderBanner.querySelector('span');
+                if (span) {
+                    span.textContent = isEn
+                        ? 'Pre-order items in bag: Estimated preparation & delivery time is 10–15 days from order confirmation.'
+                        : 'Đơn hàng có sản phẩm Pre-order: Thời gian chuẩn bị & giao hàng dự kiến từ 10–15 ngày kể từ khi xác nhận đơn.';
                 }
             }
+
+            tbody.innerHTML = '';
             items.forEach((item, index) => {
                 const tr = document.createElement('tr');
                 const lineTotal = Number(item.price) * Number(item.quantity);
@@ -766,7 +768,7 @@
                 const currentLetter = String(item.letter || 'A').toUpperCase().slice(0, 1);
                 const letterInv = getLetterInventoryForCartItem(item);
                 const preOrderBadge = isPreOrder
-                    ? `<span style="display:inline-block; font-size:0.73rem; background:#fff5dc; color:#8a5c12; border:1px solid #dec07c; padding:1px 7px; border-radius:999px; font-weight:700; margin-left:4px;"><i class="fas fa-calendar-alt"></i> ${isEn ? 'Pre-order (10–15 days)' : 'Pre-order (10–15 ngày)'}</span>`
+                    ? `<span style="display:inline-block; font-size:0.73rem; background:#fff5dc; color:#8a5c12; border:1px solid #dec07c; padding:1px 7px; border-radius:999px; font-weight:700; margin-left:4px;"><i class="fas fa-calendar-alt"></i> ${isEn ? 'Pre-order 10–15d' : 'Pre-order 10–15 ngày'}</span>`
                     : `<span style="display:inline-block; font-size:0.73rem; background:#eef8f2; color:#2f7d4e; border:1px solid #b7e2c7; padding:1px 7px; border-radius:999px; font-weight:700; margin-left:4px;"><i class="fas fa-check-circle"></i> ${isEn ? 'In Stock' : 'Có sẵn'}</span>`;
 
                 const letterOptionsHtml = ALPHABET_CART.map(l => {
