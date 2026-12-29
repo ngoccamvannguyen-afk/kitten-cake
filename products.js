@@ -355,7 +355,7 @@ function renderProductsGrid(items) {
                 </a>
             </div>
             <div class="menu-info">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <div class="card-meta-badges">
                     <span class="item-tag">${item.tag || (isEn ? '💎 Jewelry' : '💎 Trang Sức')}</span>
                     <span class="stock-pill ${stockPillClass}"><i class="fas ${stockPillIcon}"></i> <span>${stockPillText}</span></span>
                 </div>

@@ -226,7 +226,7 @@ function applyContentToDOM(data) {
                         </a>
                     </div>
                     <div class="menu-info">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <div class="card-meta-badges">
                             <span class="item-tag">${item.tag || (isEn ? '💎 Jewelry' : '💎 Trang Sức')}</span>
                             ${isPreOrder ? `<span class="stock-pill pre-order"><i class="fas fa-calendar-alt"></i> <span>${isEn ? 'Pre-order 10–15d' : 'Pre-order 10–15 ngày'}</span></span>` : (isOutOfStock ? `<span class="stock-pill out-of-stock"><i class="fas fa-times-circle"></i> <span>${isEn ? 'Sold Out' : 'Tạm hết'}</span></span>` : '')}
                         </div>
